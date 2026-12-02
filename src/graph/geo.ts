@@ -38,6 +38,7 @@ export function project([lat, lng]: LatLng): Point {
 
 /** Map names in world-atlas that differ from `countryNames`. */
 const atlasNames: Partial<Record<string, string>> = {
+  [CountryCode.UnitedArabEmirates]: 'United Arab Emirates',
   [CountryCode.UnitedKingdom]: 'United Kingdom',
   [CountryCode.UnitedStates]: 'United States of America',
 };

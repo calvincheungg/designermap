@@ -79,6 +79,8 @@
 }
 .start-icon { flex: none; image-rendering: pixelated; }
 .start-label { flex: 1; }
+/* A command's keyboard shortcut, right-aligned like Win98 menus (Find Brands… F3). */
+.start-shortcut { margin-left: 12px; font-size: 12px; }
 /* Win98 submenu arrow: small black triangle on the right. */
 .start-arrow {
   width: 0;
@@ -125,13 +127,6 @@
 .start-subitem input:checked + label::after { top: 50%; transform: translateY(-50%); }
 .start-subitem:hover > input:checked + label::after,
 .start-subitem:focus-within > input:checked + label::after { filter: invert(1); }
-/* Second-level cascade (Filter brands ▸ group ▸ options). */
-.start-subparent { position: relative; display: flex; align-items: center; font-size: 14px; cursor: var(--cursor-default); }
-.start-subparent:hover, .start-subparent:focus-within { color: #fff; outline: none; }
-.start-subparent:hover > .start-submenu,
-.start-subparent:focus-within > .start-submenu { display: block; }
-/* Option lists open upward from their row, since the Start menu sits at the bottom. */
-.filter-options { top: auto; bottom: -3px; min-width: 220px; max-height: min(65vh, 520px); overflow-y: auto; }
 .start-subcommand {
   display: flex;
   align-items: center;

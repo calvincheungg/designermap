@@ -1,4 +1,4 @@
-import { awardInfo, type AwardId } from '../data/awards';
+import { parseAwardNode } from './award-nodes';
 import type { ConnectionFilter, MapViewState } from '../graph/graph';
 import { initialDesk, isSelectionItem, sameItem, type Desk, type Item, type PropertyWindow, type ToolId } from './desktop';
 import type { Selection } from './panel';
@@ -28,14 +28,14 @@ const LAST_VISIT_KEY = 'designer-map:last-session';
 export const STARTUP_KEY = 'designer-map:startup';
 export type Startup = 'fresh' | 'restore';
 const restoring = () => readText(STARTUP_KEY) === 'restore';
-const TOOLS: Record<ToolId, true> = { stats: true, recycle: true, missing: import.meta.env.DEV as true, help: true, run: true, list: true, settings: true, computer: true, notepad: true };
+const TOOLS: Record<ToolId, true> = { stats: true, recycle: true, missing: import.meta.env.DEV as true, help: true, run: true, list: true, settings: true, computer: true, notepad: true, filters: true };
 
 const record = (value: unknown): Record<string, unknown> => value && typeof value === 'object' ? value as Record<string, unknown> : {};
 const numbers = (value: unknown, keys: readonly string[]) => keys.every((key) => Number.isFinite(record(value)[key]));
 /** An item that still exists, or undefined (a brand removed since, say). */
 function validItem(value: unknown): Item | undefined {
   const { kind, id } = record(value);
-  if (kind === 'award') return typeof id === 'string' && Object.hasOwn(awardInfo, id) ? { kind, id: id as AwardId } : undefined;
+  if (kind === 'award') { const node = parseAwardNode(id); return node && { kind, id: node }; }
   if (kind === 'tool') return typeof id === 'string' && Object.hasOwn(TOOLS, id) && TOOLS[id as ToolId] ? { kind, id: id as ToolId } : undefined;
   return isRecentItem(value) && itemExists(value) ? { kind: value.kind, id: value.id } as Item : undefined;
 }

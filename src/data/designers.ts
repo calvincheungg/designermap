@@ -171,7 +171,10 @@ export const designers = {
   richardHayne: {
     name: 'Richard Hayne',
     nationality: 'American',
-    career: [{ house: 'anthropologie', role: 'Other', roleDetail: 'Founder; business and brand concept', start: 1992 }],
+    career: [
+      { house: 'urbanOutfitters', role: 'Founder', roleDetail: 'Co-founder', start: 1970 },
+      { house: 'anthropologie', role: 'Other', roleDetail: 'Founder; business and brand concept', start: 1992 },
+    ],
     notes: 'Co-founded the Urban Outfitters business in 1970 and established Anthropologie for an older customer in 1992. His URBN chief executive role is at group level; no separate current Anthropologie executive or creative-director appointment is inferred.',
     sources: ['https://www.urbn.com/who-we-are/senior-leadership', 'https://www.irishtimes.com/life-and-style/homes-and-property/interiors/inside-anthropologie-the-cult-lifestyle-store-coming-to-ireland-1.3986130'],
   },
@@ -523,6 +526,11 @@ export const designers = {
     "name": "Christina Zeller",
     "career": [
       {
+        "house": "christianLacroix",
+        "role": "Other",
+        "roleDetail": "Design role"
+      },
+      {
         "house": "karlLagerfeldLabel",
         "role": "Other",
         "roleDetail": "Leather-goods design"
@@ -546,7 +554,7 @@ export const designers = {
         "end": 2020
       }
     ],
-    "notes": "Previously worked with Christian Lacroix, whose house is not represented in the dataset. The contemporary February 2015 appointment report establishes her promotion; an October 2020 departure report retrospectively gives a conflicting 2017 date.",
+    "notes": "The contemporary February 2015 appointment report establishes her promotion; an October 2020 departure report retrospectively gives a conflicting 2017 date.",
     "sources": [
       "https://www.grazia.fr/mode/une-nouvelle-directrice-artistique-pour-la-marque-de-maroquinerie-delvaux-235862.html",
       "https://www.elle.be/fr/311980-breaking-news-christina-zeller-quitte-delvaux.html"
@@ -570,6 +578,11 @@ export const designers = {
     "name": "Ramesh Nair",
     "career": [
       {
+        "house": "christianLacroix",
+        "role": "Other",
+        "roleDetail": "Design role"
+      },
+      {
         "house": "yohjiYamamoto",
         "role": "Other",
         "roleDetail": "Design team"
@@ -587,7 +600,7 @@ export const designers = {
         "end": 2020
       }
     ],
-    "notes": "Also worked with Christian Lacroix before Hermès and subsequently became artistic director of Joseph Duclos; neither house is currently represented. A 2026 first-person interview dates his Moynat appointment to 2010; an IFM event biography instead gives 2008.",
+    "notes": "Worked with Christian Lacroix before Hermès. Subsequently became artistic director of Joseph Duclos, which is not currently represented. A 2026 first-person interview dates his Moynat appointment to 2010; an IFM event biography instead gives 2008.",
     "sources": [
       "https://www.surfacemag.com/articles/interview-ramesh-nair-joseph-duclos/",
       "https://www.ifm-alumni.fr/en/event/live-talk-conversation-with-ramesh-nair/2021/04/08/269"
@@ -2317,6 +2330,9 @@ export const designers = {
       { house: 'soniaRykiel', role: 'Other', roleDetail: 'Design team', sources: ['https://www.fhcm.paris/en/news/hands-up-christelle-kocher-koche'] },
       { house: 'emporioArmani', role: 'Other', roleDetail: 'Design team', sources: ['https://www.fhcm.paris/en/news/hands-up-christelle-kocher-koche'] },
     ],
+    awards: [
+      { award: AwardId.AndamGrandPrize, year: 2019, house: 'koche' },
+    ],
     notes: 'Also worked at Martine Sitbon before founding Koché. Became artistic director of feather and embroidery atelier Lemarié in 2010; that atelier is not separately represented. Dates of her earlier design-team roles remain unconfirmed.',
     sources: ['https://www.koche.fr/pages/about-who-we-are', 'https://www.fhcm.paris/en/house/koche', 'https://www.fhcm.paris/en/news/hands-up-christelle-kocher-koche'],
   },
@@ -3168,6 +3184,7 @@ export const designers = {
     ],
     awards: [
       { award: AwardId.CfdaInternationalAward, year: 2026, house: 'saintLaurent' },
+      { award: AwardId.AndamGrandPrize, year: 2011, house: 'anthonyVaccarelloLabel' },
     ],
   },
   phoebePhilo: {
@@ -4489,6 +4506,10 @@ export const designers = {
       { house: 'diesel', role: 'Creative Director', start: 2020, end: null },
       { house: 'yProject', role: 'Creative Director', start: 2013, end: 2024, sources: ['https://www.vogue.com/article/what-happened-to-y-project'] },
     ],
+    awards: [
+      { award: AwardId.AndamGrandPrize, year: 2017, house: 'yProject' },
+      { award: AwardId.AndamGrandPrize, year: 2020, house: 'yProject', detail: '2020 special edition: Family Fund Award' },
+    ],
   },
   duranLantink: {
     name: 'Duran Lantink',
@@ -4617,6 +4638,9 @@ export const designers = {
     career: [
       { house: 'balmain', role: 'Creative Director', start: 2025, end: null, notes: 'Announced 12 November 2025.' },
     ],
+    awards: [
+      { award: AwardId.AndamGrandPrize, year: 2018 },
+    ],
   },
 
   /* ---------- Schiaparelli lineage ---------- */
@@ -4723,6 +4747,7 @@ export const designers = {
     awards: [
       { award: AwardId.LvmhPrize, year: 2017, house: 'marineSerre' },
       { award: AwardId.BfaLeaderOfChange, year: 2022, house: 'marineSerre', detail: 'Environment' },
+      { award: AwardId.AndamGrandPrize, year: 2020, house: 'marineSerre', detail: '2020 special edition, shared among four winners' },
     ],
   },
   sotiriosVoulgaris: {
@@ -5437,6 +5462,9 @@ export const designers = {
     born: 1984,
     nationality: 'Dutch',
     career: [{ house: 'irisVanHerpen', role: 'Founder', roleDetail: 'Founder, creative director', start: 2007, end: null }],
+    awards: [
+      { award: AwardId.AndamGrandPrize, year: 2014, house: 'irisVanHerpen' },
+    ],
   },
   helmutLangDesigner: {
     name: 'Helmut Lang',
@@ -5602,6 +5630,7 @@ export const designers = {
     career: [
       { house: 'neighborhood', role: 'Founder', roleDetail: 'Founder, creative director', start: 1994, end: null },
       { house: 'luker', role: 'Founder', roleDetail: 'Founder and designer', start: 2009, sources: ['https://hypebeast.com/2010/4/interview-shinsuke-takizawa-neighborhood-id-magazine'] },
+      { house: 'nativeSons', role: 'Founder', roleDetail: 'Co-founder', start: 2012 },
     ],
   },
   takahiroMiyashita: {
@@ -6202,6 +6231,7 @@ export const designers = {
     nationality: 'French',
     career: [
       { house: 'patou', role: 'Head Designer', start: 1981, end: 1987, notes: 'Joined in November 1981; left to establish his own couture house.', sources: ['https://www.fhcm.paris/en/news/jean-jacques-picart-fashion-is-but-the-expression-of-the-spirit-of-the-times', 'https://www.comitecolbert.com/en/members/patou/'] },
+      { house: 'christianLacroix', role: 'Founder', start: 1987, end: 2009, notes: 'Showed his last couture collection in July 2009 and left after the house entered administration that year.' },
       { house: 'emilioPucci', role: 'Creative Director', start: 2002, end: 2005 },
       { house: 'desigual', role: 'Other', roleDetail: 'Ongoing guest designer, Desigual by Christian Lacroix', start: 2011 },
     ],
@@ -6249,6 +6279,9 @@ export const designers = {
       { house: 'givenchy', role: 'Other', roleDetail: 'First menswear assistant (incl. interim team before Riccardo Tisci)', start: 2002, end: 2008, approximate: true },
       { house: 'marcJacobs', role: 'Other', roleDetail: 'Menswear designer', start: 2008, end: 2009, approximate: true },
       { house: 'amiParis', role: 'Founder', roleDetail: 'Founder, creative director', start: 2011, end: null },
+    ],
+    awards: [
+      { award: AwardId.AndamGrandPrize, year: 2013, house: 'amiParis' },
     ],
   },
   kikoKostadinovDesigner: {
@@ -6539,6 +6572,9 @@ export const designers = {
       { house: 'botter', role: 'Founder', roleDetail: 'Co-founder with Lisi Herrebrugh', start: 2017, end: null },
       { house: 'ninaRicci', role: 'Co-Creative Director', roleDetail: 'with Lisi Herrebrugh', start: 2018, end: 2022, approximate: true },
     ],
+    awards: [
+      { award: AwardId.AndamGrandPrize, year: 2022, house: 'botter' },
+    ],
   },
   lisiHerrebrugh: {
     name: 'Lisi Herrebrugh',
@@ -6546,6 +6582,9 @@ export const designers = {
     career: [
       { house: 'botter', role: 'Founder', roleDetail: 'Co-founder with Rushemy Botter', start: 2017, end: null },
       { house: 'ninaRicci', role: 'Co-Creative Director', roleDetail: 'with Rushemy Botter', start: 2018, end: 2022, approximate: true },
+    ],
+    awards: [
+      { award: AwardId.AndamGrandPrize, year: 2022, house: 'botter' },
     ],
   },
   harrisReed: {
@@ -8000,6 +8039,25 @@ export const designers = {
     career: [{ house: 'secondLayer', role: 'Founder', roleDetail: 'Co-founder, designer', start: 2013, end: null, approximate: true }],
     notes: 'Also known as Ant De Padovane. Former lead designer at Stüssy.',
   },
+  kyleLindgren: {
+    name: 'Kyle Lindgren',
+    nationality: 'American',
+    career: [
+      { house: 'fuckingAwesome', role: 'Other', roleDetail: 'Merchandise product development, later designer' },
+      { house: 'madhappy', role: 'Other', roleDetail: 'Merchandise product development' },
+      { house: 'paly', role: 'Founder', roleDetail: 'Co-founder, creative director', start: 2022, end: null },
+    ],
+    notes: 'FIDM Los Angeles graduate. Leads product development, fabric sourcing and graphic layout at PALY.',
+    sources: ['https://www.yahoo.com/lifestyle/exclusive-james-franco-revealed-codesigner-050000527.html', 'https://www.glossy.co/fashion/james-franco-co-founded-paly-snags-first-official-collaboration-through-selfridges-partnership/'],
+  },
+  jamesFranco: {
+    name: 'James Franco',
+    born: 1978,
+    nationality: 'American',
+    career: [{ house: 'paly', role: 'Founder', roleDetail: 'Co-founder, co-designer', start: 2022, end: null }],
+    notes: 'Actor and artist; his drawings supply PALY\'s artwork.',
+    sources: ['https://www.yahoo.com/lifestyle/exclusive-james-franco-revealed-codesigner-050000527.html'],
+  },
 
   /* ---------- Alexander Wang, Carven, Opening Ceremony, Yeezy, Brooks Brothers… ---------- */
   alexanderWangDesigner: {
@@ -8285,6 +8343,9 @@ export const designers = {
       { house: 'meryllRoggeLabel', role: 'Founder', roleDetail: 'Founder, designer', start: 2020, end: null },
       { house: 'marni', role: 'Creative Director', start: 2025, end: null },
     ],
+    awards: [
+      { award: AwardId.AndamGrandPrize, year: 2025, house: 'meryllRoggeLabel' },
+    ],
     notes: 'Royal Academy of Fine Arts Antwerp graduate; won the 2025 ANDAM Fashion Award.',
   },
   marioGrauso: {
@@ -8511,9 +8572,12 @@ export const designers = {
     born: 1966,
     nationality: 'Italian',
     career: [
+      { house: 'fendi', role: 'Other', roleDetail: 'Senior designer, Fendissime line', start: 1990, end: 1995, approximate: true },
       { house: 'ungaro', role: 'Creative Director', start: 1998, end: 2004, notes: 'Took over ready-to-wear design in 2001 while Ungaro continued couture.', sources: ['https://en.wikipedia.org/wiki/Emanuel_Ungaro'] },
+      { house: 'giambattistaValli', role: 'Founder', start: 2005, end: null },
       { house: 'moncler', role: 'Creative Director', roleDetail: 'Moncler Gamme Rouge (womenswear)', start: 2008, end: 2017 },
     ],
+    notes: 'Began as an assistant to Roberto Capucci in Rome in the late 1980s and was a senior womenswear designer at Krizia in Milan before joining Ungaro in Paris; neither house is represented. Sources date the start of his Ungaro role to 1997 or 1998.',
   },
   naokiTakizawa: {
     name: 'Naoki Takizawa',
@@ -13207,6 +13271,9 @@ export const designers = {
         sources: ['https://andam.fr/en/laureats/stephane-ashpool/'],
       },
     ],
+    awards: [
+      { award: AwardId.AndamGrandPrize, year: 2015, house: 'pigalleParis' },
+    ],
     notes: 'Winner of the 2015 ANDAM Grand Prix; his mentorship through Chanel is distinct from employment at Chanel.',
   },
   marcBuchanan: {
@@ -14684,6 +14751,7 @@ export const designers = {
   delphineNinous: {
     name: 'Delphine Ninous',
     career: [
+      { house: 'christianLacroix', role: 'Other', roleDetail: 'Design role' },
       {
         house: 'belstaff',
         role: 'Womenswear Director',
@@ -15101,6 +15169,7 @@ export const designers = {
         sources: ['https://minami.katalok.ooo/ja/about'],
         end: null,
       },
+      { house: 'oneLdk', role: 'Other', roleDetail: 'Director', sources: ['https://minami.katalok.ooo/ja/about'] },
       { house: 'freshService', role: 'Founder', start: 2012, sources: ['https://alpha-tokyo.com/message'] },
       { house: 'freshService', role: 'Creative Director', end: null, sources: ['https://www.honeyee.com/detail/107635'] },
     ],
@@ -17747,8 +17816,60 @@ export const designers = {
   },
   katsuyukiYoshida: {
     name: 'Katsuyuki Yoshida',
-    career: [{ house: 'porterYoshida', role: 'Other', roleDetail: 'Bag designer; TANKER series', notes: 'Historical design work is documented; exact employment dates unconfirmed.' }],
-    notes: 'Later co-founded the separate Porter Classic company with his son Leo Yoshida in 2007.',
+    career: [
+      { house: 'porterYoshida', role: 'Other', roleDetail: 'Bag designer; TANKER series', notes: 'Historical design work is documented; exact employment dates unconfirmed.' },
+      { house: 'porterClassic', role: 'Founder', roleDetail: 'Co-founder', start: 2007 },
+    ],
+    notes: 'Co-founded the separate Porter Classic company with his son Leo Yoshida in 2007.',
+  },
+  leoYoshida: {
+    name: 'Leo Yoshida',
+    nationality: 'Japanese',
+    career: [{ house: 'porterClassic', role: 'Founder', roleDetail: 'Co-founder; director', start: 2007 }],
+    notes: 'Also written Reo Yoshida. Son of Katsuyuki Yoshida, with whom he founded Porter Classic; also a photographer and writer, co-author with his father of a photo book on hobo culture.',
+    sources: ['https://porterclassic.com', 'https://hypebeast.com/2009/12/edwin-interview-porter-classic'],
+  },
+  jeromeMage: {
+    name: 'Jérôme Mage',
+    nationality: 'French',
+    career: [{ house: 'jacquesMarieMage', role: 'Founder', roleDetail: 'Founder and creative director', start: 2014, end: null }],
+    notes: 'Moved from France to Los Angeles at 20 to work in action sports. Was creative director of the goggle and sunglasses brand Spy Optic from 1995, then founded the design agency Mage Design in 2001, designing goggles and gear for snowboard and motocross brands. Began the eyewear project in 2012; the label takes his middle and last names.',
+    sources: ['https://jacquesmariemage.com/story/', 'https://snowboardmag.com/stories/industry-insider-world-jerome-mage', 'https://www.mrporter.com/en-ca/journal/fashion/jacques-marie-mage-25179800'],
+  },
+  mansourFarah: {
+    name: 'Mansour Farah',
+    nationality: 'Lebanese-American',
+    career: [{ house: 'farah', role: 'Founder', roleDetail: 'Co-founder', start: 1920 }],
+    notes: 'Lebanese immigrant who opened the family shirt-making business in El Paso, Texas, with his wife Hana.',
+    sources: ['https://www.fundinguniverse.com/company-histories/farah-incorporated-history/'],
+  },
+  hanaFarah: {
+    name: 'Hana Farah',
+    nationality: 'Lebanese-American',
+    career: [{ house: 'farah', role: 'Founder', roleDetail: 'Co-founder', start: 1920 }],
+    notes: 'Co-founded the El Paso business with her husband Mansour Farah.',
+    sources: ['https://www.fundinguniverse.com/company-histories/farah-incorporated-history/'],
+  },
+  frankieKimpton: {
+    name: 'Frankie Kimpton',
+    nationality: 'Australian',
+    career: [{ house: 'birdsOfCondor', role: 'Founder', roleDetail: 'Co-founder and creative director', start: 2016, end: null }],
+    notes: 'Started the label after spotting a gap for a golf lifestyle brand while playing golf on his lunch breaks.',
+    sources: ['https://shop-eat-surf-outdoor.com/2024/03/how-surf-and-music-helped-set-golf-lifestyle-brand-birds-of-condor-apart/', 'https://birdsofcondor.com/blogs/the-19th/luke-player'],
+  },
+  zoeKimpton: {
+    name: 'Zoe Kimpton',
+    nationality: 'Australian',
+    career: [{ house: 'birdsOfCondor', role: 'Founder', roleDetail: 'Co-founder', start: 2016 }],
+    notes: 'Built the label with her husband Frankie Kimpton, starting from their Byron Bay apartment.',
+    sources: ['https://timesnewsgroup.com.au/ballinatimes/news/meet-the-byron-couple-behind-the-cult-golf-fashion-label-birds-of-condor/'],
+  },
+  pierreFournier: {
+    name: 'Pierre Fournier',
+    nationality: 'French',
+    career: [{ house: 'anatomica', role: 'Founder', start: 1994, end: null }],
+    notes: 'Founded Anatomica in Paris in 1994 and opened its Japanese stores, the first as a store-in-store at United Arrows.',
+    sources: ['https://openers.jp/en/fashion/fashion_news/Xy41q', 'https://monocle.com/magazine/issues/52/fashion'],
   },
   kenichiroMatsubara: {
     name: 'Kenichiro Matsubara',
@@ -18264,7 +18385,10 @@ export const designers = {
   michalaWiesneck: {
     name: 'Michala Wiesneck',
     nationality: 'Danish',
-    career: [{ house: 'nn07', role: 'Womenswear Director', roleDetail: 'Creative direction of the former womenswear line', start: 2011, notes: 'The womenswear line later closed; exact tenure boundaries unconfirmed.' }],
+    career: [
+      { house: 'christianLacroix', role: 'Other', roleDetail: 'Design role' },
+      { house: 'nn07', role: 'Womenswear Director', roleDetail: 'Creative direction of the former womenswear line', start: 2011, notes: 'The womenswear line later closed; exact tenure boundaries unconfirmed.' },
+    ],
     notes: 'Trained at the Chambre Syndicale school in Paris and worked at Christian Lacroix and Cacharel. Later held senior design and creative roles at InWear, DAY Birger et Mikkelsen and Esprit before establishing her own M·W label. Those employers and her namesake label are not separately represented.',
     sources: ['https://michalawiesneck.com/pages/about-michala', 'https://lex.dk/NN07'],
   },
@@ -18532,6 +18656,7 @@ export const designers = {
     awards: [
       { award: AwardId.BfaEmergingDesigner, year: 2004, detail: 'New Designer' },
       { award: AwardId.BfaDesignerOfTheYear, year: 2006 },
+      { award: AwardId.AndamGrandPrize, year: 2009 },
     ],
   },
   marcoColagrossi: {
@@ -18912,7 +19037,12 @@ export const designers = {
   jeanCharlesDeCastelbajac: {
     name: 'Jean-Charles de Castelbajac',
     nationality: 'French',
-    career: [{ house: 'benetton', role: 'Artistic Director', start: 2018, end: 2020, notes: 'Men\'s and women\'s collections; left after his final collection in September 2020.' }],
+    career: [
+      { house: 'sportmax', role: 'Other', roleDetail: 'Designer for Achille Maramotti', start: 1975, sources: ['https://fr.wikipedia.org/wiki/Jean-Charles_de_Castelbajac'] },
+      { house: 'jeanCharlesDeCastelbajac', role: 'Founder', roleDetail: 'Founder and designer; left the original company in 2016 and continues the label through his own studio', start: 1978, end: null, sources: ['https://en.wikipedia.org/wiki/Jean-Charles_de_Castelbajac', 'https://jeancharlesdecastelbajac.com/contact'] },
+      { house: 'courreges', role: 'Artistic Director', start: 1993, end: 1994, sources: ['https://fr.wikipedia.org/wiki/Jean-Charles_de_Castelbajac'] },
+      { house: 'benetton', role: 'Artistic Director', start: 2018, end: 2022, notes: 'Men\'s and women\'s collections; left after his final capsule in September 2022, succeeded by Andrea Incontri.', sources: ['https://fashionunited.fr/actualite/people/benetton-se-dote-d-un-nouveau-directeur-artistique-andrea-incontri/2022072530102'] },
+    ],
   },
   katiaBarros: {
     name: 'Kátia Barros',
@@ -19021,6 +19151,7 @@ export const designers = {
     career: [{ house: 'biancaSaundersLabel', role: 'Founder', roleDetail: 'Founder and designer', start: 2017, end: null }],
     awards: [
       { award: AwardId.BfaEmergingDesigner, year: 2023, house: 'biancaSaundersLabel', detail: 'New Establishment Menswear' },
+      { award: AwardId.AndamGrandPrize, year: 2021, house: 'biancaSaundersLabel' },
     ],
   },
   pariaFarzaneh: {
@@ -19629,7 +19760,10 @@ export const designers = {
   kinjiTeramoto: {
     name: 'Kinji Teramoto',
     nationality: 'Japanese',
-    career: [{ house: 'rockyMountainFeatherbed', role: 'Other', roleDetail: 'Revived the brand; representative of 35 Summers', start: 2005, end: null }],
+    career: [
+      { house: 'rockyMountainFeatherbed', role: 'Other', roleDetail: 'Revived the brand; representative of 35 Summers', start: 2005, end: null },
+      { house: 'anatomica', role: 'Other', roleDetail: 'Co-designer, with Pierre Fournier', notes: 'Sources date the start of the partnership to 2006 or 2008.' },
+    ],
     notes: 'Vintage collector and importer whose company 35 Summers acquired the trademark and relaunched the brand from archive pieces.',
     sources: ['https://rocky-mountain-featherbed.com/en/pages/story', 'https://fashiontechnews.zozo.com/en/articles/rockymountainfeatherbed'],
   },
@@ -23856,6 +23990,9 @@ export const designers = {
       { house: 'rickOwens', role: 'Other', roleDetail: 'Intern' },
       { house: 'garethPughLabel', role: 'Founder', roleDetail: 'Founder, designer', start: 2005 },
     ],
+    awards: [
+      { award: AwardId.AndamGrandPrize, year: 2008, house: 'garethPughLabel' },
+    ],
     notes: 'Graduated from Central Saint Martins in 2003. Co-founded the Hard+Shiny studio with Carson McColl in 2018.',
   },
   rolandMouret: {
@@ -25867,6 +26004,951 @@ export const designers = {
     ],
     notes: 'Japanese name 中島輝道, also romanized Terumasa. Born in Kanazawa; studied product design in Japan and textiles at Goldsmiths, then graduated from the Royal Academy of Fine Arts Antwerp in 2010.',
     sources: ['https://www.fashionsnap.com/article/telma-nakajima-interview/', 'https://www.fashion-press.net/brands/6163'],
+  },
+  bunyaminAydin: {
+    name: 'Bünyamin Aydin',
+    nationality: 'Turkish',
+    career: [{ house: 'lesBenjamins', role: 'Founder', roleDetail: 'Founder and creative director', start: 2011, end: null }],
+    notes: 'Also spelled Bunyamin Aydin or Bünyamin Aydın. Born in Neuss, Germany, to a Turkish family that moved back to Istanbul when he was twelve. He studied in Istanbul and Geneva, then left university in 2011 to start Les Benjamins. He designed the monogram for the Turkish team’s Tokyo 2020 Olympic uniforms.',
+  },
+  hakaanYildirim: {
+    name: 'Hakaan Yildirim',
+    born: 1971,
+    nationality: 'Turkish',
+    career: [{ house: 'hakaanYildirimLabel', role: 'Founder', roleDetail: 'Founder and designer', start: 2001, end: null }],
+    awards: [
+      { award: AwardId.AndamGrandPrize, year: 2010, house: 'hakaanYildirimLabel' },
+    ],
+    notes: 'Also spelled Hakan Yıldırım. Mimar Sinan Fine Arts University graduate; won Turkey’s Young Fashion Designers Contest in 1998. Photographers Mert Alas and Marcus Piggott championed his Paris debut. He also ran the sportswear line H by Hakaan, shown at London Fashion Week from 2014.',
+  },
+  julienDavid: {
+    name: 'Julien David',
+    nationality: 'French',
+    career: [
+      { house: 'ralphLauren', role: 'Other', roleDetail: 'Designer', notes: 'After working for Narciso Rodriguez, which is not represented in the dataset. Dates are unconfirmed.' },
+      { house: 'julienDavidLabel', role: 'Founder', roleDetail: 'Founder and designer', start: 2008 },
+    ],
+    awards: [
+      { award: AwardId.AndamGrandPrize, year: 2012, house: 'julienDavidLabel' },
+    ],
+    notes: 'Parsons School of Design graduate (2003). Moved to Tokyo in 2006, freelanced, then launched his label there.',
+  },
+  johannaSenyk: {
+    name: 'Johanna Senyk',
+    nationality: 'French',
+    career: [{ house: 'wandaNylon', role: 'Founder', roleDetail: 'Co-founder and designer', start: 2012 }],
+    awards: [
+      { award: AwardId.AndamGrandPrize, year: 2016, house: 'wandaNylon' },
+    ],
+    notes: 'Born in Tours. Worked as a fashion editor for alternative magazines and as a casting director before launching Wanda Nylon; designed alone from 2015. Launched Françoise, not represented in the dataset, in 2018.',
+  },
+  peterHornstein: {
+    name: 'Peter Hornstein',
+    nationality: 'German',
+    career: [{ house: 'wandaNylon', role: 'Founder', roleDetail: 'Co-founder', start: 2012, end: 2015 }],
+    notes: 'Stylist who co-founded Wanda Nylon with Johanna Senyk; the pair split in 2015.',
+  },
+  louisGabrielNouchi: {
+    name: 'Louis-Gabriel Nouchi',
+    nationality: 'French',
+    career: [
+      { house: 'rafSimonsLabel', role: 'Other', roleDetail: 'Design team assistant', notes: 'About a year; dates are unconfirmed.' },
+      { house: 'lgn', role: 'Founder', roleDetail: 'Founder and designer', start: 2017, end: null },
+    ],
+    awards: [
+      { award: AwardId.AndamGrandPrize, year: 2023, house: 'lgn' },
+    ],
+    notes: 'Studied medicine and law before fashion at La Cambre in Brussels. Began at Vogue Paris before Raf Simons. Won the Camper and Palais de Tokyo prizes at the 2014 Hyères Festival.',
+  },
+  christopherEsber: {
+    name: 'Christopher Esber',
+    nationality: 'Australian',
+    career: [{ house: 'christopherEsberLabel', role: 'Founder', roleDetail: 'Founder and designer', start: 2010, end: null }],
+    awards: [
+      { award: AwardId.AndamGrandPrize, year: 2024, house: 'christopherEsberLabel' },
+    ],
+    notes: 'Studied at TAFE NSW’s Fashion Design Studio and apprenticed with a Sydney tailor. Won the L’Oréal National Designer Award in 2012.',
+  },
+  marieAdamLeenaerdt: {
+    name: 'Marie Adam-Leenaerdt',
+    nationality: 'Belgian',
+    career: [
+      { house: 'balenciaga', role: 'Other', roleDetail: 'Ready-to-wear designer', notes: 'Entry-level role under Demna between graduating in 2020 and launching her label; dates are unconfirmed.' },
+      { house: 'givenchy', role: 'Other', roleDetail: 'Designer', notes: 'Brief entry-level role between 2020 and 2023; dates are unconfirmed.' },
+      { house: 'marieAdamLeenaerdtLabel', role: 'Founder', roleDetail: 'Founder and designer', start: 2023, end: null },
+    ],
+    awards: [
+      { award: AwardId.AndamGrandPrize, year: 2026, house: 'marieAdamLeenaerdtLabel' },
+    ],
+    notes: 'Graduated from La Cambre in Brussels in 2020. LVMH Prize finalist in 2024.',
+  },
+  sachaWalckhoff: {
+    name: 'Sacha Walckhoff',
+    nationality: 'French',
+    career: [
+      { house: 'christianLacroix', role: 'Other', roleDetail: 'Design assistant and right hand to Christian Lacroix', start: 1992, end: 2009 },
+      { house: 'christianLacroix', role: 'Creative Director', start: 2010, notes: 'Appointed by the Falic Group owners after Lacroix left; some sources give 2009. Current status after the 2025 sale to Sociedad Textil Lonia is unconfirmed.' },
+    ],
+    notes: 'Joined Christian Lacroix in 1992, after interviewing for a knitwear job. As creative director he led the brand’s menswear, home, stationery and licensed design.',
+    sources: ['https://wmagazine.com/story/five-minutes-with-sacha-walckh', 'https://www.dazeddigital.com/fashion/article/10451/1/sacha-walckhoff-at-christian-lacroix'],
+  },
+  stephaneRolland: {
+    name: 'Stéphane Rolland',
+    nationality: 'French',
+    career: [
+      { house: 'balenciaga', role: 'Menswear Director', roleDetail: 'Balenciaga menswear', start: 1987, end: 1996, approximate: true, notes: 'Joined at about 20 and was promoted within a year; sources describe the title as menswear creative director or artistic director.' },
+      { house: 'stephaneRolland', role: 'Founder', start: 2007, end: null },
+    ],
+    notes: 'Grew up in Argentina, Paraguay and the French West Indies. Spent about ten years designing couture and ready-to-wear at Jean-Louis Scherrer, which is not represented, before launching his own house with a first couture show on 2 July 2007.',
+    sources: ['https://en.wikipedia.org/wiki/St%C3%A9phane_Rolland', 'https://www.vam.ac.uk/articles/fashion-in-motion-stephane-rolland'],
+  },
+  julienFournie: {
+    name: 'Julien Fournié',
+    nationality: 'French',
+    career: [
+      { house: 'ninaRicci', role: 'Other', roleDetail: 'Early design role' },
+      { house: 'dior', role: 'Other', roleDetail: 'Early design role' },
+      { house: 'givenchy', role: 'Other', roleDetail: 'Haute couture design role' },
+      { house: 'jeanPaulGaultier', role: 'Other', roleDetail: 'Haute couture design assistant' },
+      { house: 'julienFournie', role: 'Founder', start: 2009, end: null },
+    ],
+    notes: 'Studied medicine before the Chambre Syndicale de la Haute Couture school. At Gaultier he researched fabrics and embroidery and worked on Madonna’s Drowned World Tour costumes. Then worked for Claude Montana, and in 2003 became creative director of Torrente, first for ready-to-wear and then the whole house; neither label is represented.',
+    sources: ['https://www.julienfournie.com/en/who-is-julien-fournie/', 'https://en.wikipedia.org/wiki/Julien_Fourni%C3%A9'],
+  },
+  saraChraibi: {
+    name: 'Sara Chraïbi',
+    born: 1982,
+    nationality: 'Moroccan',
+    career: [
+      { house: 'maisonSaraChraibi', role: 'Founder', roleDetail: 'Founder and artistic director', start: 2011, end: null },
+    ],
+    notes: 'Born in Rabat, where she learned embroidery and sewing from her mother. Studied architecture in Rabat and architectural theory in Paris.',
+    sources: ['https://www.thenationalnews.com/lifestyle/luxury/2023/04/08/sara-chraibis-morocco-inspired-couture-channels-community-and-feminine-energy', 'https://www.fhcm.paris/en/node/662'],
+  },
+  georgesHobeika: {
+    name: 'Georges Hobeika',
+    nationality: 'Lebanese',
+    career: [
+      { house: 'georgesHobeika', role: 'Founder', start: 1995, end: null },
+    ],
+  },
+  jadHobeika: {
+    name: 'Jad Hobeika',
+    nationality: 'Lebanese',
+    career: [
+      { house: 'georgesHobeika', role: 'Co-Creative Director', roleDetail: 'Joint creative director with his father, Georges Hobeika', start: 2022, end: null, notes: 'Involved in the creative process from 2019; named joint creative director in June 2022.' },
+    ],
+    sources: ['https://hk.fashionnetwork.com/news/Georges-Hobeika-confirms-son-Jad-as-joint-creative-director,1419494.html'],
+  },
+  ramiAlAliDesigner: {
+    name: 'Rami Al Ali',
+    nationality: 'Syrian',
+    career: [
+      { house: 'ramiAlAli', role: 'Founder', roleDetail: 'Founder and creative director', start: 2001, end: null },
+    ],
+    notes: 'Graduated from the College of Fine Arts in Damascus in 1995 and moved to Dubai in 1996, working for regional fashion houses in Dubai and Beirut before opening his atelier. Mentor at ESMOD Dubai since 2017.',
+    sources: ['https://ramialali.com/pages/the-designer', 'https://www.thenationalnews.com/magazine/2025/09/11/syrian-designer-rami-al-ali-is-at-home-on-the-global-stage'],
+  },
+  imaneAyissiDesigner: {
+    name: 'Imane Ayissi',
+    nationality: 'Cameroonian',
+    career: [
+      { house: 'imaneAyissi', role: 'Founder', roleDetail: 'Founder and artistic director', start: 2004, end: null, notes: 'Showed annual collections in Paris from 1992; the FHCM dates the house to 2004.' },
+    ],
+    notes: 'Born in Cameroon in 1969; danced with the National Ballet of Cameroon and worked as a stylist for a Cameroonian ready-to-wear workshop. After moving to Paris in the early 1990s he modelled on the runway for houses including Dior, Givenchy, Lanvin, Saint Laurent and Valentino.',
+    sources: ['https://imane-ayissi.com/en/pages/la-maison', 'https://en.wikipedia.org/wiki/Imane_Ayissi'],
+  },
+  ulyanaSergeenkoDesigner: {
+    name: 'Ulyana Sergeenko',
+    nationality: 'Russian',
+    career: [
+      { house: 'ulyanaSergeenko', role: 'Founder', roleDetail: 'Founder and creative director', start: 2011, end: null },
+    ],
+    notes: 'Born in 1979 in Ust-Kamenogorsk, Kazakh SSR; studied philology at St Petersburg State University. A fashion collector and couture client before launching her label.',
+    sources: ['https://en.wikipedia.org/wiki/Ulyana_Sergeenko'],
+  },
+  rabihKayrouz: {
+    name: 'Rabih Kayrouz',
+    nationality: 'Lebanese',
+    career: [
+      { house: 'dior', role: 'Other', roleDetail: 'Atelier trainee', end: 1995, approximate: true },
+      { house: 'chanel', role: 'Other', roleDetail: 'Atelier trainee', end: 1995, approximate: true },
+      { house: 'maisonRabihKayrouz', role: 'Founder', roleDetail: 'Founder and creative director', start: 1998, end: null },
+    ],
+    notes: 'Born in Lebanon in 1973; moved to Paris at 16 and studied at the École de la Chambre Syndicale de la Couture Parisienne, then trained for several months in the Dior and Chanel ateliers before returning to Beirut in 1995. Co-founded the Starch Foundation for young Lebanese designers with Tala Hajjar in 2008.',
+    sources: ['https://www.maisonrabihkayrouz.com/en/mrk/about', 'https://soularabia.net/en/the-brand-file-maison-rabih-kayrouz/', 'https://en.wikipedia.org/wiki/Rabih_Kayrouz'],
+  },
+  wonDukhyun: {
+    name: 'Won Dukhyun',
+    career: [
+      { house: 'blankof', role: 'Founder', start: 2011, end: null },
+    ],
+    notes: 'Also written Duk Hyun Won. Founded BLANKOF in Seoul and leads its in-house bag factory.',
+    sources: ['https://hbx.com/men/brands/blankof', 'https://uk.graphpaper-tokyo.com/blogs/production-notes/blankof-for-graphpaper'],
+  },
+  paulFrankSunich: {
+    name: 'Paul Frank Sunich',
+    career: [
+      { house: 'paulFrank', role: 'Founder', start: 1995, end: 2005 },
+      { house: 'paulFrank', role: 'Other', roleDetail: 'Director of Creative Development', start: 2016 },
+    ],
+    notes: 'Started the business in 1995 with partners Ryan Heuser and John Oswald, sewing vinyl wallets and bags. Left the company in 2005 after a dispute with his partners and lost the right to the name; Saban Brands brought him back in 2016.',
+    sources: ['https://en.wikipedia.org/wiki/Paul_Frank', 'https://fashionunited.com/news/people/designer-paul-frank-reunites-with-his-original-brand-paul-frank-industries/2016020310053'],
+  },
+  shinMurayama: {
+    name: 'Shin Murayama',
+    born: 1977,
+    career: [
+      { house: 'twoness', role: 'Founder', start: 2014 },
+    ],
+    notes: 'Mask maker and soft sculptor born in Niigata in 1977; graduated from Bunka Fashion College and moved to the United States in 2008. Earlier made one-of-a-kind clothing as The Library Police with Taku Midorikawa, and returned to Japan in 2023.',
+    sources: ['https://www.shinmurayama.com', 'https://uk.stussy.com/blogs/features/stussy-twoness'],
+  },
+  joseNeves: {
+    name: 'José Neves',
+    nationality: 'Portuguese',
+    career: [
+      { house: 'swearLondon', role: 'Founder', start: 1997, sources: ['https://fashionunited.com/news/fashion/swear-footwear-relaunches-to-offer-luxury-customisation/2017091417335'] },
+      { house: 'farfetch', role: 'Founder', roleDetail: 'Founder and CEO', start: 2007, end: 2024, sources: ['https://en.wikipedia.org/wiki/Farfetch'] },
+    ],
+    notes: 'Founded the London footwear brand Swear and a fashion software business before launching Farfetch in 2007; left Farfetch after Coupang’s 2024 takeover.',
+  },
+  youngLah: {
+    name: 'Young Lah',
+    nationality: 'South Korean',
+    career: [{
+      house: 'helinox', role: 'Founder', roleDetail: 'Founder and CEO', start: 2009, end: null,
+      notes: 'Korean name Ra Young-hwan (라영환). Son of DAC founder Jake Lah; still described as Helinox CEO in 2025–2026 Korean press.',
+      sources: ['https://www.hankyung.com/article/2025082014991', 'https://helinox.com/pages/jake-lah'],
+    }],
+  },
+  jakeLah: {
+    name: 'Jake Lah',
+    nationality: 'South Korean',
+    career: [{
+      house: 'helinox', role: 'Founder', roleDetail: 'Co-founder', start: 2009,
+      sources: ['https://helinox.com/pages/jake-lah'],
+    }],
+    notes: 'Founder of DAC (Dong-A Aluminum), the tent-pole maker whose aluminium alloys and pole technology underpin Helinox furniture; co-founded Helinox with his son Young.',
+  },
+  frankVanWezel: {
+    name: 'Frank van Wezel',
+    nationality: 'Dutch',
+    career: [{ house: 'hiTec', role: 'Founder', roleDetail: 'Founder; chairman', start: 1974 }],
+    notes: 'Dutch businessman who founded Hi-Tec Sports in Shoeburyness, Essex, in 1974, floated it on the London Stock Exchange in 1988 and bought it back in 2000. His son Ed van Wezel became CEO in 2011.',
+    sources: ['https://en.wikipedia.org/wiki/Hi-Tec', 'https://hi-tec.com/pages/our-story'],
+  },
+  masatoUeda: {
+    name: 'Masato Ueda',
+    nationality: 'Japanese',
+    career: [{ house: 'reproductionOfFound', role: 'Founder', roleDetail: 'Founder, designer', start: 2016, end: null }],
+    notes: 'Brand director at the Tokyo store n°44 from 1997 to 2009 and a collector of vintage military shoes before founding REPRODUCTION OF FOUND, where he holds the sole creative role.',
+    sources: ['https://www.highsnobiety.com/p/reproduction-of-found-interview/'],
+  },
+  dafOrlovsky: {
+    name: 'Daf Orlovsky',
+    nationality: 'Russian',
+    career: [{ house: 'siberiaHills', role: 'Founder', roleDetail: 'Founder, designer', start: 2017 }],
+    notes: 'Los Angeles-based designer of Russian background; Siberia Hills takes its name from the designer’s Siberian roots.',
+    sources: ['https://highsnobiety.com/p/siberia-hills-utr', 'https://hbx.com/brands/siberia-hills'],
+  },
+  kylieJenner: {
+    name: 'Kylie Jenner',
+    nationality: 'American',
+    career: [{ house: 'khy', role: 'Founder', roleDetail: 'Founder and creative director', start: 2023, end: null }],
+    notes: 'Television personality and founder of Kylie Cosmetics, who launched Khy in 2023 and leads it as creative director.',
+    sources: ['https://khy.com/pages/about-us', 'https://fashionunited.com/news/fashion/kylie-jenner-refreshes-khy-as-a-wardrobe-first-fashion-label/2026050572166'],
+  },
+  natalieMassenet: {
+    name: 'Natalie Massenet',
+    nationality: 'American-British',
+    career: [{ house: 'netAPorter', role: 'Founder', roleDetail: 'Founder and executive chairman', start: 2000, end: 2015 }],
+    notes: 'Former fashion journalist at Women’s Wear Daily and Tatler who launched NET-A-PORTER in 2000; left in 2015 when it merged with YOOX, and later co-founded the venture firm Imaginary Ventures.',
+    sources: ['https://en.wikipedia.org/wiki/Natalie_Massenet'],
+  },
+  susanneBotschen: {
+    name: 'Susanne Botschen',
+    career: [{ house: 'mytheresa', role: 'Founder', roleDetail: 'Co-founder', start: 1987 }],
+    notes: 'Opened the THERESA boutique in Munich with her husband Christoph Botschen and co-founded its online shop in 2006.',
+    sources: ['https://en.wikipedia.org/wiki/Mytheresa'],
+  },
+  christophBotschen: {
+    name: 'Christoph Botschen',
+    career: [{ house: 'mytheresa', role: 'Founder', roleDetail: 'Co-founder', start: 1987 }],
+    notes: 'Opened the THERESA boutique in Munich with his wife Susanne Botschen and co-founded its online shop in 2006.',
+    sources: ['https://en.wikipedia.org/wiki/Mytheresa'],
+  },
+  johnSkelton: {
+    name: 'John Skelton',
+    nationality: 'British',
+    career: [
+      { house: 'lnCc', role: 'Founder', roleDetail: 'Co-founder and creative director', start: 2010 },
+      { house: 'selfridges', role: 'Other', roleDetail: 'Buyer' },
+    ],
+    notes: 'Buyer at Selfridges, Harrods and oki-ni before co-founding LN-CC; stayed on as creative director when The Level Group bought the business out of administration in 2014.',
+    sources: ['https://www.businessoffashion.com/articles/retail/bof-exclusive-the-second-coming-of-ln-cc', 'https://www.anothermag.com/fashion-beauty/2057/john-skelton-ln-cc'],
+  },
+  danMitchell: {
+    name: 'Dan Mitchell',
+    career: [{ house: 'lnCc', role: 'Founder', roleDetail: 'Co-founder', start: 2010 }],
+    sources: ['https://fashionmagazine.com/style/ln-cc-the-london-space-of-the-verge-of-a-shopping-evolution/'],
+  },
+  luisaJaquin: {
+    name: 'Luisa Jaquin',
+    nationality: 'French',
+    career: [{ house: 'luisaviaroma', role: 'Founder', roleDetail: 'Co-founder', start: 1929 }],
+    notes: 'French straw-hat maker whose name the LUISA boutique on Florence’s Via Roma carried; grandmother of Andrea Panconesi.',
+    sources: ['https://www.luisaviaroma.com/en/contactus/about-us'],
+  },
+  lidoPanconesi: {
+    name: 'Lido Panconesi',
+    nationality: 'Italian',
+    career: [{ house: 'luisaviaroma', role: 'Founder', roleDetail: 'Co-founder', start: 1929 }],
+    sources: ['https://www.luisaviaroma.com/en/contactus/about-us'],
+  },
+  harryGordonSelfridge: {
+    name: 'Harry Gordon Selfridge',
+    nationality: 'American-British',
+    career: [{ house: 'selfridges', role: 'Founder', start: 1909, end: 1941 }],
+    notes: 'Chicago retailer who rose to partner at Marshall Field’s before moving to London and opening Selfridges on Oxford Street in 1909; forced out of the company in 1941.',
+    sources: ['https://en.wikipedia.org/wiki/Harry_Gordon_Selfridge'],
+  },
+  claudioAntonioli: {
+    name: 'Claudio Antonioli',
+    nationality: 'Italian',
+    career: [{ house: 'antonioli', role: 'Founder', start: 1987, end: null }],
+    notes: 'Milan retailer who co-founded New Guards Group in 2015 with Davide De Giglio and Marcelo Burlon, and has owned Ann Demeulemeester since 2020.',
+    sources: ['https://en.wikipedia.org/wiki/Claudio_Antonioli', 'https://antonioli.eu/en/pages/storia'],
+  },
+  timothyGrindle: {
+    name: 'Timothy Grindle',
+    career: [{ house: 'canoeClub', role: 'Founder', start: 2017 }],
+    notes: 'Moved from Chicago to Boulder to open Canoe Club.',
+    sources: ['https://boulderdowntown.com/visit/my-boulder/feature/afternoon-stroll-with-canoe-club'],
+  },
+  horaceSaks: {
+    name: 'Horace Saks',
+    nationality: 'American',
+    career: [{ house: 'saksFifthAvenue', role: 'Founder', roleDetail: 'Co-founder', start: 1924, end: 1926 }],
+    notes: 'Son of Saks & Company founder Andrew Saks; opened the Fifth Avenue store with Bernard Gimbel and ran it until his death in 1926.',
+    sources: ['https://en.wikipedia.org/wiki/Saks_Fifth_Avenue'],
+  },
+  bernardGimbel: {
+    name: 'Bernard Gimbel',
+    nationality: 'American',
+    career: [{ house: 'saksFifthAvenue', role: 'Founder', roleDetail: 'Co-founder', start: 1924 }],
+    notes: 'Head of the Gimbels department-store family, which merged Saks & Company into its business in 1923 before the Fifth Avenue store opened.',
+    sources: ['https://en.wikipedia.org/wiki/Saks_Fifth_Avenue'],
+  },
+  laureHeriardDubreuil: {
+    name: 'Laure Hériard Dubreuil',
+    nationality: 'French',
+    career: [{ house: 'theWebster', role: 'Founder', roleDetail: 'Founder and CEO', start: 2009, end: null }],
+    notes: 'Moved from Paris to Miami in 2007 and opened The Webster in a restored Art Deco hotel in South Beach; kept a stake and continued to lead it after Frasers Group bought a majority in 2025.',
+    sources: ['https://thewebster.com/about', 'https://fashionunited.com/news/business/frasers-group-becomes-majority-stakeholder-in-luxury-retailer-the-webster/2025100968632'],
+  },
+  tommyPerse: {
+    name: 'Tommy Perse',
+    nationality: 'American',
+    career: [{ house: 'maxfield', role: 'Founder', start: 1969 }],
+    notes: 'Father of designer James Perse, who began by selling caps in the store.',
+    sources: ['https://www.businessoffashion.com/community/people/tommy-perse', 'https://www.maxfieldla.com/pages/about-us'],
+  },
+  alexDanino: {
+    name: 'Alex Danino',
+    nationality: 'Canadian',
+    career: [{ house: 'rooney', role: 'Founder', roleDetail: 'Founder and owner', start: 2006 }],
+    notes: 'Opened Rooney in Old Montreal in 2006 because he felt the city’s clothing shops offered too little variety; runs it with his wife Michelle.',
+    sources: ['https://www.complex.com/style/2010/02/retail-spotlight-rooney-montreal-canada', 'https://www.discobrands.co/brands/rooney'],
+  },
+  saagerDilawri: {
+    name: 'Saager Dilawri',
+    nationality: 'Canadian',
+    career: [{ house: 'neighbour', role: 'Founder', roleDetail: 'Founder and buyer', start: 2011, end: null }],
+    notes: 'Studied at Parsons in New York and worked at the menswear label Unis before returning to Vancouver to open Neighbour in Gastown in 2011; runs the stores with his wife Karyna Schultz.',
+    sources: ['https://www.highsnobiety.com/p/neighbour-store-interview/', 'https://fashionmagazine.com/style/neighbour-concept-storeb-vancouver-saager-dilawri/'],
+  },
+  louiseDirks: {
+    name: 'Louise Dirks',
+    nationality: 'Canadian',
+    career: [{ house: 'gravitypope', role: 'Founder', roleDetail: 'Founder and owner', start: 1990 }],
+    notes: 'Opened the first gravitypope shoe store on Whyte Avenue in Edmonton in 1990 and expanded it across Canada.',
+    sources: ['https://scoutmagazine.ca/2014/10/01/gravitypope/', 'https://www.gravitypope.com/blogs/press/edmonton-made-interview-with-louise-dirks'],
+  },
+  harryRosen: {
+    name: 'Harry Rosen',
+    born: 1931,
+    died: 2023,
+    nationality: 'Canadian',
+    career: [{ house: 'harryRosen', role: 'Founder', roleDetail: 'Co-founder', start: 1954 }],
+    notes: 'Opened a made-to-measure menswear shop in Toronto’s Cabbagetown with his brother Lou in 1954 and built it into a national chain; his son Larry became CEO in 2000. Died in 2023 aged 92.',
+    sources: ['https://www.harryrosen.com/en/about', 'https://newswire.ca/news-releases/entrepreneur-and-visionary-harry-rosen-has-passed-away-at-the-age-of-92-868140507.html'],
+  },
+  louRosen: {
+    name: 'Lou Rosen',
+    nationality: 'Canadian',
+    career: [{ house: 'harryRosen', role: 'Founder', roleDetail: 'Co-founder', start: 1954 }],
+    notes: 'Brother of Harry Rosen, with whom he opened the first Harry Rosen store in 1954.',
+    sources: ['https://www.harryrosen.com/en/about'],
+  },
+  richardSears: {
+    name: 'Richard Sears',
+    born: 1863,
+    died: 1914,
+    nationality: 'American',
+    career: [{ house: 'sears', role: 'Founder', roleDetail: 'Co-founder', start: 1893, end: 1908 }],
+    notes: 'Railway station agent who started a mail-order watch business in 1886 and founded Sears, Roebuck and Co. with Alvah Roebuck; left the presidency in 1908.',
+    sources: ['https://en.wikipedia.org/wiki/Sears'],
+  },
+  alvahRoebuck: {
+    name: 'Alvah Roebuck',
+    born: 1864,
+    died: 1948,
+    nationality: 'American',
+    career: [{ house: 'sears', role: 'Founder', roleDetail: 'Co-founder; watchmaker', start: 1893, end: 1895 }],
+    notes: 'Watchmaker hired by Richard Sears in 1887; co-founded Sears, Roebuck and Co. and sold his share in 1895.',
+    sources: ['https://en.wikipedia.org/wiki/Sears'],
+  },
+  charlesHenryHarrod: {
+    name: 'Charles Henry Harrod',
+    born: 1799,
+    died: 1885,
+    nationality: 'British',
+    career: [{ house: 'harrods', role: 'Founder', start: 1849 }],
+    notes: 'Tea merchant who took over a small Knightsbridge grocery in 1849; his son Charles Digby Harrod built it into a department store.',
+    sources: ['https://en.wikipedia.org/wiki/Harrods'],
+  },
+  johnSimons: {
+    name: 'John Simons',
+    nationality: 'Canadian',
+    career: [{ house: 'simons', role: 'Founder', start: 1840 }],
+    notes: 'Son of Scottish immigrants who opened a dry-goods store in Quebec City in 1840; his descendants still run Simons.',
+    sources: ['https://en.wikipedia.org/wiki/La_Maison_Simons', 'https://thecanadianencyclopedia.ca/en/article/la-maison-simons'],
+  },
+  harryDrakopoulos: {
+    name: 'Harry Drakopoulos',
+    nationality: 'Canadian',
+    career: [{ house: 'offTheHook', role: 'Founder', roleDetail: 'Co-founder', start: 1999 }],
+    notes: 'Co-founded Off The Hook in Montreal in 1999 with his cousin Angelo Destounis.',
+    sources: ['https://encyclomodeqc.musee-mccord-stewart.ca/en/?p=2021'],
+  },
+  angeloDestounis: {
+    name: 'Angelo Destounis',
+    nationality: 'Canadian',
+    career: [{ house: 'offTheHook', role: 'Founder', roleDetail: 'Co-founder', start: 1999 }],
+    notes: 'Co-founded Off The Hook in Montreal in 1999 with his cousin Harry Drakopoulos.',
+    sources: ['https://encyclomodeqc.musee-mccord-stewart.ca/en/?p=2021'],
+  },
+  steveSanderson: {
+    name: 'Steve Sanderson',
+    nationality: 'British',
+    career: [{ house: 'oiPolloi', role: 'Founder', roleDetail: 'Co-founder', start: 2002, end: 2021 }],
+    notes: 'Opened Oi Polloi in Manchester with Nigel Lawson in 2002; both stepped away after JD Sports bought it in 2021.',
+    sources: ['https://fashionunited.com/executive/management/jd-sports-acquires-british-menswear-retailer-oi-polloi/2021051039849', 'https://universalworks.com/blogs/articles/steve-sanderson-of-oi-polloi'],
+  },
+  nigelLawson: {
+    name: 'Nigel Lawson',
+    nationality: 'British',
+    career: [{ house: 'oiPolloi', role: 'Founder', roleDetail: 'Co-founder', start: 2002, end: 2021 }],
+    notes: 'Co-founder of the Manchester menswear shop Oi Polloi (not the British politician of the same name); stepped away after its 2021 sale to JD Sports.',
+    sources: ['https://fashionunited.com/executive/management/jd-sports-acquires-british-menswear-retailer-oi-polloi/2021051039849'],
+  },
+  lorenzoHadar: {
+    name: 'Lorenzo Hadar',
+    nationality: 'American',
+    career: [{ house: 'hLorenzo', role: 'Founder', start: 1984 }],
+    notes: 'Opened the boutique La Mirage on Sunset Boulevard with his wife in 1982 and the first H. Lorenzo in 1984; his son Mac Hadar now runs the business.',
+    sources: ['https://www.yahoo.com/lifestyle/h-lorenzo-opens-men-store-090010880.html'],
+  },
+  adolfJandorf: {
+    name: 'Adolf Jandorf',
+    born: 1870,
+    died: 1932,
+    nationality: 'German',
+    career: [{ house: 'kadewe', role: 'Founder', start: 1907, end: 1927 }],
+    notes: 'Berlin department-store owner who opened KaDeWe in 1907 and sold it to Hermann Tietz in 1927.',
+    sources: ['https://en.wikipedia.org/wiki/KaDeWe'],
+  },
+  julesJaluzot: {
+    name: 'Jules Jaluzot',
+    born: 1834,
+    died: 1916,
+    nationality: 'French',
+    career: [{ house: 'printemps', role: 'Founder', roleDetail: 'Co-founder', start: 1865 }],
+    notes: 'Former Bon Marché employee who founded Printemps with Jean-Alfred Duclos in 1865.',
+    sources: ['https://en.wikipedia.org/wiki/Printemps'],
+  },
+  jeanAlfredDuclos: {
+    name: 'Jean-Alfred Duclos',
+    nationality: 'French',
+    career: [{ house: 'printemps', role: 'Founder', roleDetail: 'Co-founder', start: 1865 }],
+    notes: 'Co-founded Printemps with Jules Jaluzot in 1865.',
+    sources: ['https://en.wikipedia.org/wiki/Printemps'],
+  },
+  theophileBader: {
+    name: 'Théophile Bader',
+    born: 1864,
+    died: 1942,
+    nationality: 'French',
+    career: [{ house: 'galeriesLafayette', role: 'Founder', roleDetail: 'Co-founder', start: 1893 }],
+    notes: 'Alsatian-born merchant who opened Galeries Lafayette with his cousin Alphonse Kahn in 1893.',
+    sources: ['https://en.wikipedia.org/wiki/Galeries_Lafayette'],
+  },
+  alphonseKahn: {
+    name: 'Alphonse Kahn',
+    nationality: 'French',
+    career: [{ house: 'galeriesLafayette', role: 'Founder', roleDetail: 'Co-founder', start: 1893 }],
+    notes: 'Cousin of Théophile Bader and co-founder of Galeries Lafayette in 1893.',
+    sources: ['https://en.wikipedia.org/wiki/Galeries_Lafayette'],
+  },
+  tanjiKosuge: {
+    name: 'Tanji Kosuge',
+    nationality: 'Japanese',
+    career: [{ house: 'isetan', role: 'Founder', start: 1886 }],
+    notes: 'Opened Iseya Tanji Gofukuten, a kimono and textile shop in Kanda, Tokyo, in 1886, the business that became Isetan.',
+    sources: ['https://en.wikipedia.org/wiki/Isetan'],
+  },
+  joyceMa: {
+    name: 'Joyce Ma',
+    born: 1946,
+    died: 2023,
+    nationality: 'Hong Kong',
+    career: [{ house: 'joyce', role: 'Founder', start: 1970 }],
+    notes: 'Hong Kong retailer who opened Joyce in the Mandarin Oriental in 1970 and introduced many European and Japanese designers to Asian customers.',
+    sources: ['https://en.wikipedia.org/wiki/Joyce_Ma'],
+  },
+  joanBurstein: {
+    name: 'Joan Burstein',
+    born: 1926,
+    nationality: 'British',
+    career: [{ house: 'browns', role: 'Founder', roleDetail: 'Co-founder and buyer', start: 1970 }],
+    notes: 'Known as “Mrs B”; opened Browns with her husband Sidney in 1970 and became known for spotting designers early, including buying John Galliano’s 1984 graduate collection.',
+    sources: ['https://en.wikipedia.org/wiki/Browns_(fashion_boutique)'],
+  },
+  sidneyBurstein: {
+    name: 'Sidney Burstein',
+    died: 2010,
+    nationality: 'British',
+    career: [{ house: 'browns', role: 'Founder', roleDetail: 'Co-founder', start: 1970 }],
+    notes: 'Co-founded Browns with his wife Joan in 1970.',
+    sources: ['https://en.wikipedia.org/wiki/Browns_(fashion_boutique)'],
+  },
+  benjaminHarvey: {
+    name: 'Benjamin Harvey',
+    nationality: 'British',
+    career: [{ house: 'harveyNichols', role: 'Founder', start: 1831 }],
+    notes: 'Opened a linen shop in Knightsbridge in 1831; James Nichols later joined the business, giving Harvey Nichols its name.',
+    sources: ['https://en.wikipedia.org/wiki/Harvey_Nichols'],
+  },
+  hermanBergdorf: {
+    name: 'Herman Bergdorf',
+    nationality: 'American',
+    career: [{ house: 'bergdorfGoodman', role: 'Founder', roleDetail: 'Co-founder; tailor', start: 1899 }],
+    notes: 'Alsatian-born tailor whose New York shop became Bergdorf Goodman when Edwin Goodman joined him; he later sold his share and retired to France.',
+    sources: ['https://en.wikipedia.org/wiki/Bergdorf_Goodman'],
+  },
+  edwinGoodman: {
+    name: 'Edwin Goodman',
+    nationality: 'American',
+    career: [{ house: 'bergdorfGoodman', role: 'Founder', roleDetail: 'Co-founder', start: 1899 }],
+    notes: 'Tailor who joined Herman Bergdorf’s shop and took it over, moving Bergdorf Goodman to its Fifth Avenue site in 1928.',
+    sources: ['https://en.wikipedia.org/wiki/Bergdorf_Goodman'],
+  },
+  herbertMarcus: {
+    name: 'Herbert Marcus',
+    nationality: 'American',
+    career: [{ house: 'neimanMarcus', role: 'Founder', roleDetail: 'Co-founder', start: 1907 }],
+    notes: 'Co-founded Neiman Marcus in Dallas in 1907 with his sister Carrie Marcus Neiman and her husband Al Neiman; father of Stanley Marcus.',
+    sources: ['https://en.wikipedia.org/wiki/Neiman_Marcus'],
+  },
+  carrieMarcusNeiman: {
+    name: 'Carrie Marcus Neiman',
+    nationality: 'American',
+    career: [{ house: 'neimanMarcus', role: 'Founder', roleDetail: 'Co-founder; buyer', start: 1907 }],
+    notes: 'Co-founded Neiman Marcus in 1907 and led its fashion buying.',
+    sources: ['https://en.wikipedia.org/wiki/Neiman_Marcus'],
+  },
+  alNeiman: {
+    name: 'Al Neiman',
+    nationality: 'American',
+    career: [{ house: 'neimanMarcus', role: 'Founder', roleDetail: 'Co-founder', start: 1907 }],
+    notes: 'Co-founded Neiman Marcus in 1907 with his wife Carrie and her brother Herbert Marcus.',
+    sources: ['https://en.wikipedia.org/wiki/Neiman_Marcus'],
+  },
+  lymanBloomingdale: {
+    name: 'Lyman Bloomingdale',
+    nationality: 'American',
+    career: [{ house: 'bloomingdales', role: 'Founder', roleDetail: 'Co-founder', start: 1872 }],
+    notes: 'Opened the first Bloomingdale’s store with his brother Joseph in 1872.',
+    sources: ['https://en.wikipedia.org/wiki/Bloomingdale%27s'],
+  },
+  josephBloomingdale: {
+    name: 'Joseph Bloomingdale',
+    nationality: 'American',
+    career: [{ house: 'bloomingdales', role: 'Founder', roleDetail: 'Co-founder', start: 1872 }],
+    notes: 'Opened the first Bloomingdale’s store with his brother Lyman in 1872.',
+    sources: ['https://en.wikipedia.org/wiki/Bloomingdale%27s'],
+  },
+  rowlandHMacy: {
+    name: 'Rowland Hussey Macy',
+    born: 1822,
+    died: 1877,
+    nationality: 'American',
+    career: [{ house: 'macys', role: 'Founder', start: 1858, end: 1877 }],
+    notes: 'Former whaler who ran several unsuccessful dry-goods stores, including in Haverhill, Massachusetts, before opening R. H. Macy & Co. in New York in 1858.',
+    sources: ['https://en.wikipedia.org/wiki/Macy%27s'],
+  },
+  fredSegal: {
+    name: 'Fred Segal',
+    born: 1933,
+    died: 2022,
+    nationality: 'American',
+    career: [{ house: 'fredSegal', role: 'Founder', start: 1961 }],
+    notes: 'Opened a jeans shop on Melrose Avenue in 1961 that grew into the Fred Segal stores of independently run boutiques.',
+    sources: ['https://en.wikipedia.org/wiki/Fred_Segal'],
+  },
+  johnWNordstrom: {
+    name: 'John W. Nordstrom',
+    born: 1871,
+    died: 1963,
+    nationality: 'American',
+    career: [{ house: 'nordstrom', role: 'Founder', roleDetail: 'Co-founder', start: 1901 }],
+    notes: 'Swedish-born immigrant who used money from the Klondike gold rush to open the Wallin & Nordstrom shoe store in Seattle in 1901.',
+    sources: ['https://en.wikipedia.org/wiki/Nordstrom'],
+  },
+  carlWallin: {
+    name: 'Carl F. Wallin',
+    nationality: 'American',
+    career: [{ house: 'nordstrom', role: 'Founder', roleDetail: 'Co-founder; shoemaker', start: 1901 }],
+    notes: 'Seattle shoemaker who opened Wallin & Nordstrom with John W. Nordstrom in 1901 and later sold his share to the Nordstrom family.',
+    sources: ['https://en.wikipedia.org/wiki/Nordstrom'],
+  },
+  johnWardle: {
+    name: 'John Wardle',
+    nationality: 'British',
+    career: [{ house: 'jdSports', role: 'Founder', roleDetail: 'Co-founder', start: 1981 }],
+    notes: 'Co-founded JD Sports in Bury in 1981 with David Makin; the “J” in its name.',
+    sources: ['https://en.wikipedia.org/wiki/JD_Sports'],
+  },
+  davidMakin: {
+    name: 'David Makin',
+    nationality: 'British',
+    career: [{ house: 'jdSports', role: 'Founder', roleDetail: 'Co-founder', start: 1981 }],
+    notes: 'Co-founded JD Sports in Bury in 1981 with John Wardle; the “D” in its name.',
+    sources: ['https://en.wikipedia.org/wiki/JD_Sports'],
+  },
+  christianGrosse: {
+    name: 'Christian Grosse',
+    career: [
+      { house: 'kickz', role: 'Founder', roleDetail: 'Founder, managing director', start: 1993 },
+    ],
+  },
+  yasinMujdeci: {
+    name: 'Yasin Müjdeci',
+    career: [
+      { house: 'vooStore', role: 'Founder', roleDetail: 'Founder, co-owner', start: 2010, end: null },
+    ],
+  },
+  kaanMujdeci: {
+    name: 'Kaan Müjdeci',
+    career: [
+      { house: 'vooStore', role: 'Founder', roleDetail: 'Founder, co-owner', start: 2010, end: null },
+    ],
+  },
+  paulBenChemhoun: {
+    name: 'Paul Ben Chemhoun',
+    career: [
+      { house: 'brut', role: 'Founder', roleDetail: 'Founder, designer', start: 2012, end: null },
+    ],
+    notes: 'Former architect who built a private archive of vintage French workwear before launching BRUT’s own collection.',
+  },
+  masatoTani: {
+    name: 'Masato Tani',
+    career: [
+      { house: 'studious', role: 'Founder', roleDetail: 'Founder, CEO', start: 2008, end: null },
+    ],
+    notes: 'Previously headed a store division at Daytona International, the company behind FREAK’S STORE; founded STUDIOUS Co., Ltd. (renamed TOKYO BASE in 2016) at 25.',
+  },
+  andreStorvoll: {
+    name: 'André Storvoll',
+    career: [
+      { house: 'firmament', role: 'Founder', roleDetail: 'Founder, owner', start: 2006, end: null },
+    ],
+  },
+  joergHaas: {
+    name: 'Jörg Haas',
+    career: [
+      { house: 'firmament', role: 'Founder', roleDetail: 'Founder, co-owner', start: 2006, end: 2015 },
+    ],
+    notes: 'Founder of the online streetwear magazine BEINGHUNTED, which he left Firmament to revive in 2015.',
+  },
+  jonathanElias: {
+    name: 'Jonathan Elias',
+    career: [
+      { house: 'lostAndFound', role: 'Founder', roleDetail: 'Founder, co-owner', start: 2010, end: null },
+    ],
+  },
+  justinVeiga: {
+    name: 'Justin Veiga',
+    career: [
+      { house: 'lostAndFound', role: 'Founder', roleDetail: 'Founder, co-owner', start: 2010, end: null },
+    ],
+  },
+  neilProsser: {
+    name: 'Neil Prosser',
+    career: [
+      { house: 'flannels', role: 'Founder', roleDetail: 'Founder, managing director', start: 1976, end: 2017 },
+    ],
+  },
+  ianPaley: {
+    name: 'Ian Paley',
+    nationality: 'British',
+    career: [
+      { house: 'paulSmith', role: 'Other', roleDetail: 'Casualwear designer, R. Newbold; later ran the jeans department and launched Red Ear' },
+      { house: 'burberry', role: 'Other', roleDetail: 'Consultant, casualwear relaunch' },
+      { house: 'garbstore', role: 'Founder', roleDetail: 'Founder, designer', start: 2008, end: null },
+    ],
+    notes: 'British designer who worked as a consultant on Levi’s Engineered Jeans and founded the label One True Saxon before opening Garbstore.',
+  },
+  emilyDysonPaley: {
+    name: 'Emily Dyson-Paley',
+    career: [
+      { house: 'garbstore', role: 'Founder', roleDetail: 'Co-founder; runs Couverture', start: 2008, end: null },
+    ],
+  },
+  christinaOng: {
+    name: 'Christina Ong',
+    nationality: 'Singaporean',
+    career: [
+      { house: 'club21', role: 'Founder', roleDetail: 'Founder, owner', start: 1972, end: null },
+    ],
+    notes: 'Singaporean hotelier and retailer whose COMO Group also runs COMO hotels.',
+  },
+  jasonPaparoulas: {
+    name: 'Jason Paparoulas',
+    career: [
+      { house: 'upThere', role: 'Founder', roleDetail: 'Founder, co-owner', start: 2010, end: null },
+    ],
+  },
+  brendanMitchell: {
+    name: 'Brendan Mitchell',
+    career: [
+      { house: 'upThere', role: 'Founder', roleDetail: 'Founder, co-owner', start: 2010, end: null },
+    ],
+  },
+  jamesBarrett: {
+    name: 'James Barrett',
+    career: [
+      { house: 'upThere', role: 'Founder', roleDetail: 'Founder, co-owner', start: 2010, end: null },
+    ],
+  },
+  kevinCarney: {
+    name: 'Kevin Carney',
+    career: [
+      { house: 'mohawkGeneralStore', role: 'Founder', roleDetail: 'Co-founder; designs SMOCK', start: 2008, end: null },
+    ],
+  },
+  boCarney: {
+    name: 'Bo Carney',
+    career: [
+      { house: 'mohawkGeneralStore', role: 'Founder', roleDetail: 'Co-founder; designs SMOCK', start: 2008, end: null },
+    ],
+  },
+  neilBerrett: {
+    name: 'Neil Berrett',
+    career: [
+      { house: 'standardAndStrange', role: 'Founder', roleDetail: 'Founder, co-owner', start: 2012, end: 2025 },
+    ],
+    notes: 'Co-founded the cycling-apparel brand Cedar Cycling before Standard & Strange.',
+  },
+  jeremySmith: {
+    name: 'Jeremy Smith',
+    career: [
+      { house: 'standardAndStrange', role: 'Founder', roleDetail: 'Founder, co-owner', start: 2012, end: null },
+    ],
+  },
+  dimitriCalligeros: {
+    name: 'Dimitri Calligeros',
+    career: [
+      { house: 'aboveTheClouds', role: 'Founder', roleDetail: 'Founder, co-owner', start: 2010, end: null },
+    ],
+  },
+  johnPaulWager: {
+    name: 'John Paul Wager',
+    career: [
+      { house: 'aboveTheClouds', role: 'Founder', roleDetail: 'Founder, co-owner', start: 2010, end: null },
+    ],
+  },
+  amitLuzon: {
+    name: 'Amit Luzon',
+    nationality: 'Israeli',
+    career: [
+      { house: 'adish', role: 'Founder', roleDetail: 'Co-founder, designer', start: 2017, end: null },
+    ],
+  },
+  eyalEliyahu: {
+    name: 'Eyal Eliyahu',
+    nationality: 'Israeli',
+    career: [
+      { house: 'adish', role: 'Founder', roleDetail: 'Co-founder, designer', start: 2017, end: null },
+    ],
+  },
+  tommyOGara: {
+    name: 'Tommy O’Gara',
+    career: [
+      { house: 'nativeSons', role: 'Founder', roleDetail: 'Co-founder, designer', start: 2012, end: null },
+    ],
+    notes: 'American eyewear designer based in Japan; former president of DITA Eyewear Asia, who founded the Sabae frame factory The Light Co. in 2012.',
+  },
+  bartHersey: {
+    name: 'Bart Hersey',
+    career: [
+      { house: 'victorySportswear', role: 'Founder', roleDetail: 'Founder, Hersey Custom Shoe', start: 1982 },
+    ],
+  },
+  janHersey: {
+    name: 'Jan Hersey',
+    career: [
+      { house: 'victorySportswear', role: 'Founder', roleDetail: 'Co-founder, Hersey Custom Shoe', start: 1982 },
+    ],
+  },
+  stephenKeoseian: {
+    name: 'Stephen Keoseian',
+    career: [
+      { house: 'victorySportswear', role: 'Head of House', roleDetail: 'Owner, shoemaker', start: 2007, end: null, approximate: true },
+    ],
+    notes: 'Third-generation shoe repairer from Fitchburg, Massachusetts (Keosa Brothers Shoe Repair), who apprenticed with Bart Hersey before buying the business.',
+  },
+  paulMailing: {
+    name: 'Paul Mailing',
+    career: [{ house: 'serpentine', role: 'Founder', roleDetail: 'Co-founder and co-owner', start: 2009 }],
+    sources: ['https://www.blogto.com/fashion/serpentine/'],
+  },
+  stephenGeorge: {
+    name: 'Stephen George',
+    career: [{ house: 'serpentine', role: 'Founder', roleDetail: 'Co-founder and co-owner', start: 2009 }],
+    sources: ['https://www.blogto.com/fashion/serpentine/'],
+  },
+  arieAssaraf: {
+    name: 'Arie Assaraf',
+    nationality: 'Canadian',
+    career: [{ house: 'tnt', role: 'Founder', start: 1992 }],
+    notes: 'Opened the TNT Blu denim stores alongside TNT; runs the business with his family.',
+    sources: ['https://retail-insider.com/retail-insider/2024/10/tnt-celebrates-30-years-of-family-fashion-and-evolution-in-retail-interview/'],
+  },
+  carrieRichmond: {
+    name: 'Carrie Richmond',
+    nationality: 'Canadian',
+    career: [{ house: 'tnt', role: 'Founder', start: 1992 }],
+    sources: ['https://retail-insider.com/retail-insider/2024/10/tnt-celebrates-30-years-of-family-fashion-and-evolution-in-retail-interview/'],
+  },
+  karloSteel: {
+    name: 'Karlo Steel',
+    nationality: 'American',
+    career: [{ house: 'atelierNewYork', role: 'Founder', start: 2002, end: 2013 }],
+    notes: 'New Orleans-born stylist who worked in San Francisco before opening Atelier on Crosby Street; ran its buying until the original store closed.',
+    sources: ['https://www.businessoffashion.com/opinions/news-analysis/op-ed-goodbye-atelier/', 'https://www.timeout.com/newyork/shopping/atelier-new-york'],
+  },
+  rayTung: {
+    name: 'Ray Tung',
+    career: [{ house: 'labStore', role: 'Founder', start: 2018 }],
+    sources: ['https://fizzymag.com/articles/how-lab-store-london-is-shaping-rap-fashion'],
+  },
+  anthonyMan: {
+    name: 'Anthony Man',
+    career: [{ house: 'labStore', role: 'Founder', start: 2018 }],
+    sources: ['https://fizzymag.com/articles/how-lab-store-london-is-shaping-rap-fashion'],
+  },
+  joaoPedroVasconcelos: {
+    name: 'João Pedro Vasconcelos',
+    nationality: 'Portuguese',
+    career: [{ house: 'wrongWeather', role: 'Founder', start: 2009, end: 2026 }],
+    notes: 'Graphic designer who opened Wrong Weather and bought for it.',
+    sources: ['https://uomo.pittimmagine.com/en/news/Buyers_Select_JoaoPedrodeVasconcelos', 'https://www.discobrands.co/brands/wrong-weather'],
+  },
+  yannDarevic: {
+    name: 'Yann Darevic',
+    nationality: 'Canadian',
+    career: [{ house: 'nrml', role: 'Founder', start: 1997 }],
+    notes: 'Windsor-born former high-school basketball player who planned the store while studying commerce at the University of Ottawa.',
+    sources: ['https://obj.ca/determination-lets-this-entrepreneur-get-the-jump-on-any-opportunity'],
+  },
+  azizAlam: {
+    name: 'Aziz Alam',
+    nationality: 'Canadian',
+    career: [{ house: 'goodNeighbour', role: 'Founder', start: 2014 }],
+    sources: ['https://streetsoftoronto.com/toronto-culture/good-neighbour-lifestyle-store-new-location-toronto/'],
+  },
+  elyseWalker: {
+    name: 'Elyse Walker',
+    nationality: 'American',
+    career: [{ house: 'fwrd', role: 'Founder', roleDetail: 'Co-founder, with Revolve' }],
+    notes: 'New York-born retailer who opened her namesake designer boutique in Pacific Palisades, Los Angeles, in 1999.',
+    sources: ['https://www.glossy.co/fashion/creative-portrait-elyse-walker-on-building-her-fashion-empire'],
+  },
+  claytonChan: {
+    name: 'Clayton Chan',
+    nationality: 'Canadian',
+    career: [{ house: 'seventeenShop', role: 'Founder', roleDetail: 'Co-founder, creative director', start: 2016 }],
+    notes: 'Also co-founded the Vancouver backpack label VELT Designs.',
+    sources: ['https://www.straight.com/node/804856', 'https://www.discobrands.co/brands/017-shop'],
+  },
+  tommyOn: {
+    name: 'Tommy On',
+    career: [{ house: 'seventeenShop', role: 'Founder', roleDetail: 'Co-founder', start: 2016 }],
+    sources: ['https://www.straight.com/node/804856'],
+  },
+  oogieKim: {
+    name: 'David "Oogie" Kim',
+    career: [{ house: 'svrn', role: 'Founder', roleDetail: 'Founder, CEO', start: 2019 }],
+    notes: 'Son of Korean immigrant shop owners whose Chicago store became the sneaker boutique Dream Town.',
+    sources: ['https://www.timeout.com/chicago/news/a-luxury-streetwear-shop-in-the-west-loop-gets-a-korean-inspired-remodel-090822'],
+  },
+  antoniaGiacinti: {
+    name: 'Antonia Giacinti',
+    nationality: 'Italian',
+    career: [{ house: 'antonia', role: 'Founder', roleDetail: 'Founder, womenswear buyer', start: 1999 }],
+    sources: ['https://www.businessoffashion.com/community/people/antonia-giacinti-maurizio-purificato'],
+  },
+  maurizioPurificato: {
+    name: 'Maurizio Purificato',
+    nationality: 'Italian',
+    career: [{ house: 'antonia', role: 'Founder', roleDetail: 'Co-founder, menswear buyer' }],
+    sources: ['https://www.businessoffashion.com/community/people/antonia-giacinti-maurizio-purificato', 'https://www.businessoffashion.com/articles/news-analysis/antonia-milans-classic-purveyor-luxe-streetwear/'],
+  },
+  giulianoZabberoni: {
+    name: 'Giuliano Zabberoni',
+    nationality: 'Italian',
+    career: [{ house: 'julianFashion', role: 'Founder', start: 1960 }],
+    notes: 'His daughter Sabina Zabberoni now leads the company.',
+    sources: ['https://www.julian-fashion.com/en-US/company'],
+  },
+  liaRandi: {
+    name: 'Lia Randi',
+    nationality: 'Italian',
+    career: [{ house: 'julianFashion', role: 'Founder', roleDetail: 'Co-founder', start: 1960 }],
+    sources: ['https://www.discobrands.co/brands/julian-fashion'],
+  },
+  federicoMarchetti: {
+    name: 'Federico Marchetti',
+    nationality: 'Italian',
+    career: [{ house: 'yoox', role: 'Founder', roleDetail: 'Founder, CEO', start: 2000, end: 2021 }],
+    notes: 'Led YOOX NET-A-PORTER after the 2015 merger until 2021; later chaired the fashion task force of King Charles III’s Sustainable Markets Initiative.',
+    sources: ['https://en.wikipedia.org/wiki/Federico_Marchetti_(businessman)'],
+  },
+  arkadiuszLikus: {
+    name: 'Arkadiusz Likus',
+    nationality: 'Polish',
+    career: [{ house: 'vitkac', role: 'Founder', roleDetail: 'Founder, CEO', start: 2011 }],
+    notes: 'Imported designer brands into Poland from 1992 and also runs the Likus Concept Store.',
+    sources: ['https://www.vitkac.com/au/o-nas', 'https://www.businessoffashion.com/community/people/arkadiusz-likus'],
+  },
+  aldoCarpinteri: {
+    name: 'Aldo Carpinteri',
+    nationality: 'Italian',
+    career: [{ house: 'modes', role: 'Founder', roleDetail: 'Founder, owner' }],
+    notes: 'Grew his mother Stefania’s Trapani boutique into MODES.',
+    sources: ['https://modes.com/pages/story', 'https://fashionunited.de/nachrichten/business/aldo-carpinteri-leitet-das-rebranding-von-stefaniamode/2020070936297'],
   },
 } satisfies Record<string, DesignerData<HouseId>>;
 

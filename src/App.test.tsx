@@ -296,7 +296,7 @@ describe('React app graph integration', () => {
     // Quick Launch, between Start and Search, opens the same shortcuts as the desktop icons.
     const quickLaunch = within(within(taskbar).getByRole('toolbar', { name: 'Quick Launch' }));
     expect(quickLaunch.getAllByRole('button').map((button) => button.getAttribute('aria-label')))
-      .toEqual(['Launch My Computer', 'Launch Explorer', 'Launch Recycle Bin', 'Launch Statistics', 'Launch Spreadsheet', 'Launch Settings', 'Launch Notepad']);
+      .toEqual(['Launch My Computer', 'Launch Explorer', 'Launch Recycle Bin', 'Launch Statistics', 'Launch Spreadsheet', 'Launch Settings', 'Launch Notepad', 'Launch Find Brands']);
     await user.click(quickLaunch.getByRole('button', { name: 'Launch Explorer' }));
     expect(map.hasAttribute('aria-hidden')).toBe(false);
     await user.click(quickLaunch.getByRole('button', { name: 'Launch Recycle Bin' }));
@@ -1198,14 +1198,14 @@ describe('Windows features', () => {
     localStorage.removeItem('designer-map:desktop-arrange');
     render(<App />);
     const labels = () => [...document.querySelectorAll('.desktop-icon-label')].map((label) => label.textContent);
-    expect(labels()).toEqual(['My Computer', 'Explorer', 'Recycle Bin', 'Statistics', 'Spreadsheet', 'Settings', 'Notepad']);
+    expect(labels()).toEqual(['My Computer', 'Explorer', 'Recycle Bin', 'Statistics', 'Spreadsheet', 'Settings', 'Notepad', 'Find Brands']);
     const desktop = () => fireEvent.contextMenu(document.querySelector('.desktop-area')!, { clientX: 300, clientY: 300 });
     desktop();
     const menu = screen.getByRole('menu', { name: 'Desktop' });
     expect([...menu.querySelectorAll('button')].map((item) => item.textContent))
       .toEqual(['Arrange Icons by Name', '✓Arrange Icons by Type', 'Line Up Icons', 'Refresh', 'New Text Document', 'Properties']);
     await user.click(within(menu).getByRole('menuitemcheckbox', { name: 'Arrange Icons by Name' }));
-    expect(labels()).toEqual(['Explorer', 'My Computer', 'Notepad', 'Recycle Bin', 'Settings', 'Spreadsheet', 'Statistics']);
+    expect(labels()).toEqual(['Explorer', 'Find Brands', 'My Computer', 'Notepad', 'Recycle Bin', 'Settings', 'Spreadsheet', 'Statistics']);
     expect(localStorage.getItem('designer-map:desktop-arrange')).toBe('name');
     desktop();
     await user.click(screen.getByRole('menuitem', { name: 'New Text Document' }));
@@ -1486,14 +1486,21 @@ describe('Explorer and window extras', () => {
     await user.click(within(screen.getByRole('menu', { name: `${menu} menu` })).getByText(item));
   };
 
-  it('filters brands from View', async () => {
+  it('filters brands from Find Brands, opened from View, F3 or the toolbar count', async () => {
     const { user, graph } = start();
-    await choose(user, 'View', 'Filter Brands…');
-    const dialog = within(screen.getByRole('dialog', { name: 'Filter Brands' }));
-    await user.click(dialog.getByRole('checkbox', { name: 'Budget' }));
+    await user.click(within(screen.getByRole('menubar', { name: 'Explorer menu' })).getByRole('menuitem', { name: 'View' }));
+    await user.click(within(screen.getByRole('menu', { name: 'View menu' })).getByRole('menuitem', { name: /^Find Brands…/ }));
+    const finder = within(screen.getByRole('dialog', { name: 'Find Brands' }));
+    await user.click(finder.getByRole('checkbox', { name: /^Budget/ }));
     expect(graph.setHouseFilter.mock.lastCall![0]).toBeInstanceOf(Set);
-    await user.click(dialog.getByRole('button', { name: 'Clear All' }));
+    // Modeless: the map's toolbar stays usable while it's open.
+    expect(screen.getByRole('button', { name: 'Remove Budget from Market' })).toBeTruthy();
+    await user.click(finder.getByRole('button', { name: 'New Search' }));
     expect(graph.setHouseFilter).toHaveBeenLastCalledWith(undefined);
+    await user.click(screen.getByRole('button', { name: 'Close Find Brands' }));
+    expect(screen.queryByRole('dialog', { name: 'Find Brands' })).toBeNull();
+    fireEvent.keyDown(window, { key: 'F3' });
+    expect(await screen.findByRole('dialog', { name: 'Find Brands' })).toBeTruthy();
   });
 
   it('saves the map as a picture', async () => {

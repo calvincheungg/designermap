@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { allMoves, careerOf, designers, getDesigner, getGroup, getHouse, houses, housesInGroup, type AwardId } from './data';
-import { matchesHouseFilters, type HouseFilters } from './data/tags';
+import { allMoves, careerOf, designers, getDesigner, getGroup, getHouse, houses, housesInGroup } from './data';
+import { hasHouseFilters, matchesHouseFilters, type HouseFilters } from './data/tags';
 import type { ConnectionFilter, DesignerGraph, ScreenBox } from './graph/graph';
 import { ActiveFilters, setFilterValue, type FilterGroup } from './ui/filters';
 import { SearchBox, matchingItems, type ListItem } from './ui/listbox';
@@ -9,11 +9,12 @@ import { StartIcon } from './ui/start-icons';
 import { StartMenu } from './ui/start-menu';
 import { PanelContent, type Place, type Selection } from './ui/panel';
 import { PropertiesWindow, WINDOW_PLACES, type WindowRect } from './ui/side-panel';
-import { awardItem, closeWindow, focusWindow, initialDesk, isAward, isPlace, isTool, isSelectionItem, HELP, RUN, SETTINGS, MY_COMPUTER, NOTEPAD, minimizeWindow, toggleMaximized as toggleWindowMaximized, anchorWindow, openItem, openItemAt, retainItems, sameItem, toggleTask, windowFor, windowType, closeWindows, minimizeWindows, restoreWindows, type Desk, type Item } from './ui/desktop';
+import { awardItem, FIND_BRANDS, closeWindow, focusWindow, initialDesk, isAward, isPlace, isTool, isSelectionItem, HELP, RUN, SETTINGS, MY_COMPUTER, NOTEPAD, minimizeWindow, toggleMaximized as toggleWindowMaximized, anchorWindow, openItem, openItemAt, retainItems, sameItem, toggleTask, windowFor, windowType, closeWindows, minimizeWindows, restoreWindows, type Desk, type Item } from './ui/desktop';
 import { TaskGroup, type Task } from './ui/taskbar';
 import { YearTray } from './ui/year-tray';
 import { HelpContent, MissingReportContent, RecycleBinContent } from './ui/tool-windows';
 import { AwardWindowContent } from './ui/award-window';
+import type { AwardNode } from './ui/award-nodes';
 import { NOTEPAD_KEY, SettingsContent, textScale } from './ui/settings';
 import { RunContent, type RunTarget } from './ui/run-dialog';
 import { addRecent, readRecent, recentLabel, saveRecent, type RecentItem } from './ui/recent';
@@ -35,7 +36,7 @@ import { readSharedView, sharedViewHash } from './ui/share-link';
 
 import { Dialog } from './ui/dialog';
 import { download } from './ui/download';
-import { FilterDialog } from './ui/filter-dialog';
+import { FindBrandsContent } from './ui/find-brands';
 import { SaveAsDialog } from './ui/save-as-dialog';
 import { ExplorerMenu, type ExplorerMenuName } from './ui/explorer-menu';
 import { FavoritesContext, readFavorites, sameFavorite, saveFavorites, type Favorite, type Favorites } from './ui/favorites';
@@ -78,7 +79,7 @@ export function App() {
   }), [favorites]);
   const [showAddress, setShowAddress] = useSwitch('designer-map:address-bar');
   const [showStatus, setShowStatus] = useSwitch('designer-map:status-bar');
-  const [explorerDialog, setExplorerDialog] = useState<'favorites' | 'about' | 'filters' | 'picture' | null>(null);
+  const [explorerDialog, setExplorerDialog] = useState<'favorites' | 'about' | 'picture' | null>(null);
   const [resets, setResets] = useState(0);
   /** Spreadsheet's View ▸ Full Screen (remembered with its layout): its window fills the desktop area. */
   const [listFullScreen, setListFullScreen] = useState(() => readFullScreen());
@@ -96,7 +97,7 @@ export function App() {
   });
   const visibleYear = year >= maxYear ? Infinity : year;
   const matchingHouses = useMemo(() => houses.filter((h) => matchesHouseFilters(h.tags, filters)), [filters]);
-  const matchingIds = useMemo(() => Object.values(filters).some((values) => values?.length)
+  const matchingIds = useMemo(() => hasHouseFilters(filters)
     ? new Set(matchingHouses.map((h) => h.id)) : undefined, [filters, matchingHouses]);
   const visibleHouses = useMemo(() => matchingHouses.filter((h) => (h.founded ?? -Infinity) <= visibleYear), [matchingHouses, visibleYear]);
   const visibleIds = useMemo(() => new Set(visibleHouses.map((h) => h.id)), [visibleHouses]);
@@ -167,7 +168,7 @@ export function App() {
     if (cityViewRef.current === 'map') graph.current?.toggleCity(city);
     else openPlace({ kind: 'city', id: city }, pin);
   }, [openPlace]);
-  const openAward = useCallback((award: AwardId) => setDesk((current) => openItem(current, awardItem(award))), []);
+  const openAward = useCallback((node: AwardNode) => setDesk((current) => openItem(current, awardItem(node))), []);
   const isVisibleItem = useCallback((item: Item) => item.kind === 'group' || isPlace(item) || isTool(item) || isAward(item) || (item.kind === 'house'
     ? visibleIds.has(item.id) : !!getDesigner(item.id)?.career.some((t) => visibleIds.has(t.house))), [visibleIds]);
   const onExpandChange = useCallback((open: number, total: number, fullyOpen: readonly string[]) => {
@@ -291,6 +292,7 @@ export function App() {
   };
   const openRecent = (item: RecentItem) => item.kind === 'city' || item.kind === 'country' ? openPlace(item) : select(item, true);
   const openTool = (item: Item) => changeDesk((d) => openItem(d, item));
+  const togglePlay = () => setPlayFrom((current) => current === null ? year >= maxYear ? minYear : year : null);
   /** Start ▸ Reset View: no selection, filters, year, open windows or open cities. Map settings stay as they are. */
   const resetView = () => {
     setPlayFrom(null);
@@ -346,7 +348,7 @@ export function App() {
       case 'View': return [
         { label: 'Address Bar', checked: showAddress, run: () => setShowAddress((on) => !on) },
         { label: 'Status Bar', checked: showStatus, run: () => setShowStatus((on) => !on) },
-        { label: 'Filter Brands…', separator: true, run: () => setExplorerDialog('filters') },
+        { label: 'Find Brands…', shortcut: 'F3', separator: true, run: () => openTool(FIND_BRANDS) },
         { label: 'Zoom In', separator: true, run: () => graph.current?.zoomBy(1.5) },
         { label: 'Zoom Out', run: () => graph.current?.zoomBy(1 / 1.5) },
         { label: 'Whole Map', run: () => graph.current?.fit() },
@@ -418,7 +420,7 @@ export function App() {
     else changeDesk((d) => toggleWindowMaximized(d, key));
   };
 
-  // Keyboard shortcuts: Alt+Tab switches windows (task-switcher.tsx), Alt+F4 closes the active one, F1 opens Help.
+  // Keyboard shortcuts: Alt+Tab switches windows (task-switcher.tsx), Alt+F4 closes the active one, F1 opens Help, F3 Find Brands.
   const recency = useRef<string[]>([]);
   const touch = (key: string) => { recency.current = [key, ...recency.current.filter((k) => k !== key)]; };
   useEffect(() => { if (desk.active) touch(desk.active); }, [desk.active]);
@@ -442,6 +444,9 @@ export function App() {
     } else if (event.key === 'F1' && !event.altKey && !event.ctrlKey && !event.metaKey) {
       event.preventDefault();
       openTool(HELP);
+    } else if (event.key === 'F3' && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      event.preventDefault();
+      openTool(FIND_BRANDS);
     }
   };
   useEffect(() => {
@@ -470,7 +475,7 @@ export function App() {
           <button type="submit" className="address-go"><StartIcon name="go" size={16} className="address-go-icon" />Go</button>
         </form>}
         <div className="toolbar">
-          <ActiveFilters value={filters} onChange={changeFilters} count={visibleHouses.length} total={houses.length} />
+          <ActiveFilters value={filters} onChange={changeFilters} count={visibleHouses.length} total={houses.length} onEdit={() => openTool(FIND_BRANDS)} />
         </div>
         <div className="content">
           <MapView key={locationMode} graphRef={graph} connectionFilter={connectionFilter} onSelect={select} onExpandChange={onExpandChange} onShowMore={showMore} onOpenCity={openCity} />
@@ -494,7 +499,7 @@ export function App() {
       {isPlace(w.item) ? <PlaceWindowContent place={w.item} visibleIds={visibleIds} onSelect={select}
         onShowOnMap={revealOnMap} onShowBrands={showBrandsOnMap} onOpenPlace={openPlace} onShowPlace={showPlaceOnMap}
         onHidePlace={hidePlaceOnMap} openCities={mapHidden ? undefined : openCities} />
-        : isAward(w.item) ? <AwardWindowContent award={w.item.id} onSelect={select} />
+        : isAward(w.item) ? <AwardWindowContent node={w.item.id} onNavigate={openAward} onSelect={select} />
         : isTool(w.item) ? w.item.id === 'stats' ? <StatisticsWindow visibleHouses={visibleHouses} year={visibleYear} filtered={!!matchingIds} onSelect={select} onOpenPlace={openPlace} />
           : w.item.id === 'recycle' ? <RecycleBinContent visibleHouses={visibleHouses} year={visibleYear} onSelect={select} onShowOnMap={revealOnMap} />
           : w.item.id === 'help' ? <HelpContent />
@@ -506,6 +511,11 @@ export function App() {
           : w.item.id === 'run' ? <RunContent items={runItems} onRun={run} onBrowse={() => openTool(MY_COMPUTER)} onClose={() => closeKeys([w.key])} />
           : w.item.id === 'computer' ? <MyComputerWindow visibleHouses={visibleHouses} onSelect={select} onShowOnMap={revealSelection}
             onOpenPlace={openPlace} onShowPlace={showPlaceOnMap} onOpenSettings={() => openTool(SETTINGS)} />
+          : w.item.id === 'filters' ? <FindBrandsContent filters={filters} onFilters={changeFilters} year={year} minYear={minYear} maxYear={maxYear}
+            onYear={(next) => { setPlayFrom(null); setYear(next); }} playing={playFrom !== null} onPlay={togglePlay} visibleHouses={visibleHouses}
+            showLines={showLines} onShowLines={setShowLines} showCollaborations={showCollaborations} onShowCollaborations={setShowCollaborations}
+            connectionFilter={connectionFilter} onConnectionFilter={setConnectionFilter} onSelect={select} onShowOnMap={revealOnMap}
+            onShowBrands={showBrandsOnMap} onCopyLink={() => void copyLink(null)} />
           : w.item.id === 'notepad' ? <NotepadWindow clock={clock} fontSize={notepadFontSize} onFontSize={setNotepadFontSize} onClose={() => closeKeys([w.key])} onHelp={() => openTool(HELP)} />
           : <MissingReportContent onSelect={select} />
         : <PanelContent key={`${w.revision}:${filterKey}`} selection={w.item} year={visibleYear} onSelect={select} onTag={addTag} onOpenPlace={openPlace} onOpenAward={openAward} onShowOnMap={revealSelection}
@@ -518,7 +528,6 @@ export function App() {
           <span>{recentLabel(item)}</span><button type="button" aria-label={`Remove ${recentLabel(item)}`} onClick={() => favoritesValue.set([item], false)}>Remove</button>
         </li>)}</ul> : <p>You have no favorites.</p>}
       </Dialog>}
-      {explorerDialog === 'filters' && <FilterDialog value={filters} count={visibleHouses.length} total={houses.length} onChange={changeFilters} onClose={() => setExplorerDialog(null)} />}
       {explorerDialog === 'picture' && <SaveAsDialog defaultName={name ? `Designer Map - ${name}` : 'Designer Map'} extension="png" typeLabel="Portable Network Graphics (*.png)"
         onCancel={() => setExplorerDialog(null)} onSave={(fileName) => { setExplorerDialog(null); void savePicture(fileName); }} />}
       {explorerDialog === 'about' && <Dialog title="About Designer Map" message onSubmit={() => setExplorerDialog(null)} onCancel={() => setExplorerDialog(null)}>
@@ -541,9 +550,9 @@ export function App() {
       onClick={() => setMapWindow((w) => ({ ...w, state: w.state === 'open' ? 'minimized' : 'open' }))}>
       <img className="task-icon" src={MAP_ICON} alt="" width={16} height={16} draggable={false} /><span className="task-label">Explorer</span>
     </button>}
-    {([['Brands', 'brand'], ['Designers', 'designer'], ['Locations', 'place'], ['Awards', 'award'], ['Statistics', 'stats'], ['Spreadsheet', 'list'], ['Recycle Bin', 'recycle'], ["What's Missing", 'missing'], ['Settings', 'settings'], ['My Computer', 'computer'], ['Notepad', 'notepad'], ['Help', 'help'], ['Run', 'run']] as const).map(([label, type]) => <TaskGroup key={label} label={label} active={desk.active}
+    {([['Brands', 'brand'], ['Designers', 'designer'], ['Locations', 'place'], ['Awards', 'award'], ['Statistics', 'stats'], ['Spreadsheet', 'list'], ['Recycle Bin', 'recycle'], ["What's Missing", 'missing'], ['Settings', 'settings'], ['My Computer', 'computer'], ['Notepad', 'notepad'], ['Find Brands', 'filters'], ['Help', 'help'], ['Run', 'run']] as const).map(([label, type]) => <TaskGroup key={label} label={label} active={desk.active}
       onToggle={toggle} onShow={show} onClose={(key) => closeKeys([key])} windowActions={windowActions} groupActions={groupActions} tasks={desk.windows.filter((w) => windowType(w.item) === type)
         .map((w) => ({ key: w.key, title: windowTitle(w.item), minimized: w.minimized, controls: w.key }))} />)}<YearTray clock={clock} year={year} minYear={minYear} maxYear={maxYear} playing={playFrom !== null} onYear={setYear}
-      onPlay={() => setPlayFrom((current) => current === null ? year >= maxYear ? minYear : year : null)} />
+      onPlay={togglePlay} />
   </div>{switcher && <TaskSwitcher list={switcher.list} index={switcher.index} />}</div></FavoritesContext></FolderViewContext>;
 }

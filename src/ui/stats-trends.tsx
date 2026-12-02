@@ -3,8 +3,8 @@ import { countryNames, getDesigner, type CountryCode } from '../data';
 import { mapLocationForCity } from '../graph/locations';
 import type { Collaboration, House } from '../types';
 import { EntityLink, PlaceLink, ProfileSection, RowLimitedPanel, type Actions } from './panel';
-import { FIRST_DECADE, foundingDecades, incubators, lastSearchedYear, relocations, trendRows, type TrendRow } from './stats-data';
-import { Choice, houseName, involvesRetailer, LimitedSection, RetailerToggle, SortTable, STATS_VISIBLE_ROWS, useRememberedChoice, useRememberedToggle, type SortRow } from './stats-shared';
+import { FIRST_DECADE, foundingDecades, GROWTH_BASE_MIN, growthRows, incubators, lastSearchedYear, MIN_GROWTH_FIT, relocations, trendRows, type TrendRow } from './stats-data';
+import { Choice, houseName, involvesRetailer, LimitedSection, RetailerToggle, SortTable, STATS_VISIBLE_ROWS, useRememberedChoice, useRememberedToggle, type Column, type SortRow } from './stats-shared';
 
 type HouseLink = (id: string) => ReactNode;
 /** Brand links in one wrapping line. */
@@ -43,6 +43,45 @@ export function TrendsSection({ releases, year, house }: { releases: readonly Co
     <p className="hint">Recorded releases in {periods[1]} against {periods[0]}. Only brands whose collaborations have been fully searched.</p>
     {table('Rising', list(1, limit))}
     {table('Cooling', list(-1, limit))}
+  </>}</LimitedSection>;
+}
+
+const GROWTH_SPANS = [5, 10, 15, 20] as const;
+const GROWTH_SPAN_NAMES: Record<number, string> = { 5: '5 years', 10: '10 years', 15: '15 years', 20: '20 years' };
+const GROWTH_MINS = [10, 20, 50, 100] as const;
+type GrowthKey = 'score' | 'growth' | 'steadiness' | 'total';
+const GROWTH_COLUMNS: readonly Column<GrowthKey>[] = [
+  { key: 'score', label: 'Score', title: 'Growth × Steadiness: fast growth counts for more, uneven growth for less' },
+  { key: 'growth', label: 'Growth', title: `Releases gained per year along the trend line, as a share of the yearly average (at least ${GROWTH_BASE_MIN})` },
+  { key: 'steadiness', label: 'Steadiness', title: 'How close each year stays to the trend line, against the yearly average' },
+  { key: 'total', label: 'Releases', title: 'Recorded releases in the period' },
+];
+const percent = (share: number) => `${Math.round(share * 100)}%`;
+
+/** Brands whose yearly collaborations rise most evenly, rather than in bursts. */
+export function GrowthSection({ releases, year, house }: { releases: readonly Collaboration[]; year: number; house: HouseLink }) {
+  const [withRetailers, toggleRetailers] = useRememberedToggle('designer-map:stats-retailer-growth');
+  const [span, setSpan] = useRememberedChoice<number>('designer-map:stats-growth-span', GROWTH_SPANS, 15);
+  const [min, setMin] = useRememberedChoice<number>('designer-map:stats-growth-min', GROWTH_MINS, 20);
+  const end = lastSearchedYear(year);
+  const first = end - span + 1;
+  const growth = useMemo(() => growthRows(withRetailers ? releases : releases.filter((project) => !involvesRetailer(project)), end, span, min), [releases, withRetailers, end, span, min]);
+  const rows = growth.map((row): SortRow<GrowthKey> => ({
+      key: row.id, label: house(row.id), title: houseName(row.id),
+      values: { score: row.score, growth: row.growth, steadiness: row.steadiness, total: row.total },
+      text: { score: (row.score * 100).toFixed(1), growth: `+${percent(row.growth)}`, steadiness: percent(row.steadiness) },
+      details: () => <p>+{row.perYear.toFixed(1)} releases a year (line fit {percent(row.fit)}). {row.counts.map((count, index) => `${first + index}: ${count}`).join(' · ')}</p>,
+    }));
+  return <LimitedSection title="Steadiest growth" controls={<>
+    <Choice text="Over" label="Years measured" values={GROWTH_SPANS} value={span} onChange={setSpan} names={GROWTH_SPAN_NAMES} />
+    <Choice text="Min. releases" label="Fewest releases in the period" values={GROWTH_MINS} value={min} onChange={setMin} />
+    <RetailerToggle id="stats-retailer-growth" checked={withRetailers} onChange={toggleRetailers} />
+  </>}>{(limit) => <>
+    <p className="hint">Recorded releases each year in {range(first, end)}, against a straight trend line. Brands whose line rises and explains at
+      least {percent(MIN_GROWTH_FIT)} of the change. Growth is the yearly gain as a share of the brand's yearly average (counted as at
+      least {GROWTH_BASE_MIN}, so small rises don't dominate); Score is Growth × Steadiness (highest when no year strays far from the line),
+      so steady, fast growth ranks first. Only brands whose collaborations have been fully searched.</p>
+    <SortTable label="Brands with the steadiest collaboration growth" heading="Brand" columns={GROWTH_COLUMNS} rows={rows} limit={limit} initial="score" detailsLabel="Releases by year for" />
   </>}</LimitedSection>;
 }
 

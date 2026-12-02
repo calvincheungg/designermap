@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { collaborations, getHouse, houses, marketPositionings } from '../data';
 import { collabSearches } from '../data/research-log';
-import { cellKey, collaborationNetwork, foundingDecades, heatmap, HEATMAP_COUNTRIES, incubators, lastSearchedYear, OTHER_VALUES, pairYears, relocations, shortestChain, stepsFrom, trendRows } from './stats-data';
+import { cellKey, collaborationNetwork, foundingDecades, GROWTH_BASE_MIN, growthRows, heatmap, HEATMAP_COUNTRIES, incubators, lastSearchedYear, OTHER_VALUES, pairYears, relocations, shortestChain, stepsFrom, trendRows } from './stats-data';
 
 describe('pairs and chains', () => {
   const pairs = pairYears([
@@ -38,6 +38,35 @@ describe('trends', () => {
     expect(rows).toEqual([{ id: 'nike', before: 1, now: 1, change: 0 }, { id: 'adidas', before: 1, now: 0, change: -1 }]);
     const complete = new Set(Object.entries(collabSearches).filter(([, entry]) => entry.complete).map(([id]) => id));
     expect(trendRows(collaborations, end, 4).every((row) => complete.has(row.id))).toBe(true);
+  });
+});
+
+describe('steadiest growth', () => {
+  const release = (id: string, year: number, times: number) => Array.from({ length: times }, () => ({ houses: [id, 'unsearched'] as [string, string], year }));
+  it('keeps searched brands rising along a line, steady ones first', () => {
+    const releases = [
+      ...[4, 5, 6, 7, 8].flatMap((n, i) => release('nike', 2016 + i, n)),
+      ...[3, 7, 4, 9, 9].flatMap((n, i) => release('adidas', 2016 + i, n)),
+      ...[6, 6, 6, 6, 6].flatMap((n, i) => release('puma', 2016 + i, n)),
+      ...[8, 7, 6, 5, 4].flatMap((n, i) => release('newBalance', 2016 + i, n)),
+    ];
+    const rows = growthRows(releases, 2020, 5, 10);
+    const nike = rows.find((row) => row.id === 'nike')!;
+    expect(nike.counts).toEqual([4, 5, 6, 7, 8]);
+    expect(nike.perYear).toBeCloseTo(1);
+    expect(nike.fit).toBeCloseTo(1);
+    expect(nike.steadiness).toBeCloseTo(1);
+    expect(nike.growth).toBeCloseTo(1 / 6);
+    expect(nike.score).toBeCloseTo(1 / 6);
+    const adidas = rows.find((row) => row.id === 'adidas')!;
+    expect(adidas.steadiness).toBeLessThan(nike.steadiness);
+    expect(adidas.score).toBeCloseTo(adidas.growth * adidas.steadiness);
+    // Growth is measured against at least GROWTH_BASE_MIN releases a year.
+    const small = growthRows([1, 2, 3].flatMap((n, i) => release('nike', 2018 + i, n)), 2020, 3, 1)[0]!;
+    expect(small.growth).toBeCloseTo(1 / GROWTH_BASE_MIN);
+    // Flat, falling and unsearched brands are left out.
+    expect(rows.map((row) => row.id).sort()).toEqual(['adidas', 'nike']);
+    expect(growthRows(releases, 2020, 5, 33)).toEqual([]);
   });
 });
 

@@ -77,11 +77,14 @@ export function lastSearchedYear(year: number, thisYear = new Date().getFullYear
   return Math.min(year, thisYear - 1, (years[Math.floor(years.length / 2)] ?? thisYear) - 1);
 }
 
+/** Brands whose collaborations were fully searched after `end`, so their counts up to it are complete. */
+const searchedAfter = (end: number) => new Set(searches.filter(([, entry]) => entry.complete && Number(entry.date.slice(0, 4)) > end).map(([id]) => id));
+
 export interface TrendRow { id: string; before: number; now: number; change: number }
 
 /** Releases in the `span` years up to `end` against the `span` years before, for brands fully searched since `end`. */
 export function trendRows(releases: readonly Release[], end: number, span: number): TrendRow[] {
-  const searched = new Set(searches.filter(([, entry]) => entry.complete && Number(entry.date.slice(0, 4)) > end).map(([id]) => id));
+  const searched = searchedAfter(end);
   const rows = new Map<string, TrendRow>();
   for (const project of releases) {
     if (project.year > end || project.year <= end - 2 * span) continue;
@@ -94,6 +97,71 @@ export function trendRows(releases: readonly Release[], end: number, span: numbe
     }
   }
   return [...rows.values()];
+}
+
+// ---- Steadiest growth ----
+
+export interface GrowthRow {
+  id: string;
+  /** Releases each year of the period, oldest first. */
+  counts: number[];
+  total: number;
+  /** Slope of the least-squares line through the yearly counts: releases gained per year. */
+  perYear: number;
+  /** R² of that line, 0–1: how much of the year-to-year change the line explains. */
+  fit: number;
+  /** 1 − the counts' typical distance from the line as a share of the yearly average (floored at 0). */
+  steadiness: number;
+  /** `perYear` as a share of the yearly average, which counts as at least `GROWTH_BASE_MIN` releases. */
+  growth: number;
+  /** Steady growth: `growth × steadiness`, so fast growth counts for more and uneven growth for less. */
+  score: number;
+}
+
+/**
+ * Smallest yearly average growth is measured against, so a brand rising from one release to three
+ * doesn't outrank big brands on percentage alone.
+ */
+export const GROWTH_BASE_MIN = 5;
+
+/** Lowest R² that counts as a trend; below it, steadiness only means a flat line. */
+export const MIN_GROWTH_FIT = 0.5;
+
+/**
+ * Fully searched brands whose yearly releases over the `span` years up to `end` rise along a straight line
+ * (positive slope, R² at least `MIN_GROWTH_FIT`), with at least `min` releases in all.
+ */
+export function growthRows(releases: readonly Release[], end: number, span: number, min: number): GrowthRow[] {
+  const searched = searchedAfter(end);
+  const counts = new Map<string, number[]>();
+  for (const project of releases) {
+    if (project.year > end || project.year <= end - span) continue;
+    for (const id of new Set(project.houses)) {
+      if (!searched.has(id)) continue;
+      const years = counts.get(id) ?? Array<number>(span).fill(0);
+      years[project.year - (end - span + 1)]! += 1;
+      counts.set(id, years);
+    }
+  }
+  const meanX = (span - 1) / 2;
+  const spreadX = counts.size ? Array.from({ length: span }, (_, x) => (x - meanX) ** 2).reduce((a, b) => a + b, 0) : 0;
+  const rows: GrowthRow[] = [];
+  for (const [id, years] of counts) {
+    const total = years.reduce((a, b) => a + b, 0);
+    if (total < min || span < 3) continue;
+    const meanY = total / span;
+    const covariance = years.reduce((sum, y, x) => sum + (x - meanX) * (y - meanY), 0);
+    const spreadY = years.reduce((sum, y) => sum + (y - meanY) ** 2, 0);
+    const perYear = covariance / spreadX;
+    if (perYear <= 0 || !spreadY) continue;
+    const fit = covariance ** 2 / (spreadX * spreadY);
+    if (fit < MIN_GROWTH_FIT) continue;
+    const scatter = Math.sqrt(spreadY * (1 - fit) / span);
+    const steadiness = Math.max(0, 1 - scatter / meanY);
+    const growth = perYear / Math.max(meanY, GROWTH_BASE_MIN);
+    rows.push({ id, counts: years, total, perYear, fit, steadiness, growth, score: growth * steadiness });
+  }
+  return rows;
 }
 
 // ---- Who collaborates with whom ----

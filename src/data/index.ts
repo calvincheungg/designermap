@@ -16,8 +16,8 @@ export type { HouseTags, HouseFilters } from './tags';
 export { GroupId } from './groups';
 export type { GroupData } from './groups';
 export { CountryCode, countryNames } from './countries';
-export { AwardId, awardInfo, awardName } from './awards';
-export type { AwardInfo } from './awards';
+export { AwardId, awardInfo, awardName, awardsBy, PresenterId, presenterInfo, presenterLabel } from './awards';
+export type { AwardInfo, PresenterInfo } from './awards';
 
 export const groups: (GroupData & { id: GroupId })[] = Object.values(GroupId).map((id) => ({ id, ...groupRecords[id] }));
 const groupById = new Map<string, (typeof groups)[number]>(groups.map((group) => [group.id, group]));

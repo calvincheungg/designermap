@@ -3,8 +3,9 @@ import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { HouseFilters } from '../data/tags';
-import { ActiveFilters, FilterMenu } from './filters';
+import { CollectionTag, matchesHouseFilters, type HouseFilters } from '../data/tags';
+import { ActiveFilters } from './filters';
+import { FindBrandsContent } from './find-brands';
 import { SearchBox, matchingItems } from './listbox';
 import { PanelContent, type Selection } from './panel';
 import { ContextMenu } from './context-menu';
@@ -196,31 +197,38 @@ describe('React interface interactions', () => {
     expect(screen.getByRole('group', { name: 'Labels (6)' })).toBeTruthy();
   });
 
-  it('keeps multiple filter selections from the menu, removes individual chips and clears all', async () => {
+  it('filters from Find Brands, shows option counts, removes individual chips and clears all', async () => {
     const user = userEvent.setup();
     function Harness() {
       const [value, setValue] = useState<HouseFilters>({});
-      return <><FilterMenu value={value} onChange={setValue} /><ActiveFilters value={value} onChange={setValue} count={10} total={327} /></>;
+      const visible = houses.filter((house) => matchesHouseFilters(house.tags, value));
+      return <><FindBrandsContent filters={value} onFilters={setValue} year={2100} minYear={1800} maxYear={2100} onYear={() => {}} playing={false} onPlay={() => {}}
+        visibleHouses={visible} showLines onShowLines={() => {}} showCollaborations onShowCollaborations={() => {}} connectionFilter="all" onConnectionFilter={() => {}}
+        onSelect={() => {}} onShowOnMap={() => {}} onShowBrands={() => {}} onCopyLink={() => {}} />
+        <ActiveFilters value={value} onChange={setValue} count={visible.length} total={houses.length} /></>;
     }
     render(<Harness />);
     expect(screen.queryByRole('group', { name: 'Selected Filters' })).toBeNull();
     const collections = screen.getByRole('group', { name: 'Collections' });
-    await user.click(within(collections).getByLabelText('Menswear'));
-    await user.click(within(collections).getByLabelText('Womenswear'));
-    expect(within(collections).getByLabelText<HTMLInputElement>('Menswear').checked).toBe(true);
-    expect(within(collections).getByLabelText<HTMLInputElement>('Womenswear').checked).toBe(true);
+    const menswear = houses.filter((house) => house.tags.collections.includes(CollectionTag.Menswear)).length;
+    expect(within(collections).getByText(`(${menswear.toLocaleString()})`)).toBeTruthy();
+    await user.click(within(collections).getByLabelText(/^Menswear/));
+    await user.click(within(collections).getByLabelText(/^Womenswear/));
+    expect(within(collections).getByLabelText<HTMLInputElement>(/^Menswear/).checked).toBe(true);
     expect(screen.getByText('Collections (2)')).toBeTruthy();
-    expect(screen.getByText('Filter brands (2)')).toBeTruthy();
-    await user.click(within(screen.getByRole('group', { name: 'Product' })).getByLabelText('Bags'));
-    expect(screen.getByText('10 of 327 brands')).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Tags (2)' })).toBeTruthy();
+    // All of these: only unisex brands, both tags at once.
+    await user.click(within(collections).getByLabelText('All of these'));
+    const unisex = houses.filter((house) => house.tags.collections.includes(CollectionTag.Menswear) && house.tags.collections.includes(CollectionTag.Womenswear)).length;
+    expect(screen.getAllByText(`${unisex.toLocaleString()} of ${houses.length.toLocaleString()} brands`).length).toBeGreaterThan(0);
+    await user.click(within(screen.getByRole('group', { name: 'Product' })).getByLabelText(/^Bags/));
     await user.click(screen.getByRole('button', { name: 'Remove Menswear from Collections' }));
-    expect(screen.queryByRole('button', { name: 'Remove Menswear from Collections' })).toBeNull();
-    expect(within(collections).getByLabelText<HTMLInputElement>('Menswear').checked).toBe(false);
+    expect(within(collections).getByLabelText<HTMLInputElement>(/^Menswear/).checked).toBe(false);
     expect(screen.getByRole('button', { name: 'Remove Womenswear from Collections' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Remove Bags from Product' })).toBeTruthy();
     await user.click(screen.getByRole('button', { name: 'Clear All' }));
     expect(screen.queryByRole('group', { name: 'Selected Filters' })).toBeNull();
-    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Clear all filters' }).disabled).toBe(true);
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'New Search' }).disabled).toBe(true);
   });
 
   it('preserves accent-insensitive search ordering and keyboard selection', async () => {

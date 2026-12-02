@@ -11,7 +11,7 @@ import type { AwardId } from '../data/awards';
 import { mapLocationForCity } from '../graph/locations';
 import { frameIcon, initialsIcon, logoInfo } from '../graph/icons';
 import { tagLabel } from './labels';
-import type { HouseFilters } from '../data/tags';
+import type { FilterGroup } from '../data/tags';
 import { matchingItems, SelectBox } from './listbox';
 import { TOTAL_SCHEME, YearChart } from './year-chart';
 import { FavoritesContext } from './favorites';
@@ -21,8 +21,8 @@ export type Selection = GraphSelection;
 export type Place = { kind: 'city'; id: string } | { kind: 'country'; id: CountryCode };
 export interface Actions {
   onSelect: (selection: Selection, reveal?: boolean) => void;
-  onTag: (group: keyof HouseFilters, value: string) => void;
-  /** Open an award's window of recipients; awards show as plain text without it. */
+  onTag: (group: FilterGroup, value: string) => void;
+  /** Open the Awards window at an award's recipients; awards show as plain text without it. */
   onOpenAward?: (award: AwardId) => void;
   /** Open a city or country window; places show as plain text without it. */
   onOpenPlace?: (place: Place) => void;
@@ -55,7 +55,7 @@ export function EntityLink({ kind, id, children, onSelect }: {
   }}>{children}</a>;
 }
 
-/** An award's name, opening its window of recipients when it can. */
+/** An award's name, opening the Awards window at its recipients when it can. */
 export function AwardLink({ award, onOpenAward }: { award: AwardId; onOpenAward?: Actions['onOpenAward'] }) {
   const name = awardName(award);
   if (!onOpenAward) return <>{name}</>;
@@ -276,7 +276,7 @@ function HouseProfile({ house, year, onSelect, onTag, onOpenPlace, onShowOnMap, 
   const directors = tenures.filter((t) => t.role !== 'Other' && !isBusinessLeadership(t));
   const business = tenures.filter(isBusinessLeadership);
   const team = tenures.filter((t) => t.role === 'Other');
-  const tagGroups: [keyof HouseFilters, string, readonly string[]][] = [
+  const tagGroups: [FilterGroup, string, readonly string[]][] = [
     ['marketPositioning', 'Market Positioning', [house.tags.marketPositioning]],
     ['brandCategory', 'Brand Type', house.tags.brandCategory],
     ['aesthetic', 'Aesthetic', house.tags.aesthetic],
@@ -314,7 +314,7 @@ function HouseProfile({ house, year, onSelect, onTag, onOpenPlace, onShowOnMap, 
       {collaborations.length ? <CollaborationTable house={house} collaborations={collaborations} partnerships={partnerships} onSelect={onSelect} /> : <p className="hint">No collaborations recorded{Number.isFinite(year) ? ` through ${year}` : ''}.</p>}
     </ProfileSection>
     <Description text={notes} defaultOpen />
-    <ProfileSection title="Tags" className="house-tags" fold>{tagGroups.map(([group, label, values]) =>
+    <ProfileSection title="Tags" className="house-tags" fold>{tagGroups.filter(([, , values]) => values.length).map(([group, label, values]) =>
       <div className="tag-group" key={group}><p>{label}</p><div className="tag-list">{values.map((value) =>
         <button key={value} className="tag" data-tag-kind={group} data-tag-value={value} title={`Filter by ${tagLabel(value)}`} onClick={() => onTag(group, value)}>{tagLabel(value)}</button>
       )}</div></div>)}</ProfileSection>

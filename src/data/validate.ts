@@ -1,3 +1,4 @@
+import { CollectionTag } from './tags';
 import { collaborations, collectionTags, designers, getDesigner, getGroup, getHouse, houses, marketPositionings } from './index';
 import type { Collaboration, House } from '../types';
 import { cities, cityRegions, type CityName } from './cities';
@@ -111,11 +112,12 @@ export function validateData(): string[] {
     if (h.tags.aesthetic.length < 1 || h.tags.aesthetic.length > 3) {
       problems.push(`${h.id}: choose 1–3 main aesthetics`);
     }
-    if (h.tags.product.length < 1 || h.tags.product.length > 4) {
-      problems.push(`${h.id}: choose 1–4 primary product tags`);
+    const coutureOnly = h.tags.collections.includes(CollectionTag.Couture);
+    if (h.tags.product.length < (coutureOnly ? 0 : 1) || h.tags.product.length > 4) {
+      problems.push(`${h.id}: choose 1–4 primary product tags (none allowed only for couture houses)`);
     }
-    if (h.tags.collections.length < 1 || h.tags.collections.length > 2 || !h.tags.collections.every((tag) => collectionTags.includes(tag))) {
-      problems.push(`${h.id}: choose 1–2 valid collections`);
+    if (h.tags.collections.length < 1 || h.tags.collections.length > 3 || new Set(h.tags.collections).size !== h.tags.collections.length || !h.tags.collections.some((tag) => tag !== CollectionTag.Couture) || !h.tags.collections.every((tag) => collectionTags.includes(tag))) {
+      problems.push(`${h.id}: choose Menswear and/or Womenswear, plus optional Couture`);
     }
     for (const [group, tags] of Object.entries(h.tags)) {
       if (!Array.isArray(tags)) continue;

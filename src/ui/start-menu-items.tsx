@@ -1,8 +1,7 @@
-import type { HouseFilters } from '../data/tags';
+import { filterCount, type HouseFilters } from '../data/tags';
 import type { ConnectionFilter } from '../graph/graph';
-import { HELP_ICON, LIST_VIEW_ICON, NOTEPAD_ICON, SETTINGS_ICON } from './desk-windows';
-import { HELP, LIST_VIEW, MY_COMPUTER, NOTEPAD, RUN, SETTINGS, STATISTICS, tool, type Item } from './desktop';
-import { FilterMenu } from './filters';
+import { FIND_ICON, HELP_ICON, LIST_VIEW_ICON, NOTEPAD_ICON, SETTINGS_ICON } from './desk-windows';
+import { awardItem, FIND_BRANDS, HELP, LIST_VIEW, MY_COMPUTER, NOTEPAD, RUN, SETTINGS, STATISTICS, tool, type Item } from './desktop';
 import { recentLabel, type RecentItem } from './recent';
 import { StartIcon } from './start-icons';
 import type { useSettings } from './use-settings';
@@ -52,17 +51,19 @@ export function StartMenuItems({ close, settings: { showLines, setShowLines, sho
         </div>
       </fieldset>
     </div>
-    <FilterMenu value={filters} onChange={onFilters} />
     <hr className="start-separator" />
     <button className="start-item start-command" id="expand-all" aria-pressed={allExpanded} onClick={() => { close(); onToggleExpanded(); }}><StartIcon name={allExpanded ? 'collapse' : 'expand'} /><span className="start-label">{allExpanded ? 'Collapse all' : 'Expand all'}</span></button>
     <hr className="start-separator" />
     <button className="start-item start-command" id="statistics" onClick={() => { close(); onOpen(STATISTICS); }}><StartIcon name="chart" /><span className="start-label">Statistics</span></button>
     <button className="start-item start-command" id="list-view" onClick={() => { close(); onOpen(LIST_VIEW); }}><img className="start-icon xl-icon" src={LIST_VIEW_ICON} alt="" width={32} height={32} /><span className="start-label">Spreadsheet</span></button>
+    <button className="start-item start-command" id="awards" onClick={() => { close(); onOpen(awardItem()); }}><StartIcon name="award" /><span className="start-label">Awards</span></button>
     {SHOW_MISSING_REPORT && <button className="start-item start-command" id="missing-report" onClick={() => { close(); onOpen(tool('missing')); }}><StartIcon name="folder" /><span className="start-label">What's Missing</span></button>}
     <button className="start-item start-command" id="notepad" onClick={() => { close(); onOpen(NOTEPAD); }}><img className="start-icon" src={NOTEPAD_ICON} alt="" width={32} height={32} /><span className="start-label">Notepad</span></button>
     <button className="start-item start-command" id="my-computer" onClick={() => { close(); onOpen(MY_COMPUTER); }}><img className="start-icon smooth-icon" src={MY_COMPUTER_ICON} alt="" width={32} height={32} /><span className="start-label">My Computer</span></button>
     <hr className="start-separator" />
     <button className="start-item start-command" id="settings" onClick={() => { close(); onOpen(SETTINGS); }}><img className="start-icon" src={SETTINGS_ICON} alt="" width={32} height={32} /><span className="start-label">Settings</span></button>
+    <button className="start-item start-command" id="find-brands" onClick={() => { close(); onOpen(FIND_BRANDS); }}><img className="start-icon" src={FIND_ICON} alt="" width={32} height={32} /><span className="start-label">Find Brands…{filterCount(filters) ? ` (${filterCount(filters)})` : ''}</span><span className="start-shortcut">F3</span></button>
+    {filterCount(filters) > 0 && <button className="start-item start-command" id="clear-filters-start" onClick={() => { close(); onFilters({}); }}><StartIcon name="reset" /><span className="start-label">Clear filters</span></button>}
     <button className="start-item start-command" id="help" onClick={() => { close(); onOpen(HELP); }}><img className="start-icon" src={HELP_ICON} alt="" width={32} height={32} /><span className="start-label">Help</span></button>
     <button className="start-item start-command" id="run" onClick={() => { close(); onOpen(RUN); }}><StartIcon name="run" /><span className="start-label">Run…</span></button>
     <hr className="start-separator" />

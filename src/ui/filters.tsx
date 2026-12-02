@@ -1,16 +1,15 @@
 import { useLayoutEffect, useRef } from 'react';
-import { aesthetics, brandCategories, collectionTags, marketPositionings, productTags, type HouseFilters } from '../data/tags';
+import { aesthetics, brandCategories, collectionTags, filterCount, marketPositionings, matchesAll, productTags, type FilterGroup, type HouseFilters, type MultiTagGroup } from '../data/tags';
 import { tagLabel } from './labels';
-import { StartIcon } from './start-icons';
 
-export type FilterGroup = keyof HouseFilters;
+export type { FilterGroup } from '../data/tags';
 export const filterFields = [
   ['marketPositioning', 'Market', marketPositionings],
   ['brandCategory', 'Category', brandCategories],
   ['aesthetic', 'Aesthetic', aesthetics],
   ['collections', 'Collections', collectionTags],
   ['product', 'Product', productTags],
-] as const;
+] as const satisfies readonly (readonly [FilterGroup, string, readonly string[]])[];
 
 /** Validate values against the group's enum before updating the typed filter state. */
 export function setFilterValue(filters: HouseFilters, group: FilterGroup, value: string, selected: boolean): HouseFilters {
@@ -22,49 +21,32 @@ export function setFilterValue(filters: HouseFilters, group: FilterGroup, value:
   return { ...filters, [group]: next };
 }
 
-const selectedCount = (value: HouseFilters) => Object.values(value).reduce((sum, values) => sum + (values?.length ?? 0), 0);
-
-/**
- * Start menu entry: "Filter brands" ▸ group ▸ checkboxes, cascading like Win98
- * submenus. Checking options leaves the menu open so several can be picked.
- */
-export function FilterMenu({ value, onChange }: { value: HouseFilters; onChange: (filters: HouseFilters) => void }) {
-  const count = selectedCount(value);
-  return <div className="start-item start-parent" tabIndex={0} aria-haspopup="true">
-    <StartIcon name="filter" /><span className="start-label">Filter brands{count ? ` (${count})` : ''}</span><span className="start-arrow" aria-hidden="true" />
-    <div className="window start-submenu filter-submenu" role="group" aria-label="Filter brands">
-      {filterFields.map(([group, label, options]) => <div className="start-subitem start-subparent" key={group} tabIndex={0} aria-haspopup="true">
-        <span className="start-label">{label}{value[group]?.length ? ` (${value[group]!.length})` : ''}</span><span className="start-arrow" aria-hidden="true" />
-        <fieldset className="window start-submenu filter-options">
-          <legend className="visually-hidden">{label}</legend>
-          {options.map((option, index) => <div className="field-row start-subitem" key={option}>
-            <input type="checkbox" id={`filter-${group}-${index}`} value={option} checked={value[group]?.some((item) => item === option) ?? false}
-              onChange={(event) => onChange(setFilterValue(value, group, option, event.target.checked))} />
-            <label htmlFor={`filter-${group}-${index}`}>{tagLabel(option)}</label>
-          </div>)}
-        </fieldset>
-      </div>)}
-      <hr className="start-separator" />
-      <button type="button" className="start-subitem start-subcommand" disabled={!count} onClick={() => onChange({})}>Clear all filters</button>
-    </div>
-  </div>;
+/** Switch a group between "any of" and "all of" its checked values. */
+export function setMatchAll(filters: HouseFilters, group: MultiTagGroup, all: boolean): HouseFilters {
+  if (matchesAll(filters, group) === all) return filters;
+  const rest = (filters.matchAll ?? []).filter((other) => other !== group);
+  const matchAll = all ? [...rest, group] : rest;
+  const { matchAll: _, ...plain } = filters;
+  return matchAll.length ? { ...plain, matchAll } : plain;
 }
 
-/** Toolbar strip listing active filters as removable chips; hidden when none are set. */
-export function ActiveFilters({ value, onChange, count, total }: {
-  value: HouseFilters; onChange: (filters: HouseFilters) => void; count: number; total: number;
+/** Toolbar strip listing active filters as removable chips; hidden when none are set. Clicking the count opens Find Brands. */
+export function ActiveFilters({ value, onChange, count, total, onEdit }: {
+  value: HouseFilters; onChange: (filters: HouseFilters) => void; count: number; total: number; onEdit?: () => void;
 }) {
   const list = useRef<HTMLDivElement>(null);
   const restoreFocus = useRef(false);
-  const selected = selectedCount(value);
+  const selected = filterCount(value);
   useLayoutEffect(() => {
     if (!restoreFocus.current) return;
     restoreFocus.current = false;
     (list.current?.querySelector<HTMLButtonElement>('button') ?? document.getElementById('graph'))?.focus();
   }, [value]);
   if (!selected) return null;
+  const countText = `${count} of ${total} brands`;
   return <div className="active-filters" role="group" aria-label="Selected Filters">
-    <span id="filter-count" role="status" aria-live="polite">{count} of {total} brands</span>
+    <span id="filter-count" role="status" aria-live="polite">{onEdit
+      ? <button type="button" className="filter-count-button" title="Change filters (F3)" onClick={onEdit}>{countText}</button> : countText}</span>
     <div id="selected-filters" className="selected-filter-list" ref={list}>
       {filterFields.flatMap(([group, label, options]) => options.filter((option) => value[group]?.some((item) => item === option)).map((option) =>
         <button type="button" key={`${group}:${option}`} className="filter-chip" aria-label={`Remove ${tagLabel(option)} from ${label}`} onClick={() => {

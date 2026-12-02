@@ -63,6 +63,14 @@
     "background": "rgb(255, 255, 255)",
     "bytes": 16900
   },
+  "24s.jpg": {
+    "hash": "fb83b01b897d1de7",
+    "backgroundVersion": 2,
+    "file": "fb83b01b897d1de7.webp",
+    "ratio": 1,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 10066
+  },
   "3_paradis.jpeg": {
     "hash": "b5618fbef1e75a49",
     "backgroundVersion": 2,
@@ -367,6 +375,14 @@
     "background": "#ffffff",
     "bytes": 6060
   },
+  "agi_sam.jpeg": {
+    "hash": "1d0bb87d16d6b6e3",
+    "backgroundVersion": 2,
+    "file": "1d0bb87d16d6b6e3.webp",
+    "ratio": 6.270833333333333,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 6968
+  },
   "agnes_b.webp": {
     "hash": "d3ad2582956a5fb5",
     "backgroundVersion": 2,
@@ -655,6 +671,14 @@
     "background": "rgb(255, 255, 255)",
     "bytes": 3026
   },
+  "anatomica.png": {
+    "hash": "9f091f532653f676",
+    "backgroundVersion": 2,
+    "file": "9f091f532653f676.webp",
+    "ratio": 1.5449101796407185,
+    "background": "rgb(236, 228, 209)",
+    "bytes": 28096
+  },
   "and_wander.png": {
     "hash": "5796625db1944aa0",
     "backgroundVersion": 2,
@@ -766,6 +790,14 @@
     "ratio": 1.425531914893617,
     "background": "rgb(255, 255, 255)",
     "bytes": 9142
+  },
+  "antonioli.png": {
+    "hash": "6ef8cc3871228ab5",
+    "backgroundVersion": 2,
+    "file": "6ef8cc3871228ab5.webp",
+    "ratio": 3.7837837837837838,
+    "background": "#ffffff",
+    "bytes": 3450
   },
   "anya_hindmarch.webp": {
     "hash": "76f152de3270da28",
@@ -894,6 +926,14 @@
     "ratio": 1,
     "background": "#ffffff",
     "bytes": 8632
+  },
+  "asai.jpeg": {
+    "hash": "a7e6f56d8b25fd02",
+    "backgroundVersion": 2,
+    "file": "a7e6f56d8b25fd02.webp",
+    "ratio": 1,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 11896
   },
   "ashi_studio.png": {
     "hash": "117bf251ecc6bb45",
@@ -1391,6 +1431,14 @@
     "background": "#ffffff",
     "bytes": 11374
   },
+  "ben_de_lisi.png": {
+    "hash": "c139987134dc3718",
+    "backgroundVersion": 2,
+    "file": "c139987134dc3718.webp",
+    "ratio": 1.3397129186602872,
+    "background": "#ffffff",
+    "bytes": 15600
+  },
   "ben_sherman.jpg": {
     "hash": "c6d9f038cf6ee90c",
     "backgroundVersion": 2,
@@ -1414,6 +1462,14 @@
     "ratio": 1.9133126934984521,
     "background": "rgb(255, 255, 255)",
     "bytes": 18256
+  },
+  "bergdorf_goodman.png": {
+    "hash": "3e095790441d5a31",
+    "backgroundVersion": 2,
+    "file": "3e095790441d5a31.webp",
+    "ratio": 2.702205882352941,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 11468
   },
   "berghaus.webp": {
     "hash": "a42e5425ee050aef",
@@ -1470,6 +1526,14 @@
     "ratio": 8.785714285714286,
     "background": "rgb(255, 255, 255)",
     "bytes": 1754
+  },
+  "bevza.webp": {
+    "hash": "b3647e19fc244f52",
+    "backgroundVersion": 2,
+    "file": "b3647e19fc244f52.webp",
+    "ratio": 1,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 4146
   },
   "beyond_the_vines.webp": {
     "hash": "247c40c9680a9690",
@@ -1607,6 +1671,14 @@
     "background": "#ffffff",
     "bytes": 3710
   },
+  "blends.jpeg": {
+    "hash": "b00a79f4c7b28f61",
+    "backgroundVersion": 2,
+    "file": "b00a79f4c7b28f61.webp",
+    "ratio": 1,
+    "background": "rgb(11, 15, 16)",
+    "bytes": 6808
+  },
   "bless.png": {
     "hash": "8f928c17155ec3de",
     "backgroundVersion": 2,
@@ -1622,6 +1694,14 @@
     "ratio": 1,
     "background": "rgb(254, 254, 254)",
     "bytes": 9694
+  },
+  "bloomingdales.svg": {
+    "hash": "9b97fd97c4c96266",
+    "backgroundVersion": 2,
+    "file": null,
+    "ratio": 1,
+    "background": "#ffffff",
+    "bytes": 3371
   },
   "blue_marble.png": {
     "hash": "9ba9e22a51287465",
@@ -1863,6 +1943,22 @@
     "background": "#ffffff",
     "bytes": 10608
   },
+  "brother_vellies.png": {
+    "hash": "fa802a0e221b4232",
+    "backgroundVersion": 2,
+    "file": "fa802a0e221b4232.webp",
+    "ratio": 1.1008403361344539,
+    "background": "#ffffff",
+    "bytes": 20388
+  },
+  "browns.png": {
+    "hash": "cd0bd7f49511c943",
+    "backgroundVersion": 2,
+    "file": "cd0bd7f49511c943.webp",
+    "ratio": 3.066666666666667,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 3866
+  },
   "brunello_cucinelli.png": {
     "hash": "a66ccb40e7209b29",
     "backgroundVersion": 2,
@@ -1878,6 +1974,14 @@
     "ratio": 1.910828025477707,
     "background": "rgb(255, 255, 255)",
     "bytes": 4186
+  },
+  "brut.png": {
+    "hash": "af442ea80649dc6f",
+    "backgroundVersion": 2,
+    "file": "af442ea80649dc6f.webp",
+    "ratio": 1,
+    "background": "rgb(22, 78, 43)",
+    "bytes": 3568
   },
   "bstn.png": {
     "hash": "309a706cab43d587",
@@ -2183,6 +2287,14 @@
     "background": "rgb(255, 255, 255)",
     "bytes": 2674
   },
+  "casely_hayford.webp": {
+    "hash": "61abfcb233acd63f",
+    "backgroundVersion": 2,
+    "file": "61abfcb233acd63f.webp",
+    "ratio": 1.9161073825503356,
+    "background": "rgb(252, 251, 252)",
+    "bytes": 2336
+  },
   "casey_casey.png": {
     "hash": "9d3dcd84d63aea98",
     "backgroundVersion": 2,
@@ -2326,6 +2438,14 @@
     "ratio": 2.0813008130081303,
     "background": "#ffffff",
     "bytes": 2790
+  },
+  "cfcl.png": {
+    "hash": "baa9336d29f5027e",
+    "backgroundVersion": 2,
+    "file": "baa9336d29f5027e.webp",
+    "ratio": 0.6345811051693404,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 3784
   },
   "chalayan.jpg": {
     "hash": "e6a70fc0cf543114",
@@ -3767,6 +3887,14 @@
     "background": "rgb(255, 255, 255)",
     "bytes": 8512
   },
+  "farfetch.png": {
+    "hash": "a75632712899a5e0",
+    "backgroundVersion": 2,
+    "file": "a75632712899a5e0.webp",
+    "ratio": 1,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 1480
+  },
   "farm_rio.png": {
     "hash": "e7094347e024dcd8",
     "backgroundVersion": 2,
@@ -3918,6 +4046,14 @@
     "ratio": 3.848648648648649,
     "background": "rgb(255, 255, 255)",
     "bytes": 2252
+  },
+  "flannels.webp": {
+    "hash": "25c931886883a4bd",
+    "backgroundVersion": 2,
+    "file": "25c931886883a4bd.webp",
+    "ratio": 2.272727272727273,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 1364
   },
   "florentina_leitner.jpeg": {
     "hash": "7716d5627de44074",
@@ -4199,6 +4335,14 @@
     "background": "rgb(178, 242, 8)",
     "bytes": 16530
   },
+  "galeries_lafayette.svg": {
+    "hash": "c21804adbad8f3b0",
+    "backgroundVersion": 2,
+    "file": null,
+    "ratio": 1.9210526315789473,
+    "background": "#ffffff",
+    "bytes": 14159
+  },
   "gallery_dept.png": {
     "hash": "68fe9e04748f4d32",
     "backgroundVersion": 2,
@@ -4334,6 +4478,14 @@
     "ratio": 1.7777777777777777,
     "background": "#ffffff",
     "bytes": 5992
+  },
+  "giglio.png": {
+    "hash": "92599ff0a95549da",
+    "backgroundVersion": 2,
+    "file": "92599ff0a95549da.webp",
+    "ratio": 7.614213197969543,
+    "background": "#ffffff",
+    "bytes": 3266
   },
   "gildan.png": {
     "hash": "c1172d6449e092da",
@@ -4679,6 +4831,22 @@
     "background": "rgb(255, 255, 255)",
     "bytes": 30390
   },
+  "harrods.png": {
+    "hash": "814f64600053c0f2",
+    "backgroundVersion": 2,
+    "file": "814f64600053c0f2.webp",
+    "ratio": 2.306122448979592,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 4318
+  },
+  "harry_rosen.png": {
+    "hash": "39b1a3d574453c6f",
+    "backgroundVersion": 2,
+    "file": "39b1a3d574453c6f.webp",
+    "ratio": 1,
+    "background": "#ffffff",
+    "bytes": 3240
+  },
   "havaianas.png": {
     "hash": "3ce86a210d93e20f",
     "backgroundVersion": 2,
@@ -4734,6 +4902,14 @@
     "ratio": 4.21978021978022,
     "background": "rgb(255, 255, 255)",
     "bytes": 7192
+  },
+  "helinox.png": {
+    "hash": "59ff3b99edcbe331",
+    "backgroundVersion": 2,
+    "file": "59ff3b99edcbe331.webp",
+    "ratio": 1.050420168067227,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 7712
   },
   "heliot_emil.png": {
     "hash": "31435265e021307f",
@@ -4839,6 +5015,14 @@
     "background": "#ffffff",
     "bytes": 39654
   },
+  "hi_tec.png": {
+    "hash": "5afc5e9cb2da419f",
+    "backgroundVersion": 2,
+    "file": "5afc5e9cb2da419f.webp",
+    "ratio": 1.7777777777777777,
+    "background": "#ffffff",
+    "bytes": 8320
+  },
   "hidden_ny.jpeg": {
     "hash": "b86e53241e355226",
     "backgroundVersion": 2,
@@ -4895,6 +5079,14 @@
     "background": "rgb(255, 255, 255)",
     "bytes": 29127
   },
+  "hodakova.png": {
+    "hash": "f3e21a7e2c69d9d6",
+    "backgroundVersion": 2,
+    "file": "f3e21a7e2c69d9d6.webp",
+    "ratio": 6.666666666666667,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 3940
+  },
   "hoka.png": {
     "hash": "422a593630626353",
     "backgroundVersion": 2,
@@ -4910,6 +5102,14 @@
     "ratio": 1.6516129032258065,
     "background": "rgb(255, 255, 255)",
     "bytes": 20508
+  },
+  "holt_renfrew.webp": {
+    "hash": "07d2b5c98e3bce67",
+    "backgroundVersion": 2,
+    "file": null,
+    "ratio": 1.053475935828877,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 7858
   },
   "holzweiler.svg": {
     "hash": "aaef541d1284a947",
@@ -4998,6 +5198,14 @@
     "ratio": 1.1774193548387097,
     "background": "rgb(255, 255, 255)",
     "bytes": 12484
+  },
+  "hudsons_bay.jpeg": {
+    "hash": "ef89036108da2efb",
+    "backgroundVersion": 2,
+    "file": "ef89036108da2efb.webp",
+    "ratio": 1.1764705882352942,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 22890
   },
   "huf.png": {
     "hash": "f7ee1ac9469c186d",
@@ -5247,6 +5455,14 @@
     "background": "#ffffff",
     "bytes": 2082
   },
+  "isetan.webp": {
+    "hash": "296c69c69345c4b6",
+    "backgroundVersion": 2,
+    "file": "296c69c69345c4b6.webp",
+    "ratio": 2.831858407079646,
+    "background": "#ffffff",
+    "bytes": 2852
+  },
   "isness.jpeg": {
     "hash": "1e182eb59c1267a8",
     "backgroundVersion": 2,
@@ -5431,6 +5647,14 @@
     "background": "rgb(255, 255, 255)",
     "bytes": 4174
   },
+  "jd_sports.webp": {
+    "hash": "f6ee2d58faf73533",
+    "backgroundVersion": 2,
+    "file": "f6ee2d58faf73533.webp",
+    "ratio": 1,
+    "background": "#ffffff",
+    "bytes": 4072
+  },
   "jeff_hamilton.jpeg": {
     "hash": "e794f993b4746bff",
     "backgroundVersion": 2,
@@ -5591,6 +5815,14 @@
     "background": "rgb(255, 254, 255)",
     "bytes": 19460
   },
+  "jordan_askill.avif": {
+    "hash": "75a05ccd68679251",
+    "backgroundVersion": 2,
+    "file": "75a05ccd68679251.webp",
+    "ratio": 14.857142857142858,
+    "background": "#ffffff",
+    "bytes": 1896
+  },
   "journal_standard.png": {
     "hash": "58f800c4bd8d789a",
     "backgroundVersion": 2,
@@ -5598,6 +5830,14 @@
     "ratio": 2.216666666666667,
     "background": "#ffffff",
     "bytes": 6612
+  },
+  "joyce.png": {
+    "hash": "5a874bb36b326aa3",
+    "backgroundVersion": 2,
+    "file": "5a874bb36b326aa3.webp",
+    "ratio": 2.1782178217821784,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 5080
   },
   "jpg.png": {
     "hash": "d16d3b1dd06c46a8",
@@ -5895,6 +6135,14 @@
     "background": "rgb(255, 255, 255)",
     "bytes": 3888
   },
+  "khy.webp": {
+    "hash": "b2b787e2fd04d2e5",
+    "backgroundVersion": 2,
+    "file": "b2b787e2fd04d2e5.webp",
+    "ratio": 2.575107296137339,
+    "background": "#ffffff",
+    "bytes": 2534
+  },
   "kicks_lab.png": {
     "hash": "fd21513434ed8d40",
     "backgroundVersion": 2,
@@ -5902,6 +6150,14 @@
     "ratio": 6.3478260869565215,
     "background": "rgb(255, 255, 255)",
     "bytes": 4990
+  },
+  "kickz.png": {
+    "hash": "a7a2b281152d4f3d",
+    "backgroundVersion": 2,
+    "file": "a7a2b281152d4f3d.webp",
+    "ratio": 2,
+    "background": "#ffffff",
+    "bytes": 5660
   },
   "kidill.jpg": {
     "hash": "d5b362f3b97afe83",
@@ -6231,6 +6487,14 @@
     "background": "rgb(255, 255, 255)",
     "bytes": 6372
   },
+  "le_bon_marche.webp": {
+    "hash": "1a9dd99cd8e91498",
+    "backgroundVersion": 2,
+    "file": "1a9dd99cd8e91498.webp",
+    "ratio": 1,
+    "background": "#ffffff",
+    "bytes": 2854
+  },
   "le_coq_sportif.jpg": {
     "hash": "ae02583734d05f2a",
     "backgroundVersion": 2,
@@ -6407,6 +6671,14 @@
     "background": "#ffffff",
     "bytes": 2272
   },
+  "lncc.png": {
+    "hash": "b7e300deb2c4c06c",
+    "backgroundVersion": 2,
+    "file": "b7e300deb2c4c06c.webp",
+    "ratio": 2.923611111111111,
+    "background": "#ffffff",
+    "bytes": 1400
+  },
   "local_heroes.png": {
     "hash": "4f389046fe960975",
     "backgroundVersion": 2,
@@ -6454,6 +6726,14 @@
     "ratio": 4.612612612612613,
     "background": "#ffffff",
     "bytes": 5372
+  },
+  "lost_and_found.png": {
+    "hash": "73e3654ab567d5ab",
+    "backgroundVersion": 2,
+    "file": "73e3654ab567d5ab.webp",
+    "ratio": 6.64,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 6114
   },
   "lotto.svg": {
     "hash": "5ca0a659734bf007",
@@ -6559,6 +6839,14 @@
     "background": "rgb(255, 255, 255)",
     "bytes": 9162
   },
+  "luisaviaroma.png": {
+    "hash": "dfdd02332776b7b8",
+    "backgroundVersion": 2,
+    "file": "dfdd02332776b7b8.webp",
+    "ratio": 2.5,
+    "background": "#ffffff",
+    "bytes": 6604
+  },
   "luker.png": {
     "hash": "23359434be0a9ab6",
     "backgroundVersion": 2,
@@ -6638,6 +6926,14 @@
     "ratio": 2.142857142857143,
     "background": "#ffffff",
     "bytes": 9902
+  },
+  "macys.png": {
+    "hash": "d877e002aab20978",
+    "backgroundVersion": 2,
+    "file": "d877e002aab20978.webp",
+    "ratio": 3.464788732394366,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 5672
   },
   "made_me.png": {
     "hash": "2dd0d974efbd5163",
@@ -7055,6 +7351,14 @@
     "background": "#ffffff",
     "bytes": 4016
   },
+  "maxfield.webp": {
+    "hash": "80a5e9ec80beaaa1",
+    "backgroundVersion": 2,
+    "file": "80a5e9ec80beaaa1.webp",
+    "ratio": 2.642267473858008,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 2388
+  },
   "maxhosa.jpeg": {
     "hash": "ab36d583c4cd0635",
     "backgroundVersion": 2,
@@ -7062,6 +7366,14 @@
     "ratio": 1,
     "background": "rgb(255, 255, 255)",
     "bytes": 21430
+  },
+  "mc_studio.webp": {
+    "hash": "e5f42554b205a98d",
+    "backgroundVersion": 2,
+    "file": "e5f42554b205a98d.webp",
+    "ratio": 1.0546875,
+    "background": "#ffffff",
+    "bytes": 8350
   },
   "mcgregor.jpeg": {
     "hash": "14c46fcfcbfb490e",
@@ -7519,6 +7831,14 @@
     "background": "rgb(255, 255, 255)",
     "bytes": 4684
   },
+  "mytheresa.png": {
+    "hash": "9afa9e08be2409cc",
+    "backgroundVersion": 2,
+    "file": "9afa9e08be2409cc.webp",
+    "ratio": 6.473684210526316,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 2664
+  },
   "n21.png": {
     "hash": "32e174e665d25ad1",
     "backgroundVersion": 2,
@@ -7823,6 +8143,14 @@
     "background": "rgb(255, 255, 255)",
     "bytes": 4038
   },
+  "nomad.png": {
+    "hash": "d1ed3ccd24be3941",
+    "backgroundVersion": 2,
+    "file": "d1ed3ccd24be3941.webp",
+    "ratio": 0.8972972972972973,
+    "background": "#ffffff",
+    "bytes": 20106
+  },
   "nomarhythm_textile.jpeg": {
     "hash": "a1373f674d976d3e",
     "backgroundVersion": 2,
@@ -7895,6 +8223,14 @@
     "background": "#ffffff",
     "bytes": 3978
   },
+  "nubian.png": {
+    "hash": "faed0bc397308cda",
+    "backgroundVersion": 2,
+    "file": "faed0bc397308cda.webp",
+    "ratio": 4.182795698924731,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 4164
+  },
   "nude_project.png": {
     "hash": "34386c94e5a3a318",
     "backgroundVersion": 2,
@@ -7958,6 +8294,14 @@
     "ratio": 1.349264705882353,
     "background": "#ffffff",
     "bytes": 23498
+  },
+  "off_the_hook.jpeg": {
+    "hash": "30c59f598d1ccf91",
+    "backgroundVersion": 2,
+    "file": "30c59f598d1ccf91.webp",
+    "ratio": 1,
+    "background": "rgb(244, 244, 244)",
+    "bytes": 37678
   },
   "off_white.png": {
     "hash": "d9f455dcb8f619ea",
@@ -8271,6 +8615,14 @@
     "background": "rgb(255, 255, 255)",
     "bytes": 10628
   },
+  "paly.svg": {
+    "hash": "6059d2f64eee78d6",
+    "backgroundVersion": 2,
+    "file": null,
+    "ratio": 1.8018018018018018,
+    "background": "#ffffff",
+    "bytes": 4044
+  },
   "pam.png": {
     "hash": "62019fcbef94c45d",
     "backgroundVersion": 2,
@@ -8286,6 +8638,14 @@
     "ratio": 1,
     "background": "#ffffff",
     "bytes": 2556
+  },
+  "paper_planes.webp": {
+    "hash": "5181e11fdd487972",
+    "backgroundVersion": 2,
+    "file": "5181e11fdd487972.webp",
+    "ratio": 1.910828025477707,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 4766
   },
   "paraboot.jpg": {
     "hash": "caa901cb49d14da2",
@@ -8374,6 +8734,14 @@
     "ratio": 1.3978494623655915,
     "background": "rgb(255, 255, 255)",
     "bytes": 7340
+  },
+  "paul_frank.webp": {
+    "hash": "6da48d96e4cf05e7",
+    "backgroundVersion": 2,
+    "file": "6da48d96e4cf05e7.webp",
+    "ratio": 1.1220635651773376,
+    "background": "#ffffff",
+    "bytes": 9224
   },
   "paul_smith.png": {
     "hash": "0795e3cc5c0f0137",
@@ -8623,6 +8991,14 @@
     "background": "#ffffff",
     "bytes": 2088
   },
+  "plastic_tokyo.png": {
+    "hash": "736525406247f094",
+    "backgroundVersion": 2,
+    "file": "736525406247f094.webp",
+    "ratio": 1.8235294117647058,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 5072
+  },
   "pleasures.webp": {
     "hash": "2beeb0c0244a37b8",
     "backgroundVersion": 2,
@@ -8694,6 +9070,14 @@
     "ratio": 4.40625,
     "background": "rgb(255, 255, 255)",
     "bytes": 828
+  },
+  "pony.png": {
+    "hash": "c4827c57c4ae3252",
+    "backgroundVersion": 2,
+    "file": "c4827c57c4ae3252.webp",
+    "ratio": 2.030456852791878,
+    "background": "#ffffff",
+    "bytes": 9592
   },
   "pop_trading.avif": {
     "hash": "dcf8320cb1a1abc2",
@@ -8783,6 +9167,14 @@
     "background": "#ffffff",
     "bytes": 3964
   },
+  "printemps.png": {
+    "hash": "5841a6a1f238b7b9",
+    "backgroundVersion": 2,
+    "file": "5841a6a1f238b7b9.webp",
+    "ratio": 1,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 3470
+  },
   "private_white.png": {
     "hash": "9acf8af1304e279b",
     "backgroundVersion": 2,
@@ -8790,6 +9182,14 @@
     "ratio": 0.8113207547169812,
     "background": "rgb(255, 255, 255)",
     "bytes": 26414
+  },
+  "pro_keds.png": {
+    "hash": "bf0cec4b695d2f7b",
+    "backgroundVersion": 2,
+    "file": "bf0cec4b695d2f7b.webp",
+    "ratio": 4.1938775510204085,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 7008
   },
   "proenza_schouler.jpeg": {
     "hash": "a5df9ee52859498e",
@@ -9031,6 +9431,14 @@
     "background": "rgb(255, 255, 255)",
     "bytes": 4932
   },
+  "rami_al_ali.avif": {
+    "hash": "8afe0f40b68bf461",
+    "backgroundVersion": 2,
+    "file": "8afe0f40b68bf461.webp",
+    "ratio": 4.950819672131147,
+    "background": "#ffffff",
+    "bytes": 5764
+  },
   "ramidus.png": {
     "hash": "c9d7df1db791f377",
     "backgroundVersion": 2,
@@ -9118,6 +9526,14 @@
     "ratio": 1.0410958904109588,
     "background": "rgb(255, 255, 255)",
     "bytes": 6954
+  },
+  "red_or_dead.png": {
+    "hash": "8d7f6d38a92f8e64",
+    "backgroundVersion": 2,
+    "file": "8d7f6d38a92f8e64.webp",
+    "ratio": 5.816326530612245,
+    "background": "#ffffff",
+    "bytes": 6576
   },
   "redone.png": {
     "hash": "74ec5e809bfcfa96",
@@ -9415,6 +9831,14 @@
     "background": "rgb(255, 255, 255)",
     "bytes": 6674
   },
+  "roden_gray.png": {
+    "hash": "801c257d0877ed14",
+    "backgroundVersion": 2,
+    "file": "801c257d0877ed14.webp",
+    "ratio": 6.17948717948718,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 1410
+  },
   "rohe.webp": {
     "hash": "2b08aa59f040fd4b",
     "backgroundVersion": 2,
@@ -9430,6 +9854,14 @@
     "ratio": 1.5065502183406114,
     "background": "#ffffff",
     "bytes": 11092
+  },
+  "roksanda.jpeg": {
+    "hash": "bcdbdd8eaa4c0cc6",
+    "backgroundVersion": 2,
+    "file": "bcdbdd8eaa4c0cc6.webp",
+    "ratio": 2.234113712374582,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 5102
   },
   "roland_mouret.avif": {
     "hash": "c74d2b11c9ea1361",
@@ -9470,6 +9902,14 @@
     "ratio": 1,
     "background": "#ffffff",
     "bytes": 15376
+  },
+  "rooney.png": {
+    "hash": "34d777b988f9d1c0",
+    "backgroundVersion": 2,
+    "file": "34d777b988f9d1c0.webp",
+    "ratio": 3.252032520325203,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 3864
   },
   "roots.svg": {
     "hash": "f959f55d93ff8f5a",
@@ -9606,6 +10046,14 @@
     "ratio": 1.910828025477707,
     "background": "rgb(255, 255, 255)",
     "bytes": 2736
+  },
+  "saks.svg": {
+    "hash": "c70261d0185e7248",
+    "backgroundVersion": 2,
+    "file": null,
+    "ratio": 1.3333333333333333,
+    "background": "#ffffff",
+    "bytes": 12406
   },
   "saks_potts.jpeg": {
     "hash": "2c52783dd383363a",
@@ -9815,6 +10263,14 @@
     "background": "#ffffff",
     "bytes": 3838
   },
+  "sears.png": {
+    "hash": "aae9e81212d9ca6c",
+    "backgroundVersion": 2,
+    "file": "aae9e81212d9ca6c.webp",
+    "ratio": 4.169491525423729,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 12476
+  },
   "sebago.webp": {
     "hash": "3133c51175a0e7d4",
     "backgroundVersion": 2,
@@ -9838,6 +10294,14 @@
     "ratio": 3.967741935483871,
     "background": "rgb(255, 255, 255)",
     "bytes": 4766
+  },
+  "selfridges.svg": {
+    "hash": "50c6a680915849fe",
+    "backgroundVersion": 2,
+    "file": null,
+    "ratio": 6.059171597633136,
+    "background": "#ffffff",
+    "bytes": 7511
   },
   "serapian.webp": {
     "hash": "537640c4fe714b1e",
@@ -10006,6 +10470,14 @@
     "ratio": 2.8421052631578947,
     "background": "#ffffff",
     "bytes": 4934
+  },
+  "sleeper.jpeg": {
+    "hash": "fe7c1f03875347a5",
+    "backgroundVersion": 2,
+    "file": "fe7c1f03875347a5.webp",
+    "ratio": 0.5536723163841808,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 33894
   },
   "smartwool.svg": {
     "hash": "26917bba06713642",
@@ -10639,6 +11111,14 @@
     "background": "#ffffff",
     "bytes": 4214
   },
+  "svd.png": {
+    "hash": "81511acf1b797fa9",
+    "backgroundVersion": 2,
+    "file": "81511acf1b797fa9.webp",
+    "ratio": 2.130718954248366,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 5018
+  },
   "swanndri.png": {
     "hash": "14df21e511ec8a3c",
     "backgroundVersion": 2,
@@ -10654,6 +11134,14 @@
     "ratio": 1.4616182572614107,
     "background": "#ffffff",
     "bytes": 12360
+  },
+  "swear_london.jpeg": {
+    "hash": "0a18332f118146be",
+    "backgroundVersion": 2,
+    "file": "0a18332f118146be.webp",
+    "ratio": 1,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 8186
   },
   "sweaty_betty.svg": {
     "hash": "f7c3f762e12e5a12",
@@ -11311,6 +11799,14 @@
     "background": "rgb(255, 255, 255)",
     "bytes": 4108
   },
+  "twoness.jpg": {
+    "hash": "bb8882a51f8edc5f",
+    "backgroundVersion": 2,
+    "file": "bb8882a51f8edc5f.webp",
+    "ratio": 1,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 20460
+  },
   "ubiq.jpg": {
     "hash": "d39b0aa70d57e1df",
     "backgroundVersion": 2,
@@ -11423,6 +11919,14 @@
     "background": "#ffffff",
     "bytes": 4544
   },
+  "uo.png": {
+    "hash": "27f459bc45dba7b3",
+    "backgroundVersion": 2,
+    "file": "27f459bc45dba7b3.webp",
+    "ratio": 1.7777777777777777,
+    "background": "#ffffff",
+    "bytes": 4106
+  },
   "upper_playground.webp": {
     "hash": "70261f95ad85e575",
     "backgroundVersion": 2,
@@ -11526,6 +12030,14 @@
     "ratio": 1.0240641711229947,
     "background": "rgb(255, 255, 255)",
     "bytes": 7816
+  },
+  "vejas.jpeg": {
+    "hash": "44254a43b079e2fd",
+    "backgroundVersion": 2,
+    "file": "44254a43b079e2fd.webp",
+    "ratio": 8.595238095238095,
+    "background": "rgb(254, 254, 254)",
+    "bytes": 4730
   },
   "veneda_carter.png": {
     "hash": "45d9d6f17ef147dd",
@@ -11686,6 +12198,22 @@
     "ratio": 1.0089887640449438,
     "background": "rgb(255, 255, 255)",
     "bytes": 10968
+  },
+  "von_dutch.jpg": {
+    "hash": "3ee300929784f6c9",
+    "backgroundVersion": 2,
+    "file": "3ee300929784f6c9.webp",
+    "ratio": 2.564516129032258,
+    "background": "rgb(255, 255, 255)",
+    "bytes": 27244
+  },
+  "voo_store.jpeg": {
+    "hash": "10bd6ee10c39fb3c",
+    "backgroundVersion": 2,
+    "file": null,
+    "ratio": 3.0405405405405403,
+    "background": "rgb(251, 250, 246)",
+    "bytes": 9073
   },
   "vujade.png": {
     "hash": "b265ec21fc30b377",
@@ -11926,6 +12454,14 @@
     "ratio": 3.096774193548387,
     "background": "rgb(255, 255, 255)",
     "bytes": 8430
+  },
+  "wism.png": {
+    "hash": "30b8b49a37951562",
+    "backgroundVersion": 2,
+    "file": "30b8b49a37951562.webp",
+    "ratio": 2.066666666666667,
+    "background": "#ffffff",
+    "bytes": 2874
   },
   "wolford.webp": {
     "hash": "02eaf592b22d01cc",

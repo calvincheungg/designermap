@@ -60,10 +60,6 @@
 
 .explorer-dialogs { position: absolute; inset: 0; z-index: 1500; }
 .explorer-dialogs .xl-dialog { zoom: var(--text-zoom, 1); }
-.filter-dialog-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 10px; max-height: 190px; overflow-y: auto; }
-.filter-dialog-options .field-row { margin: 0; }
-.filter-dialog .xl-dialog-buttons { align-items: center; }
-.filter-dialog .xl-dialog-buttons span { flex: 1; }
 
 /* Explorer's address bar: an etched band with "Address", a drop-down box led by the
    page icon, and a Go button (Internet Explorer 4/5). */
@@ -100,6 +96,8 @@
 .active-filters { display: flex; flex: 1 1 320px; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; font-size: 13px; }
 .active-filters .selected-filter-list { display: flex; flex-wrap: wrap; gap: 4px; max-height: 56px; overflow-y: auto; min-width: 0; }
 .filter-chip { min-width: 0; min-height: 22px; white-space: nowrap; padding: 0 6px; }
+/* The toolbar's "N of M brands": opens Find Brands. */
+.filter-count-button { min-width: 0; min-height: 22px; padding: 0 6px; white-space: nowrap; }
 #clear-filters { min-height: 22px; min-width: 0; }
 .tag-group + .tag-group { margin-top: 10px; }
 .tag-group p { margin: 0 0 5px; color: #404040; }

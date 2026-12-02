@@ -21,7 +21,6 @@ export enum BrandCategory {
   FastFashion = 'Fast Fashion',
   /** Describes creative identity, not legal ownership or investor independence. */
   DesignerLed = 'Designer-Led',
-  Couture = 'Couture',
   Footwear = 'Footwear',
   Accessories = 'Accessories',
   /** Also a retail store stocking other brands (for example, sneakers and outside labels). */
@@ -55,13 +54,14 @@ export enum Aesthetic {
 export enum CollectionTag {
   Menswear = 'Menswear',
   Womenswear = 'Womenswear',
+  /** Haute couture or made-to-measure atelier collections, current or historical. */
+  Couture = 'Couture',
 }
 
 export enum ProductTag {
   ReadyToWear = 'Ready-to-wear',
   Bridal = 'bridal',
   Swimwear = 'swimwear',
-  Couture = 'couture',
   Footwear = 'footwear',
   Denim = 'denim',
   Knitwear = 'knitwear',
@@ -89,9 +89,10 @@ export interface HouseTags {
   readonly marketPositioning: MarketPositioning;
   readonly brandCategory: readonly [BrandCategory, ...BrandCategory[]];
   readonly aesthetic: OneToThree<Aesthetic>;
-  /** Unisex ranges can be represented in both collections. */
-  readonly collections: readonly [CollectionTag] | readonly [CollectionTag, CollectionTag];
-  readonly product: OneToFour<ProductTag>;
+  /** Unisex ranges can be represented in both collections; Couture is added for houses with a couture line. */
+  readonly collections: OneToThree<CollectionTag>;
+  /** Empty only for couture-only houses (Couture is a collection, not a product). */
+  readonly product: readonly [] | OneToFour<ProductTag>;
 }
 
 export interface HouseFilters {
@@ -100,13 +101,49 @@ export interface HouseFilters {
   aesthetic?: readonly Aesthetic[];
   collections?: readonly CollectionTag[];
   product?: readonly ProductTag[];
+  /** Groups that need every checked value instead of any one of them (a house has one market position, so it's never listed). */
+  matchAll?: readonly MultiTagGroup[];
 }
 
-/** OR within each group, AND across groups; an empty group matches all houses. */
+/** The filter groups, in the order the interface lists them. */
+export type FilterGroup = Exclude<keyof HouseFilters, 'matchAll'>;
+/** Groups where a house can carry several values, so "all of" means something. */
+export type MultiTagGroup = Exclude<FilterGroup, 'marketPositioning'>;
+export const FILTER_GROUPS = ['marketPositioning', 'brandCategory', 'aesthetic', 'collections', 'product'] as const satisfies readonly FilterGroup[];
+export const MULTI_TAG_GROUPS = ['brandCategory', 'aesthetic', 'collections', 'product'] as const satisfies readonly MultiTagGroup[];
+export const isMultiTagGroup = (group: FilterGroup): group is MultiTagGroup => group !== 'marketPositioning';
+
+const tagValues = (tags: HouseTags, group: FilterGroup): readonly string[] =>
+  group === 'marketPositioning' ? [tags.marketPositioning] : tags[group];
+/** "All of" for a group with several values checked; otherwise "any of". */
+export const matchesAll = (filters: HouseFilters, group: FilterGroup) => isMultiTagGroup(group) && !!filters.matchAll?.includes(group);
+/** Number of checked values across every group. */
+export const filterCount = (filters: HouseFilters) => FILTER_GROUPS.reduce((sum, group) => sum + (filters[group]?.length ?? 0), 0);
+export const hasHouseFilters = (filters: HouseFilters) => filterCount(filters) > 0;
+
+function matchesGroup(tags: HouseTags, group: FilterGroup, selected: readonly string[] | undefined, all: boolean) {
+  if (!selected?.length) return true;
+  const values = tagValues(tags, group);
+  return all ? selected.every((v) => values.includes(v)) : selected.some((v) => values.includes(v));
+}
+
+/** Any of the checked values within a group (or all, for groups in `matchAll`), and every group; an empty group matches all houses. */
 export function matchesHouseFilters(tags: HouseTags, filters: HouseFilters): boolean {
-  return (!filters.marketPositioning?.length || filters.marketPositioning.includes(tags.marketPositioning))
-    && (!filters.brandCategory?.length || filters.brandCategory.some((v) => tags.brandCategory.includes(v)))
-    && (!filters.aesthetic?.length || filters.aesthetic.some((v) => tags.aesthetic.includes(v)))
-    && (!filters.collections?.length || filters.collections.some((v) => tags.collections.includes(v)))
-    && (!filters.product?.length || filters.product.some((v) => tags.product.includes(v)));
+  return FILTER_GROUPS.every((group) => matchesGroup(tags, group, filters[group], matchesAll(filters, group)));
+}
+
+/**
+ * How many of `list` each option of `group` would show. For an "any of" group
+ * it is the brands with that tag that pass the other groups (what the option
+ * adds); for an "all of" group, the brands left once that tag is also required.
+ */
+export function filterOptionCounts(list: readonly { tags: HouseTags }[], filters: HouseFilters, group: FilterGroup): Map<string, number> {
+  const all = matchesAll(filters, group);
+  const others = list.filter(({ tags }) => FILTER_GROUPS.every((other) => other === group || matchesGroup(tags, other, filters[other], matchesAll(filters, other))));
+  const counts = new Map<string, number>();
+  for (const { tags } of others) {
+    if (all && !matchesGroup(tags, group, filters[group], true)) continue;
+    for (const value of tagValues(tags, group)) counts.set(value, (counts.get(value) ?? 0) + 1);
+  }
+  return counts;
 }

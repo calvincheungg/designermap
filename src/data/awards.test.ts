@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { AwardId, awardInfo, awardRecipients, awardsOf, designers, getDesigner } from './index';
+import { AwardId, awardInfo, awardRecipients, awardsBy, awardsOf, designers, getDesigner, PresenterId, presenterInfo, presenterLabel } from './index';
 import { validateData } from './validate';
 import { PanelContent } from '../ui/panel';
 import { AwardWindowContent } from '../ui/award-window';
+import { awardNodePath, childrenOf, isAwardId, parseAwardNode, presenterNode, states, type AwardNode } from '../ui/award-nodes';
 import { awardItem, initialDesk, isSelectionItem, openItem, windowType } from '../ui/desktop';
 import { windowTitle } from '../ui/desk-windows';
 import { validDesk } from '../ui/session';
@@ -70,24 +71,56 @@ describe('designer awards', () => {
     expect(render(without.id)).not.toContain('Awards (');
   });
 
+  it('files every award under a presenter, states under State honours', () => {
+    const filed = Object.values(PresenterId).flatMap(awardsBy);
+    expect(filed.sort()).toEqual(Object.values(AwardId).sort());
+    expect(awardsBy(PresenterId.Cfda)).toContain(AwardId.CfdaVogueFashionFund);
+    expect(presenterLabel(AwardId.CfdaVogueFashionFund)).toBe('Council of Fashion Designers of America with Vogue');
+    expect(childrenOf('all').at(-1)).toBe('states');
+    // Only awards someone received are listed, and presenters with none are left out.
+    expect(childrenOf(presenterNode(PresenterId.Japan))).not.toContain(AwardId.OrderOfCulture);
+    expect(childrenOf('all')).not.toContain(presenterNode(PresenterId.Coty));
+    expect(childrenOf('all')).toContain(presenterNode(PresenterId.Lvmh));
+    const listed = (node: AwardNode): AwardNode[] => isAwardId(node) ? [node] : childrenOf(node).flatMap(listed);
+    expect(listed('all').sort()).toEqual(Object.values(AwardId).filter((id) => awardRecipients(id).length).sort());
+    expect(states.every((id) => presenterInfo[id].state)).toBe(true);
+    expect(awardNodePath(AwardId.Obe)).toEqual(['all', 'states', presenterNode(PresenterId.UnitedKingdom), AwardId.Obe]);
+    expect(awardNodePath(AwardId.LvmhPrize)).toEqual(['all', presenterNode(PresenterId.Lvmh), AwardId.LvmhPrize]);
+    expect(parseAwardNode('presenter:lvmh')).toBe('presenter:lvmh');
+    expect(parseAwardNode('presenter:nobody')).toBeUndefined();
+    expect(parseAwardNode('notAnAward')).toBeUndefined();
+  });
+
   it('lists an award’s recipients with their brands', () => {
     expect(awardRecipients(AwardId.CfdaWomenswearDesigner).filter((r) => r.designerId === 'rafSimons').map((r) => [r.year, r.house]))
       .toEqual([[2017, 'calvinKlein'], [2018, 'calvinKlein']]);
-    const html = renderToStaticMarkup(createElement(AwardWindowContent, { award: AwardId.SwissTextilesAward, onSelect: () => {} }));
+    const render = (node: AwardNode) => renderToStaticMarkup(createElement(AwardWindowContent, { node, onNavigate: () => {}, onSelect: () => {} }));
+    const html = render(AwardId.SwissTextilesAward);
     expect(html).toContain('Swiss Textiles Award');
     expect(html).toContain('Presented by');
     expect(html).toContain('data-select="designer:rafSimons"');
-    expect(renderToStaticMarkup(createElement(AwardWindowContent, { award: AwardId.OrderOfCulture, onSelect: () => {} }))).toContain('No recipients recorded.');
+    expect(html).toContain(`data-award-node="${presenterNode(PresenterId.SwissTextiles)}"`);
+    expect(render(AwardId.OrderOfCulture)).toContain('No recipients recorded.');
+    // A presenter's folder lists its awards; the tree marks where the window is.
+    const cfda = render(presenterNode(PresenterId.Cfda));
+    expect(cfda).toContain('Council of Fashion Designers of America');
+    expect(cfda).toContain(`data-award-node="${AwardId.CfdaMenswearDesigner}"`);
+    expect(cfda).toContain(`data-award-node="${presenterNode(PresenterId.Cfda)}" aria-current="location"`);
+    expect(render('all')).toContain('State honours');
   });
 
-  it('opens award windows of their own, kept after a refresh', () => {
+  it('opens one Awards window, reused for each award and kept after a refresh', () => {
     const item = awardItem(AwardId.CfdaWomenswearDesigner);
     expect(windowType(item)).toBe('award');
     expect(isSelectionItem(item)).toBe(false);
     expect(windowTitle(item)).toBe('CFDA Womenswear Designer of the Year');
+    expect(windowTitle(awardItem())).toBe('Awards');
     const desk = openItem(openItem(initialDesk(), item), item);
     expect(desk.windows).toHaveLength(1);
+    const moved = openItem(desk, awardItem(presenterNode(PresenterId.Cfda)));
+    expect(moved.windows.map((w) => [w.key, w.item])).toEqual([[desk.windows[0]!.key, awardItem(presenterNode(PresenterId.Cfda))]]);
     const restored = validDesk({ ...desk, windows: [...desk.windows, { ...desk.windows[0], key: 'props-9', item: { kind: 'award', id: 'notAnAward' } }] });
     expect(restored.windows.map((w) => w.item)).toEqual([item]);
+    expect(validDesk(moved).windows.map((w) => w.item)).toEqual([awardItem(presenterNode(PresenterId.Cfda))]);
   });
 });

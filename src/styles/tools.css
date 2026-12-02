@@ -161,3 +161,27 @@ img.smooth-icon, .desktop-icon-image img.smooth-icon, .computer-icon-image img.s
 :root[data-theme='night'][data-desktop-color='black'] { --desktop: #000000; }
 /* 98.css leaves dropdown text to the browser (black). */
 :root[data-theme='night'] select { color: #e0e0e0; }
+/* Find Brands (find-brands.tsx): filter tabs over a Details list of matching brands, like Win98's Find window. */
+.side-window.find-window > .window-body { display: flex; flex-direction: column; min-height: 0; overflow: hidden; margin: 4px 4px 16px; }
+.find-brands { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 4px; }
+/* The tabs take what they need, up to just over half the window; the results get the rest. */
+.find-brands > .win-tabs { flex: 0 1 auto; display: flex; flex-direction: column; min-height: 140px; max-height: 58%; }
+.find-brands .win-tabpanel:not([hidden]) { flex: 1; min-height: 0; overflow-y: auto; }
+.find-group { margin: 0 0 6px; }
+.find-match { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0 0 4px; }
+.find-match .field-row { margin: 0; }
+.find-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 4px 10px; }
+.find-options .field-row { margin: 0; }
+/* Larger than the 98.css default so the many options are easy to scan; the legend and Any/All match it. */
+.find-options label, .find-match label, .find-group > legend { font-size: 14px; line-height: 18px; }
+.find-option-count { margin-left: 4px; font-size: 13px; color: #808080; }
+.find-dates p { margin: 0 0 6px; }
+.find-dates .year-row { margin: 0 0 8px; gap: 8px; }
+.find-dates .year-row input[type='range'] { flex: 1; width: auto; min-width: 0; }
+.find-connections fieldset { margin: 0 0 8px; }
+.find-commands { flex: none; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.find-commands button { min-width: 0; padding: 0 10px; }
+.find-saved .find-saved-choice { flex: 1; min-width: 9em; }
+.find-results { flex: 1; min-height: 72px; }
+.find-results td:first-child { width: 38%; }
+

@@ -32,7 +32,7 @@ src/types.ts          data model
 src/data/houses.ts    SOURCE OF TRUTH: houses (key = house id)
 src/data/designers.ts SOURCE OF TRUTH: designers + career tenures
 src/data/collaborations.ts SOURCE OF TRUTH: dated brand collaborations (2+ houses)
-src/data/awards.ts    AwardId enum + awardInfo: the standardized awards designers reference
+src/data/awards.ts    AwardId / PresenterId enums + awardInfo: the standardized awards designers reference, by presenter
 src/data/research-log.ts research bookkeeping: brands with a full collaboration search (read at runtime only by Statistics' Rising and cooling)
 src/data/cities.ts    city → [lat, lng]; every house city must be listed here
 src/data/index.ts     derived queries: tenuresAt, movesOf, allMoves, yearRange…
@@ -43,7 +43,8 @@ src/graph/locations.ts display-only regional pin groups and their anchor cities
 src/graph/            Cytoscape: elements.ts (per view), style.ts, icons.ts, graph.ts
 src/ui/panel.tsx      React Properties components for house / designer / group
 src/ui/listbox.tsx    React Win98 Find combobox (replaces <datalist>)
-src/ui/filters.tsx    Start menu "Filter brands" cascade + toolbar chips for active filters
+src/ui/filters.tsx    filter fields and helpers + toolbar chips for active filters
+src/ui/find-brands.tsx Find Brands window (F3): tag/date/connection filters with counts, saved searches, matching brands
 src/ui/side-panel.tsx floating Properties window: move, resize, minimize, close (useParentSize / useWindowGestures shared with the map)
 src/ui/map-window.tsx the map's own movable, resizable window frame on the desktop
 src/ui/desktop.ts     window manager: Properties, city/country and tool windows (maximize, focus, limits)
@@ -60,7 +61,7 @@ src/ui/statistics.tsx  Statistics window (Start menu): filtered totals, tiers, c
 src/ui/year-chart.tsx  releases-per-year chart, columns or lines (Statistics and brand Properties)
 src/ui/settings.tsx   Settings window, in tabs: Map, Connections, Appearance, Accessibility, General (DEFAULT_SETTINGS)
 src/ui/explorer-menu.tsx Explorer's File / Edit / View / Go / Favorites / Help menu bar (favorites.ts, use-selection-history.ts)
-src/ui/award-window.tsx an award's window: every recipient with year, designer and brand
+src/ui/award-window.tsx the Awards window: presenter tree (award-nodes.ts) beside an award's recipients
 src/ui/place-path.tsx location path in place windows (Europe ▸ France ▸ Paris)
 src/graph/picture.ts, tooltip.ts File ▸ Save Map as Picture… and the map's tooltips
 src/ui/tabs.tsx       shared Win98 tabs (Settings, Statistics)
@@ -202,7 +203,11 @@ Key rules:
   not an official industry standard or a quality ranking. Judge the brand overall,
   rather than its cheapest entry product, most expensive piece or a collaboration.
   Group ownership, age and the Couture tag do not automatically determine tier;
-  couture remains a separate brand/product classification.
+  couture remains a separate collection classification.
+- Collections are Menswear and/or Womenswear, plus `CollectionTag.Couture` for
+  houses that have shown haute couture or atelier couture collections, now or in
+  the past (Dior, Balenciaga, Saint Laurent). Couture is not a product tag or brand type; a
+  couture-only house may leave `product` empty.
 - Brand category `Retailer` marks a brand that is also a store stocking other
   brands (DSM, Union LA, Bodega, Kith, BEAMS). It sits alongside the brand's
   other categories. Don't add it to retail chains that sell only their own labels.

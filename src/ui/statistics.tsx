@@ -13,7 +13,7 @@ import { DIMENSIONS, dimensionValues, diversityRows, partnersByBrand, type Dimen
 import { BarTable, houseName, involvesRetailer, LimitedSection, RetailerToggle, STATS_TOP, STATS_VISIBLE_ROWS, tally, top, useRememberedChoice, useRememberedToggle } from './stats-shared';
 import { MIN_SHARE_RELEASES, releasesText, Swatch, TOTAL_SCHEME, YearChart, type Scheme, type Segment } from './year-chart';
 import { DegreesSection, HeatmapSection, PairingsSection } from './stats-connections';
-import { DecadesSection, IncubatorsSection, RelocationsSection, TrendsSection } from './stats-trends';
+import { DecadesSection, GrowthSection, IncubatorsSection, RelocationsSection, TrendsSection } from './stats-trends';
 
 /** Remember, per table, whether it counts releases with a retailer. */
 const RETAILER_COLLABS_KEY = 'designer-map:stats-retailer-collabs';
@@ -566,6 +566,7 @@ export function StatisticsContent({ visibleHouses, year, filtered, onSelect, onO
           <RetailerToggle id="stats-retailer-collabs" checked={withRetailers} onChange={toggleRetailers} />} />
         <DiversitySection releases={stats.releases} house={house} />
         <TrendsSection releases={stats.releases} year={year} house={house} />
+        <GrowthSection releases={stats.releases} year={year} house={house} />
         <YearSection releases={stats.releases} house={house} />
       </>,
       connections: () => <>

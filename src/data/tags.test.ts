@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { houses } from './houses';
-import { Aesthetic, BrandCategory, CollectionTag, MarketPositioning, ProductTag, brandCategories, marketPositionings, productTags, matchesHouseFilters } from './tags';
+import { Aesthetic, BrandCategory, CollectionTag, MarketPositioning, ProductTag, brandCategories, marketPositionings, productTags, matchesHouseFilters, filterOptionCounts, type HouseTags } from './tags';
 
 // Use a brand with a distinctive primary product so broad catalogue tags cannot
 // accidentally bring it back into unrelated results.
+/** Both Menswear and Womenswear, with or without Couture. */
+const isUnisex = (tags: HouseTags) => tags.collections.includes(CollectionTag.Menswear) && tags.collections.includes(CollectionTag.Womenswear);
+
 describe('house tag filters', () => {
   it('filters High Luxury separately from Luxury and allows selecting both', () => {
     const highLuxury = { marketPositioning: [MarketPositioning.HighLuxury] };
@@ -21,7 +24,7 @@ describe('house tag filters', () => {
     }
     expect(matchesHouseFilters(houses.tedBaker.tags, both)).toBe(false);
     expect(matchesHouseFilters(houses.dior.tags, {
-      ...highLuxury, brandCategory: [BrandCategory.Couture],
+      ...highLuxury, collections: [CollectionTag.Couture],
     })).toBe(true);
     expect(matchesHouseFilters(houses.dior.tags, {
       ...highLuxury, brandCategory: [BrandCategory.Outdoor],
@@ -52,6 +55,18 @@ describe('house tag filters', () => {
     })).toBe(false);
     expect(productTags).not.toContain('menswear');
     expect(productTags).not.toContain('womenswear');
+  });
+
+  it('records couture as a collection, current or historical', () => {
+    expect(productTags).not.toContain('couture');
+    expect(brandCategories).not.toContain('Couture');
+    for (const house of [houses.dior, houses.chanel, houses.balenciaga, houses.saintLaurent, houses.irisVanHerpen]) {
+      expect(matchesHouseFilters(house.tags, { collections: [CollectionTag.Couture] }), house.name).toBe(true);
+    }
+    expect(matchesHouseFilters(houses.brioni.tags, { collections: [CollectionTag.Couture] })).toBe(false);
+    for (const house of Object.values(houses)) {
+      expect(house.tags.collections.some((tag) => tag !== CollectionTag.Couture), house.name).toBe(true);
+    }
   });
 
   it('finds specialist brands by their defining products', () => {
@@ -137,5 +152,29 @@ describe('house tag filters', () => {
     expect(matchesHouseFilters(tags, {
       aesthetic: [], product: [ProductTag.Footwear],
     })).toBe(false);
+  });
+
+  it('matches every checked value in an "all of" group, and any one otherwise', () => {
+    const both = { collections: [CollectionTag.Menswear, CollectionTag.Womenswear] };
+    const list = Object.values(houses);
+    const unisex = list.filter((house) => isUnisex(house.tags));
+    expect(unisex.length).toBeGreaterThan(0);
+    expect(list.filter((house) => matchesHouseFilters(house.tags, { ...both, matchAll: ['collections'] }))).toEqual(unisex);
+    expect(list.filter((house) => matchesHouseFilters(house.tags, both))).toHaveLength(list.length);
+  });
+
+  it('counts each option against the other groups, or the whole group when it needs all values', () => {
+    const list = Object.values(houses);
+    const luxury = { marketPositioning: [MarketPositioning.Luxury] };
+    const counts = filterOptionCounts(list, luxury, 'product');
+    for (const product of productTags) {
+      expect(counts.get(product) ?? 0, product).toBe(list.filter((house) => house.tags.marketPositioning === MarketPositioning.Luxury && (house.tags.product as readonly string[]).includes(product)).length);
+    }
+    // Its own group is ignored for "any of", so checked market options still show their totals.
+    const market = filterOptionCounts(list, luxury, 'marketPositioning');
+    expect(market.get(MarketPositioning.Premium)).toBe(list.filter((house) => house.tags.marketPositioning === MarketPositioning.Premium).length);
+    const menswear = { collections: [CollectionTag.Menswear], matchAll: ['collections'] as const };
+    const all = filterOptionCounts(list, menswear, 'collections');
+    expect(all.get(CollectionTag.Womenswear)).toBe(list.filter((house) => isUnisex(house.tags)).length);
   });
 });

@@ -153,7 +153,9 @@ work in this order to keep searches cheap:
      It waits 4 seconds between pages, saves dates, titles and excerpts, and ends with
      `COMPLETE` or `INCOMPLETE`, the last page and the oldest article. Read all the
      saved rows, not only titles containing "x": many collaborations are worded
-     "taps", "joins" or "exclusive". Resume a stopped crawl with `--from <page>`.
+     "taps", "joins" or "exclusive". Articles about the same partner in different
+     years are separate releases (MADNESS × Teva in 2018 and 2019): record each
+     year. Resume a stopped crawl with `--from <page>`.
      Other addresses the script reports:
      - a redirect (some `/brands/` pages go to `/tags/`): crawl the address it names;
      - pages that repeat: crawl `/tags/<slug>`.
@@ -176,6 +178,12 @@ work in this order to keep searches cheap:
      collab list, `https://www.fashion-press.net/news/brand/<id>/collab` with
      every `?page=N`. Otherwise use the brand's own collab/news page or its
      Wikipedia page.
+   - **Small archives (under about 5 pages):** a short Hypebeast archive covers
+     only a fraction of the brand's collaborations, so it is not the main source.
+     Always read the brand's own collaborations page and run the neutral and
+     early-years searches below, even when the crawl is `COMPLETE`. Outdoor,
+     footwear and women's-market brands (Teva) are mostly covered outside
+     Hypebeast.
    - **Neutral search:** `"<Brand> x" collaboration` and `"x <Brand>"`. Do not
      put guessed partner names in this query; they steer results toward those
      partners.

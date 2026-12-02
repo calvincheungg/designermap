@@ -130,14 +130,24 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
 - Designer Properties shows an "Awards (N)" section after Moves, only when the designer
   has awards: a Year | Award | Brand table from `awardsOf` (oldest first, undated last as "Unknown",
   approximate years with "~"), with any `detail` in parentheses. Brand links to the record's
-  `house`; the award name (`AwardLink`) opens that award's window. Sources are never shown.
-- Award windows (`{ kind: 'award', id: AwardId }`, `ui/award-window.tsx`) list everyone who
-  received the award from `awardRecipients`: Year | Designer | Brand, with links to each
-  designer and brand, and the presenter above. The table has no scrollbar of its own (the window
-  scrolls), and clicking the Year header toggles newest first (default) / oldest first; undated
-  recipients stay last either way. They are their own window type ("Awards" on the
-  taskbar, up to `MAX_AWARD_WINDOWS`, a trophy icon), not map selections: they don't drive
-  the map, Favorites or Start ▸ Documents, ignore year/tag filters, and survive a page refresh.
+  `house`; the award name (`AwardLink`) opens the Awards window at that award. Sources are never shown.
+- The Awards window (`{ kind: 'award', id: AwardNode }`, `ui/award-window.tsx`, nodes in
+  `ui/award-nodes.ts`) is a single window, like Explorer: a tree of presenters on the left
+  (Awards ▸ fashion bodies and prizes A–Z ▸ their awards, then State honours ▸ countries ▸
+  orders), and the open node on the right. Only awards someone received are listed (`childrenOf`),
+  so presenters and State honours folders with none are left out. Presenters come from `PresenterId` in
+  `data/awards.ts` (`presenterInfo`; states have `state: true`); each award names one, with a
+  co-presenter in `with` ("CFDA with Vogue"). A folder lists its presenters or awards with
+  award and recipient counts; an award lists everyone who received it from `awardRecipients`:
+  Year | Designer | Brand, with links to each designer and brand, and "Presented by" linking to
+  its presenter. Clicking the Year header toggles newest first (default) / oldest first;
+  undated recipients stay last either way. Opening another award, from Properties or the tree,
+  reuses the window (the item's id changes) and unfolds and scrolls the tree to it; Up, the
+  path above the panes and Backspace go up a level. Each pane scrolls on its own; below 480px
+  wide the tree hides and Up / the path navigate. Start ▸ Awards opens it at the top. It is
+  its own window type ("Awards" on the taskbar, a trophy icon), not a map selection: it doesn't
+  drive the map, Favorites or Start ▸ Documents, ignores year/tag filters, and survives a page
+  refresh at the same node.
   Clicking the brand's logo (top left) selects and frames it on the map (`onShowOnMap`).
   Each newly selected brand starts with these sections expanded. Collaboration descriptions are
   not displayed at all; do not generate descriptions for new collaborations.
@@ -208,7 +218,8 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
   (Notepad) and Properties (Settings). The same shortcuts appear as 16px Quick Launch
   buttons (`.quick-launch`, "Launch <name>") between Start and Search; on phones the
   desktop icons are hidden and only Quick Launch remains. The toolbar holds only the
-  removable chips for active filters and is hidden (`.toolbar:empty`) unless filtering.
+  removable chips for active filters and is hidden (`.toolbar:empty`) unless filtering; its
+  "N of M brands" count is a button that opens Find Brands.
 - City windows (`CityWindowContent`) list a pin's main brands (no sublabels)
   within the year/tag filters as Win98 desktop icons in the map's grey frame;
   clicking one opens its Properties. A Find box (the shared `SearchBox`, with
@@ -239,7 +250,20 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
   there but based elsewhere now (`placeOrigins`), under a "Founded here, now based
   elsewhere" divider, so an origin link never opens an empty window. Brands with
   no `origin` were founded in their `city`: don't copy the base into `origin`. Place windows are never closed by filters.
-  "Filter brands" (group ▸ checkboxes) and the connection filter live in the Start menu.
+  Brand filters live in Find Brands (below); the connection filter is also in the Start menu.
+- Find Brands (`desktop.ts FIND_BRANDS`, tool type `filters`, `ui/find-brands.tsx FindBrandsContent`) is every map
+  filter in one modeless window, after Win98's Find: Files or Folders, with its icon
+  (`desk-windows.tsx FIND_ICON`, `public/assets/find.webp`, cut from find.jpeg) in the title bar, Start menu and desktop. Open it from Start ▸ Find Brands… (between Settings and
+  Help, with the filter count; Start ▸ Clear filters appears below it while filtering), Explorer ▸ View ▸ Find Brands…, F3, its desktop icon /
+  Quick Launch button, or the toolbar's brand count. Changes apply at once. Tabs (`designer-map:find-tab`):
+  Tags — one fieldset per group, options in 14px text, each with the number of brands it would show
+  (`filterOptionCounts` in `data/tags.ts`: for "any of", that tag among brands passing the other groups; for "all of",
+  the brands left with it also required), greyed when 0 and unticked; every group except Market has
+  Any of these / All of these (`HouseFilters.matchAll`, shared as `match=` in the link). Date — the taskbar year
+  slider and Play. Connections — move/collaboration lines and the connection filter. Below: New Search (clears tags
+  and year), Show All on Map (`showBrands`), Copy Link, saved searches (a name and the filters' share-link hash,
+  `designer-map:saved-searches`; Save Search… replaces a same-named one), then a sortable Details list of the
+  matching brands (`designer-map:find-sort`; click for Properties, right-click for Show on Map) and the count.
 - The map always fills its window. Properties windows float on the desktop above it
   (`PropertiesWindow`): drag the title bar to move, the corner grip to resize,
   Maximize / Restore (or double-click the title bar; `PropertyWindow.maximized`,
@@ -255,7 +279,7 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
   Minimize All and Close All (`desktop.ts restoreWindows/minimizeWindows/closeWindows`).
   - Keyboard shortcuts (App): Alt+Tab / Alt+Shift+Tab hold-and-release switching (`useTaskSwitcher`,
     `TaskSwitcher`: every desk window plus the map window `MAP_KEY`, most recently used first;
-    Escape cancels), Alt+F4 closes the active window (the map window when none is active), F1 opens Help.
+    Escape cancels), Alt+F4 closes the active window (the map window when none is active), F1 opens Help, F3 opens Find Brands.
   - My Computer (`desktop.ts MY_COMPUTER`, tool type `computer`; icon `public/assets/my_computer.webp`, a transparent 48px icon cut from
     `my_computer.jpg`, drawn with `.smooth-icon` scaling; Start menu, desktop icon, Quick Launch,
     Run's Browse…) replaced the old Directory. `listFolder(path, visibleHouses)` builds each folder:
@@ -405,7 +429,14 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
     `stats-connections.tsx` and `stats-trends.tsx`:
     Degrees of separation (shortest chain, ties by most releases), Who collaborates with whom (heatmap of distinct
     pairs; a cell lists them), Top partnerships (releases, active years, span), Rising and cooling (last N full years
-    against the N before; only brands with a complete entry in `research-log.ts` dated after the period), Talent
+    against the N before; only brands with a complete entry in `research-log.ts` dated after the period), Steadiest
+    growth (`growthRows`: the same fully searched brands' yearly releases over the last 5/10/15/20 full years, default 15,
+    with at least Min. releases; a least-squares line must rise and have R² ≥ `MIN_GROWTH_FIT` (0.5), so flat brands
+    don't win; Steadiness = 1 − the counts' RMS distance from the line ÷ the yearly average; Growth = the line's
+    yearly gain ÷ the yearly average, floored at `GROWTH_BASE_MIN` (5) releases so small rises don't dominate;
+    ranked by Score = Growth × Steadiness (percentages, so big brands don't win on size). Columns Score, Growth,
+    Steadiness and Releases sort; no bar, so names have room; a row opens its yearly counts; remembered as
+    `designer-map:stats-growth-span` / `-min` and `designer-map:stats-retailer-growth`), Talent
     incubators (people in an `Other` role who first led a house outside the family later), Brands founded by decade
     and Where brands move (origin → current base). Collaboration sections each remember their own retailer checkbox.
     Most diverse collaborators (`DiversitySection`, scoring in `ui/collab-diversity.ts`) ranks brands by how varied
@@ -498,7 +529,7 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
   (Address Bar and Status Bar toggles, `designer-map:address-bar` / `designer-map:status-bar`, zoom via `DesignerGraph.zoomBy`),
   Go (Back / Forward through selections, `useSelectionHistory`; Home Page clears the selection and shows the whole map; recent items),
   Favorites (`ui/favorites.ts`, `designer-map:favorites`: brands, designers and groups) and Help. Items the year or filters hide are greyed.
-- View ▸ Filter Brands… (`FilterDialog`) is the Start menu's filters in tabs. File ▸ Save Map as Picture… draws the SVG layers, then
+- View ▸ Find Brands… (F3) opens the Find Brands window. File ▸ Save Map as Picture… draws the SVG layers, then
   Cytoscape's PNG, at 2x (`graph/picture.ts`; new CSS properties on those layers must be in its `STYLES`; moving blocks are left out).
   Favorites ▸ Show All on Map and a place window's multiple selection use `DesignerGraph.showBrands`: those brands alone are revealed and
   framed with nothing selected, until the next `select`.

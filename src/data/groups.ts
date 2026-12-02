@@ -184,6 +184,9 @@ export enum GroupId {
   Nidecker = 'nidecker',
   Casio = 'casio',
   OxfordIndustries = 'oxfordIndustries',
+  LuxExperience = 'luxExperience',
+  CentralGroup = 'centralGroup',
+  Revolve = 'revolve',
 }
 
 /** Group profiles. Brand membership lives only in houses.ts (parentGroup). */
@@ -513,7 +516,7 @@ export const groups = {
   },
   [GroupId.Aritzia]: {
     name: 'Aritzia Inc.',
-    description: 'A Vancouver-based fashion company operating Aritzia and owning Reigning Champ, whose acquisition it completed in 2023.',
+    description: 'A Vancouver-based fashion company operating Aritzia and owning Reigning Champ, whose acquisition it completed in 2023, and the Fred Segal brand, bought in 2026.',
     website: 'https://investors.aritzia.com',
   },
   [GroupId.Inditex]: {
@@ -1195,5 +1198,20 @@ export const groups = {
     name: 'Mash Holdings',
     description: 'A Japanese fashion, beauty and food group whose womenswear and roomwear labels include SNIDEL, gelato pique, FRAY I.D and LILY BROWN.',
     website: 'https://mashgroup.jp',
+  },
+  [GroupId.LuxExperience]: {
+    name: 'LuxExperience',
+    description: 'Luxury online retail group formed when Mytheresa bought YOOX NET-A-PORTER from Richemont in April 2025; it runs Mytheresa, NET-A-PORTER, MR PORTER, YOOX and THE OUTNET.',
+    website: 'https://www.luxexperience.com',
+  },
+  [GroupId.CentralGroup]: {
+    name: 'Central Group',
+    description: 'Thai retail group whose European department stores include Selfridges, Rinascente, KaDeWe and Illum; it owns Selfridges with Saudi Arabia’s Public Investment Fund.',
+    website: 'https://www.centralgroup.com',
+  },
+  [GroupId.Revolve]: {
+    name: 'Revolve Group',
+    description: 'Los Angeles-area online fashion retailer, listed in New York since 2019, that runs REVOLVE and its luxury site FWRD.',
+    website: 'https://www.revolve.com',
   },
 } satisfies Record<GroupId, GroupData>;
