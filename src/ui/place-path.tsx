@@ -8,7 +8,7 @@ import { ContextMenu, type MenuAction } from './context-menu';
 import type { Place } from './panel';
 
 /** The country a map location belongs to (an origin link can name a city no brand is placed at). */
-export function countryOfCity(city: string): CountryCode | undefined {
+function countryOfCity(city: string): CountryCode | undefined {
   const placed = housesByMapLocation().get(city)?.[0];
   return placed ? mapCountryForHouse(placed.id) : houses.find((house) => house.city === city)?.country
     ?? houses.find((house) => house.origin?.city === city)?.origin?.country;

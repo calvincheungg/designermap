@@ -7,17 +7,17 @@ import { houses as houseRecords } from './houses';
 import { awardName, type AwardId } from './awards';
 import { groups as groupRecords, GroupId, type GroupData } from './groups';
 
-export type { HouseId } from './houses';
-export type { DesignerId } from './designers';
-export type { CollaborationId } from './collaborations';
-export type { Collaboration, CollaborationData } from '../types';
-export { MarketPositioning, BrandCategory, Aesthetic, CollectionTag, ProductTag, marketPositionings, brandCategories, aesthetics, collectionTags, productTags, matchesHouseFilters } from './tags';
-export type { HouseTags, HouseFilters } from './tags';
+;
+;
+;
+export type { Collaboration,  } from '../types';
+export { MarketPositioning, BrandCategory, Aesthetic,   marketPositionings, brandCategories, aesthetics, collectionTags, productTags,  } from './tags';
+export type {  HouseFilters } from './tags';
 export { GroupId } from './groups';
 export type { GroupData } from './groups';
 export { CountryCode, countryNames } from './countries';
 export { AwardId, awardInfo, awardName, awardsBy, PresenterId, presenterInfo, presenterLabel } from './awards';
-export type { AwardInfo, PresenterInfo } from './awards';
+;
 
 export const groups: (GroupData & { id: GroupId })[] = Object.values(GroupId).map((id) => ({ id, ...groupRecords[id] }));
 const groupById = new Map<string, (typeof groups)[number]>(groups.map((group) => [group.id, group]));
@@ -121,11 +121,6 @@ function tenuresByHouse(): Map<string, readonly HouseTenure[]> {
 /** Business appointments must never be presented as creative direction. */
 export const isBusinessLeadership = (tenure: Pick<Tenure, 'role'>): boolean =>
   tenure.role === 'CEO' || tenure.role === 'President' || tenure.role === 'Managing Director';
-
-/** Who was at the house in a given year. */
-export function tenuresAtInYear(houseId: string, year: number): HouseTenure[] {
-  return tenuresAt(houseId).filter((t) => isActiveIn(t, year));
-}
 
 /** Undated past roles sort before dated roles without implying concurrency. */
 const endYear = (t: Tenure) => (t.end === null ? Infinity : (t.end ?? t.start ?? -Infinity));

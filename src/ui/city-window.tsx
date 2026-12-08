@@ -1,4 +1,4 @@
-import { FOLDER_VIEWS, useFolderView, type FolderView } from './folder-view';
+import { FOLDER_VIEWS, useFolderView } from './folder-view';
 import { oneOf, useSetting } from './storage';
 import { collator } from '../text';
 import { useCallback, useContext, useId, useMemo, useRef, useState, type MouseEvent } from 'react';
@@ -14,33 +14,60 @@ import { MarketPositioning } from '../data/tags';
 import { mapLocationForCity, mapLocationForHouse } from '../graph/locations';
 import { ContextMenu, type MenuAction } from './context-menu';
 import type { Place, Selection } from './panel';
-
+import { tagLabel } from './labels';
+import { knownFor, liftText, placeTraits, tagValues, TRAIT_GROUP_NAMES, type Trait } from './place-traits';
 
 /** Main brands at a map location (labels sit with their parent), within the year and tag filters. */
-export function cityBrands(city: string, visibleIds: ReadonlySet<string>): House[] {
+function cityBrands(city: string, visibleIds: ReadonlySet<string>): House[] {
   return (housesByMapLocation().get(city) ?? [])
     .filter((house) => !house.parentHouse && visibleIds.has(house.id))
     .sort((a, b) => collator.compare(a.name, b.name));
 }
 
 /** Main brands based in a country, within the year and tag filters. */
-export function countryBrands(country: string, visibleIds: ReadonlySet<string>): House[] {
+function countryBrands(country: string, visibleIds: ReadonlySet<string>): House[] {
   return houses.filter((house) => house.country === country && !house.parentHouse && visibleIds.has(house.id))
     .sort((a, b) => collator.compare(a.name, b.name));
 }
 
-export const placeBrands = (place: Place, visibleIds: ReadonlySet<string>) =>
+const placeBrands = (place: Place, visibleIds: ReadonlySet<string>) =>
   place.kind === 'city' ? cityBrands(place.id, visibleIds) : countryBrands(place.id, visibleIds);
 /**
  * Main brands founded at a place (their `origin`) but based elsewhere now, so
  * an origin link never opens an empty window. Brands already listed are skipped.
  */
-export function placeOrigins(place: Place, visibleIds: ReadonlySet<string>): House[] {
+function placeOrigins(place: Place, visibleIds: ReadonlySet<string>): House[] {
   const listed = new Set(placeBrands(place, visibleIds).map((house) => house.id));
   return houses.filter((house) => house.origin && !house.parentHouse && visibleIds.has(house.id) && !listed.has(house.id)
     && (place.kind === 'city' ? mapLocationForCity(house.origin.city) === place.id : house.origin.country === place.id))
     .sort((a, b) => collator.compare(a.name, b.name));
 }
+/** Fewest main brands (within the filters) a place needs before its window says what it is known for. */
+const MIN_KNOWN_FOR_BRANDS = 10;
+/** Tags in a place window's "Known for" row: its best trait in each tag group, strongest first. */
+const KNOWN_FOR_TAGS = 3;
+const knownForCache = new WeakMap<ReadonlySet<string>, Map<string, Trait[]>>();
+/**
+ * What a place is known for: tags its main brands have noticeably more of than the main brands shown elsewhere
+ * (`placeTraits`), for places with at least `MIN_KNOWN_FOR_BRANDS`. Memoized per filter state.
+ */
+export function placeKnownFor(place: Place, visibleIds: ReadonlySet<string>): Trait[] {
+  let cache = knownForCache.get(visibleIds);
+  if (!cache) knownForCache.set(visibleIds, cache = new Map());
+  const key = `${place.kind}:${place.id}`;
+  let traits = cache.get(key);
+  if (!traits) {
+    const list = placeBrands(place, visibleIds);
+    traits = list.length < MIN_KNOWN_FOR_BRANDS ? []
+      : knownFor(placeTraits(list, houses.filter((house) => !house.parentHouse && visibleIds.has(house.id))), KNOWN_FOR_TAGS);
+    cache.set(key, traits);
+  }
+  return traits;
+}
+const percent = (share: number) => `${Math.round(share * 100)}%`;
+const traitHint = (trait: Trait, place: string) => `${TRAIT_GROUP_NAMES[trait.group]}: ${trait.count} of ${place}'s brands (${percent(trait.share)}) against ${
+  percent(trait.base)} elsewhere, ${trait.lift === Infinity ? 'and none elsewhere' : `${liftText(trait.lift)} as common`}. Click to show only these brands.`;
+
 /** Tiles the window must fit: brands, then (on a fresh row) a heading row and the founded-here brands. */
 export function placeTileCount(place: Place, visibleIds: ReadonlySet<string>) {
   const based = placeBrands(place, visibleIds).length;
@@ -58,17 +85,19 @@ const CELL = { width: 72, height: 90, columnGap: 2, rowGap: 4 };
 const SCROLLBAR = 16;
 /** Padding on both sides + room for a scrollbar; +2px width and +6px height slack so rounding or a wrapped name never overflows. Height includes the location path, the Find row and the View/Sort toolbar. */
 const CHROME = { width: 6 + 8 + 4 + 3 * SCROLLBAR + 2, height: 183 };
+/** The "Known for" row (`.city-known-for`, 22px) and its gap. */
+const KNOWN_FOR_ROW = 25;
 /** City windows are always CITY_GRID_COLUMNS icons wide and open at most CITY_GRID_ROWS tall; bigger places scroll. */
-export const CITY_GRID_COLUMNS = 4;
-export const CITY_GRID_ROWS = 4;
+const CITY_GRID_COLUMNS = 4;
+const CITY_GRID_ROWS = 4;
 
-/** A CITY_GRID_COLUMNS-wide window, just tall enough for every brand up to CITY_GRID_ROWS rows. */
-export function cityWindowSize(count: number) {
+/** A CITY_GRID_COLUMNS-wide window, just tall enough for every brand up to CITY_GRID_ROWS rows, plus the "Known for" row when it has one. */
+export function cityWindowSize(count: number, knownFor = false) {
   const columns = CITY_GRID_COLUMNS;
   const rows = Math.max(1, Math.min(CITY_GRID_ROWS, Math.ceil(count / columns)));
   return {
     width: CHROME.width + columns * CELL.width + (columns - 1) * CELL.columnGap,
-    height: CHROME.height + rows * CELL.height + (rows - 1) * CELL.rowGap,
+    height: CHROME.height + (knownFor ? KNOWN_FOR_ROW : 0) + rows * CELL.height + (rows - 1) * CELL.rowGap,
   };
 }
 
@@ -83,7 +112,6 @@ export function BrandIcon({ house }: { house: House }) {
   </span>;
 }
 
-export type PlaceView = FolderView;
 export type PlaceSort = 'name' | 'founded' | 'tier';
 const VIEW_KEY = 'designer-map:place-view';
 const SORT_KEY = 'designer-map:place-sort';
@@ -99,7 +127,7 @@ export function useStoredChoice<T extends string>(key: string, options: readonly
 }
 
 /** Name is alphabetical; Founded runs oldest first and Tier from High Luxury down, unknowns last, ties by name. */
-export function sortPlaceBrands(list: readonly House[], sort: PlaceSort): House[] {
+function sortPlaceBrands(list: readonly House[], sort: PlaceSort): House[] {
   const key = (house: House) => sort === 'founded' ? house.founded ?? Infinity
     : sort === 'tier' ? TIERS.indexOf(house.tags.marketPositioning) : 0;
   return [...list].sort((a, b) => key(a) - key(b) || collator.compare(a.name, b.name));
@@ -110,6 +138,7 @@ export function sortPlaceBrands(list: readonly House[], sort: PlaceSort): House[
  * table), like an Explorer folder. Find narrows the list as you type and its
  * dropdown lists every brand here; picking one, or clicking it, opens its
  * Properties. Right-click a brand for more; Show on Map opens the place on the map.
+ * Places with enough brands say what they are known for; a tag there shows only its brands.
  */
 export function PlaceWindowContent({ place, visibleIds, onSelect, onShowOnMap, onShowBrands, onOpenPlace, onShowPlace, onHidePlace, openCities }: {
   place: Place; visibleIds: ReadonlySet<string>; onSelect: (selection: Selection, reveal?: boolean) => void;
@@ -127,6 +156,7 @@ export function PlaceWindowContent({ place, visibleIds, onSelect, onShowOnMap, o
 }) {
   const id = useId();
   const [query, setQuery] = useState('');
+  const [tag, setTag] = useState<string>();
   const [view, setView] = useFolderView(VIEW_KEY);
   const [sort, setSort] = useStoredChoice(SORT_KEY, SORTS, 'name');
   const [menu, setMenu] = useState<{ x: number; y: number; list: readonly House[] } | null>(null);
@@ -140,7 +170,14 @@ export function PlaceWindowContent({ place, visibleIds, onSelect, onShowOnMap, o
   const founded = useMemo(() => placeOrigins(place, visibleIds), [place, visibleIds]);
   const items = useMemo<ListItem<string>[]>(() => [...brands, ...founded]
     .map((house) => ({ label: house.name, aliases: house.aliases, value: house.id })), [brands, founded]);
-  const matches = useMemo(() => query.trim() ? new Set(matchingItems(items, query, Infinity).map((item) => item.value)) : null, [items, query]);
+  const traits = useMemo(() => placeKnownFor(place, visibleIds), [place, visibleIds]);
+  const trait = traits.find((item) => `${item.group}:${item.value}` === tag);
+  const matches = useMemo(() => {
+    if (!query.trim() && !trait) return null;
+    const found = query.trim() ? new Set(matchingItems(items, query, Infinity).map((item) => item.value)) : null;
+    return new Set([...brands, ...founded].filter((house) => (!found || found.has(house.id))
+      && (!trait || tagValues(house, trait.group).includes(trait.value))).map((house) => house.id));
+  }, [items, query, trait, brands, founded]);
   const shown = useMemo(() => sortPlaceBrands(matches ? brands.filter((house) => matches.has(house.id)) : brands, sort), [brands, matches, sort]);
   const shownFounded = useMemo(() => sortPlaceBrands(matches ? founded.filter((house) => matches.has(house.id)) : founded, sort), [founded, matches, sort]);
   const locations = useMemo(() => [...new Set(brands.map((house) => mapLocationForHouse(house.id)))], [brands]);
@@ -226,6 +263,16 @@ export function PlaceWindowContent({ place, visibleIds, onSelect, onShowOnMap, o
       <SearchBox items={items} value={query} onChange={setQuery} limit={Infinity} label="Find:" inputId={`${id}-find`}
         placeholder={`Brand in ${city}`} onPick={(item) => { setQuery(''); open(item.value); }} />
     </div>
+    {!!traits.length && <div className="city-known-for" role="group" aria-label={`${city} is known for`}>
+      <span className="city-known-for-label">Known for:</span>
+      {traits.map((item) => {
+        const key = `${item.group}:${item.value}`;
+        return <button key={key} type="button" className="city-known-tag" aria-pressed={key === tag} title={traitHint(item, city)}
+          onClick={() => { clearSelected(); setTag(key === tag ? undefined : key); }}>
+          {tagLabel(item.value)} <span className="city-known-lift">{liftText(item.lift)}</span>
+        </button>;
+      })}
+    </div>}
     <div className="city-toolbar">
       <SelectBox label="View" className="city-choice" values={VIEW_VALUES} value={view} onChange={setView}
         text={(value) => VIEWS.find(([key]) => key === value)![1]} />
@@ -235,7 +282,7 @@ export function PlaceWindowContent({ place, visibleIds, onSelect, onShowOnMap, o
         onClick={() => (onMap ? onHidePlace : onShowPlace)(locations)}>{onMap ? 'Hide' : 'Show on Map'}</button>
     </div>
     {!shown.length && !shownFounded.length
-      ? <p className="hint city-empty">{total ? 'No brands match your search.' : 'No brands here match the current year and filters.'}</p>
+      ? <p className="hint city-empty">{total ? `No brands match your ${trait && !query.trim() ? 'tag' : 'search'}.` : 'No brands here match the current year and filters.'}</p>
       : view === 'details'
         ? <div className="city-details sunken-panel"><table className="interactive" aria-label={label}>
           <thead><tr>{SORTS.map(([key, text]) => header(key, text))}</tr></thead>
@@ -253,7 +300,7 @@ export function PlaceWindowContent({ place, visibleIds, onSelect, onShowOnMap, o
           </>}
         </ul>}
     <p className="status-bar-field city-count">{matches ? `${shown.length + shownFounded.length} of ${total}` : brands.length} {(matches ? total : brands.length) === 1 ? 'brand' : 'brands'}
-      {chosen.length > 0 && ` · ${chosen.length} selected`}{!matches && !!founded.length && ` · ${founded.length} founded here`}</p>
+      {trait && ` · ${tagLabel(trait.value)}`}{chosen.length > 0 && ` · ${chosen.length} selected`}{!matches && !!founded.length && ` · ${founded.length} founded here`}</p>
     {menu && <ContextMenu x={menu.x} y={menu.y} label={menu.list.length > 1 ? `${menu.list.length} brands actions` : `${menu.list[0]!.name} actions`} actions={menuActions(menu.list)} onClose={closeMenu} />}
   </div>;
 }

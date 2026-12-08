@@ -11,6 +11,8 @@ import { PanelContent, type Selection } from './panel';
 import { ContextMenu } from './context-menu';
 import { getHouse, GroupId, houses } from '../data';
 import { StatisticsContent } from './statistics';
+import { searchItems } from './search-items';
+import { SuperlativesSection } from './stats-superlatives';
 
 afterEach(cleanup);
 
@@ -276,6 +278,20 @@ describe('React interface interactions', () => {
     expect(matchingItems(items, '---', 2)).toEqual(items.slice(0, 2));
   });
 
+  it('finds brands despite a typo, after every exact, prefix and contained match', () => {
+    const first = (query: string) => matchingItems(searchItems, query)[0]?.value;
+    expect(first('Balenciga')).toEqual({ kind: 'house', id: 'balenciaga' });
+    expect(first('Givency')).toEqual({ kind: 'house', id: 'givenchy' });
+    // The group and the house share this name.
+    expect(matchingItems(searchItems, 'Comme des Garsons')[0]?.label).toBe('Comme des Garçons');
+    expect(first('Margiella')).toEqual({ kind: 'house', id: 'maisonMargiela' });
+    // A real match is never pushed down by a near miss, and short queries stay exact.
+    const items = [{ label: 'Stussy', value: 'typo' }, { label: 'Stusy Club', value: 'real' }];
+    expect(matchingItems(items, 'stusy').map((item) => item.value)).toEqual(['real', 'typo']);
+    expect(matchingItems([{ label: 'Bape', value: 'x' }], 'bap e')).toEqual(matchingItems([{ label: 'Bape', value: 'x' }], 'bape'));
+    expect(matchingItems([{ label: 'Dior', value: 'x' }], 'dirr')).toEqual([]);
+  });
+
   it('navigates from each linked co-founder in the house identity to their profile', async () => {
     function Harness() {
       const [selection, setSelection] = useState<Selection>({ kind: 'house', id: 'clarks' });
@@ -336,7 +352,7 @@ describe('React interface interactions', () => {
     expect(within(ownership).getByRole('link', { name: 'Margaret Howell' })).toBeTruthy();
     expect(within(ownership).getByRole('link', { name: 'Sugar Cane' })).toBeTruthy();
     expect(within(ownership).queryByRole('link', { name: 'Alpha Industries' })).toBeNull();
-    const regional = screen.getByText('Regional Relationships (5)').closest('fieldset')!;
+    const regional = screen.getByText('Regional Relationships (6)').closest('fieldset')!;
     await user.click(within(regional).getByRole('link', { name: 'Alpha Industries' }));
     expect(screen.getByRole('heading', { name: 'Alpha Industries' })).toBeTruthy();
     expect(screen.getByText(/Japan · Licensing and distribution/)).toBeTruthy();
@@ -388,5 +404,12 @@ describe('React interface interactions', () => {
       await user.click(button());
       expect(button().closest('th')!.getAttribute('aria-sort')).toBe('descending');
     }
+  });
+
+  it('shows superlatives as cards with the winning place', () => {
+    render(<SuperlativesSection houses={houses.filter((house) => !house.parentHouse)} onSelect={() => {}} onOpenPlace={() => {}} />);
+    const cards = within(screen.getByRole('list', { name: 'Superlatives by city' })).getAllByRole('listitem');
+    expect(cards.length).toBeGreaterThan(3);
+    expect(cards.map((card) => card.textContent).some((text) => text!.startsWith('Most '))).toBe(true);
   });
 });

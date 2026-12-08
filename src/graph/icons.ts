@@ -9,7 +9,7 @@ const VGA = [
 ];
 const cities = [...new Set(houses.map((h) => h.city))];
 
-export const houseColor = (h: House) => h.color ?? VGA[cities.indexOf(h.city) % VGA.length]!;
+const houseColor = (h: House) => h.color ?? VGA[cities.indexOf(h.city) % VGA.length]!;
 
 /**
  * Turn generated SVG markup into a short image URL, created once per distinct icon.
@@ -65,7 +65,7 @@ const DIGITS: Record<string, string[]> = {
  * navy with white digits when expanded. Regional clusters use a teal face.
  */
 /** Pin face of the `TOP_CITY_COUNT` cities with the most brands (the app's collaboration red). */
-export const TOP_CITY_FACE = '#cc0000';
+const TOP_CITY_FACE = '#cc0000';
 
 export function cityMarkerIcon(count: number, expanded: boolean, cluster = false, top = false): string {
   const W = '#ffffff', L = '#dfdfdf', G = '#808080', K = '#000000';
@@ -128,7 +128,7 @@ const FRAME = `
   <rect x="1" y="1" width="62" height="62" fill="#808080"/>
   <rect x="1" y="1" width="61" height="61" fill="#dfdfdf"/>`;
 /** Share of the square inside the frame (56 of 64px). */
-export const FRAME_INSIDE = 56 / 64;
+const FRAME_INSIDE = 56 / 64;
 
 /** Just the frame, with its inside painted `fill`; logos are drawn on top of it. */
 export function frameIcon(fill: string): string {

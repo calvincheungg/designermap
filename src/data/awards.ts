@@ -65,6 +65,7 @@ export enum AwardId {
   QueenElizabethIIAward = 'queenElizabethIIAward',
   // Fashion prizes
   AndamGrandPrize = 'andamGrandPrize',
+  AndamSpecialPrize = 'andamSpecialPrize',
   LvmhPrize = 'lvmhPrize',
   LvmhKarlLagerfeldPrize = 'lvmhKarlLagerfeldPrize',
   LvmhSpecialPrize = 'lvmhSpecialPrize',
@@ -240,6 +241,7 @@ export const awardInfo: Record<AwardId, AwardInfo> = {
   [AwardId.BfaBespoke]: { name: 'British Fashion Awards Bespoke Designer of the Year', presenter: PresenterId.BritishFashionCouncil },
   [AwardId.QueenElizabethIIAward]: { name: 'Queen Elizabeth II Award for British Design', presenter: PresenterId.BritishFashionCouncil },
   [AwardId.AndamGrandPrize]: { name: 'ANDAM Grand Prize', presenter: PresenterId.Andam },
+  [AwardId.AndamSpecialPrize]: { name: 'ANDAM Special Prize', presenter: PresenterId.Andam },
   [AwardId.LvmhPrize]: { name: 'LVMH Prize', presenter: PresenterId.Lvmh },
   [AwardId.LvmhKarlLagerfeldPrize]: { name: 'LVMH Prize: Karl Lagerfeld Prize', presenter: PresenterId.Lvmh },
   [AwardId.LvmhSpecialPrize]: { name: 'LVMH Prize: Special Prize', presenter: PresenterId.Lvmh },

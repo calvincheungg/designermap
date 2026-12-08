@@ -1,4 +1,4 @@
-import { AwardId, awardInfo, awardsBy, PresenterId, presenterInfo } from '../data/awards';
+import { type AwardId, awardInfo, awardsBy, PresenterId, presenterInfo } from '../data/awards';
 import { awardRecipients } from '../data';
 import { collator } from '../text';
 
@@ -27,7 +27,7 @@ export function parseAwardNode(value: unknown): AwardNode | undefined {
 
 const byName = (ids: readonly PresenterId[]) => [...ids].sort((a, b) => collator.compare(presenterInfo[a].name, presenterInfo[b].name));
 /** Fashion bodies, prizes and companies, A–Z: the top level of the tree, before State honours. */
-export const organizations = byName(Object.values(PresenterId).filter((id) => !presenterInfo[id].state));
+const organizations = byName(Object.values(PresenterId).filter((id) => !presenterInfo[id].state));
 /** States presenting orders and honours, A–Z, inside State honours. */
 export const states = byName(Object.values(PresenterId).filter((id) => presenterInfo[id].state));
 

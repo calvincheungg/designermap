@@ -9,9 +9,9 @@ import { valueCounts, type BucketCount, type ColumnFilter, type Sheet, type Shee
  * One series, so no legend: the title names it. The sheet itself is the table view.
  */
 
-export type ChartType = 'bar' | 'column';
+type ChartType = 'bar' | 'column';
 export interface ChartOptions { column: string; type: ChartType; top: number; sort: 'count' | 'label'; decades: boolean }
-export const CHART_TOPS = [10, 20, 50, 0] as const;
+const CHART_TOPS = [10, 20, 50, 0] as const;
 
 /** A round axis maximum and step (1, 2 or 5 × 10ⁿ), about four gridlines. */
 export function niceScale(max: number): { max: number; step: number } {

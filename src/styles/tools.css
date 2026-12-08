@@ -185,3 +185,19 @@ img.smooth-icon, .desktop-icon-image img.smooth-icon, .computer-icon-image img.s
 .find-results { flex: 1; min-height: 72px; }
 .find-results td:first-child { width: 38%; }
 
+
+/* Tip of the Day (tip-of-the-day.tsx): Win98's light-bulb strip beside a white "Did you know..." panel. */
+.tips { display: flex; flex-direction: column; gap: 8px; height: 100%; box-sizing: border-box; }
+.tips-panel { flex: 1; display: flex; min-height: 0; background: #fff; box-shadow: inset -1px -1px #fff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+.tips-bulb { flex: none; display: flex; justify-content: center; width: 56px; margin: 2px 0 2px 2px; padding-top: 12px; background: #808080; }
+.tips-text { flex: 1; min-width: 0; overflow: auto; padding: 14px 18px; font-size: 15px; line-height: 1.6; }
+.tips-text p { margin: 0 0 10px; }
+.tips-heading { font-size: 20px; font-weight: bold; }
+.tips-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.tips-footer .field-row { margin: 0; }
+.tips-buttons { display: flex; gap: 6px; }
+.tips-search { gap: 6px; font-size: 11px; }
+.tips-search input { flex: 1; min-width: 0; }
+.tips-count, .tips-empty { font-size: 11px; color: #404040; }
+.tips-list { margin: 0; padding-left: 1.6em; }
+.tips-list li { margin: 0 0 10px; }

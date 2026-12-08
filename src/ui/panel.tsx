@@ -2,14 +2,14 @@ import { useNotes } from './use-notes';
 import { Fragment, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   awardName, awardsOf, careerOf, collaborationsOf, formatAwardYear, countryNames, formatTenureYears, foundersOf, getDesigner, getGroup,
-  getHouse, housesInGroup, isBusinessLeadership, labelsOf, logoUrl, movesOf, parentHouseOf, regionalHousesInGroup, tenuresAt,
+  getHouse, housesInGroup, isBusinessLeadership, labelsOf, movesOf, parentHouseOf, regionalHousesInGroup, tenuresAt,
 } from '../data';
 import type { Selection as GraphSelection } from '../graph/graph';
 import type { Collaboration, House, HouseEvent, HouseTenure, Tenure } from '../types';
 import type { CountryCode } from '../data/countries';
 import type { AwardId } from '../data/awards';
 import { mapLocationForCity } from '../graph/locations';
-import { frameIcon, initialsIcon, logoInfo } from '../graph/icons';
+import { frameIcon, initialsIcon, logoInfo, mapLogoUrl } from '../graph/icons';
 import { tagLabel } from './labels';
 import type { FilterGroup } from '../data/tags';
 import { matchingItems, SelectBox } from './listbox';
@@ -56,7 +56,7 @@ export function EntityLink({ kind, id, children, onSelect }: {
 }
 
 /** An award's name, opening the Awards window at its recipients when it can. */
-export function AwardLink({ award, onOpenAward }: { award: AwardId; onOpenAward?: Actions['onOpenAward'] }) {
+function AwardLink({ award, onOpenAward }: { award: AwardId; onOpenAward?: Actions['onOpenAward'] }) {
   const name = awardName(award);
   if (!onOpenAward) return <>{name}</>;
   return <a href="#" data-award={award} title={`Show everyone who received the ${name}`} onClick={(event) => { event.preventDefault(); onOpenAward(award); }}>{name}</a>;
@@ -92,12 +92,13 @@ const role = (tenure: Tenure) => tenure.roleDetail ? `${tenure.role} (${tenure.r
 
 function HouseLogo({ house }: { house: House }) {
   const [failed, setFailed] = useState(false);
-  const url = logoUrl(house);
+  // The 256px thumbnail (scripts/prepare-map-logos.mjs) is sharp at twice the frame's size; SVGs keep their original.
+  const url = mapLogoUrl(house);
   const hasLogo = !!url && !failed;
   const background = url ? logoInfo.get(url)?.background ?? '#ffffff' : '#ffffff';
   return <img className={`logo${hasLogo ? ' has-logo' : ''}`}
     src={hasLogo ? url : initialsIcon(house)} alt={hasLogo ? `${house.name} logo` : house.name}
-    style={hasLogo ? { backgroundImage: `url("${frameIcon(background)}")`, padding: house.logoFit === 'fill' ? 5 : 10 } : undefined}
+    style={hasLogo ? { backgroundImage: `url("${frameIcon(background)}")`, padding: house.logoFit === 'fill' ? 8 : 15 } : undefined}
     onError={hasLogo ? () => setFailed(true) : undefined} />;
 }
 
@@ -152,7 +153,7 @@ function HistoryTable({ house, onSelect }: { house: House; onSelect: Actions['on
 }
 
 /** Collaboration rows visible before the table scrolls (wheel/touch; the scrollbar is hidden). */
-export const COLLABORATION_ROWS = 8;
+const COLLABORATION_ROWS = 8;
 /** A sunken table panel that shows at most `rows` body rows; the rest scroll without a scrollbar. */
 export function RowLimitedPanel({ rows, className, children }: { rows: number; className?: string; children: ReactNode }) {
   const panel = useRef<HTMLDivElement>(null);
@@ -160,12 +161,14 @@ export function RowLimitedPanel({ rows, className, children }: { rows: number; c
     const element = panel.current;
     if (!element) return;
     const fit = () => {
-      const body = element.querySelectorAll('tbody > tr');
+      // Only the panel's own rows: tables nested in opened details don't count.
+      const body = element.querySelectorAll(':scope > table > tbody > tr');
       const last = body.length > rows ? body[rows - 1] : null;
       if (!last) { element.style.maxHeight = ''; return; }
       const bottom = last.getBoundingClientRect().bottom - element.getBoundingClientRect().top + element.scrollTop;
       element.style.maxHeight = bottom > 0 ? `${Math.ceil(bottom + element.clientTop)}px` : '';
     };
+    // biome-ignore lint/suspicious/noFocusedTests: fit() is this effect's measuring function, not Jasmine's focused test.
     fit();
     if (typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(fit);
@@ -291,7 +294,7 @@ function HouseProfile({ house, year, onSelect, onTag, onOpenPlace, onShowOnMap, 
       : <HouseLogo key={`${house.id}:${house.logo}`} house={house} />}<div><h2>{house.name}</h2><Fields rows={[
       ['Founded', house.founded !== undefined ? <>{house.founded}{house.closed !== undefined && <><span className="field-separator"> | </span><strong>Ended:</strong> {house.closed}</>}</> : undefined],
       ['Closed', house.founded === undefined ? house.closed : undefined],
-      ['Founder', founderLinks.length ? <>{founderLinks.map((link, index) => <Fragment key={index}>{index > 0 && ', '}{link}</Fragment>)}</> : undefined],
+      ['Founder', founderLinks.length ? founderLinks.map((link, index) => <Fragment key={index}>{index > 0 && ', '}{link}</Fragment>) : undefined],
       ['Based in', <><PlaceLink place={{ kind: 'city', id: mapLocationForCity(house.city) }} onOpenPlace={onOpenPlace}>{house.city}</PlaceLink>, <PlaceLink place={{ kind: 'country', id: house.country }} onOpenPlace={onOpenPlace}>{countryNames[house.country]}</PlaceLink></>],
       ['Origin', house.origin && <><PlaceLink place={{ kind: 'city', id: mapLocationForCity(house.origin.city) }} onOpenPlace={onOpenPlace}>{house.origin.city}</PlaceLink>, <PlaceLink place={{ kind: 'country', id: house.origin.country }} onOpenPlace={onOpenPlace}>{countryNames[house.origin.country]}</PlaceLink></>],
       ['Label of', parent && <EntityLink kind="house" id={parent.id} onSelect={onSelect}>{parent.name}</EntityLink>],

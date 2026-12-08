@@ -74,6 +74,7 @@ describe('house tag filters', () => {
       [houses.rimowa.tags, ProductTag.Luggage],
       [houses.venedaCarter.tags, ProductTag.Jewelry],
       [houses.oakley.tags, ProductTag.Eyewear],
+      [houses.gShock.tags, ProductTag.Watches],
       [houses.telfar.tags, ProductTag.Bags],
     ] as const) {
       expect(matchesHouseFilters(tags, { product: [product] })).toBe(true);

@@ -1,12 +1,12 @@
-import { type MenuAction } from '../context-menu';
-import { type SheetRow } from './data';
+import type { MenuAction } from '../context-menu';
+import type { SheetRow } from './data';
 import { ZOOMS, NO_RANGE, FIRST_COLUMN, type TabId } from './layout';
 import { validPivot } from './pivot';
-import { type Commands } from './use-commands';
-import { type MenuName, type Popups } from './use-popups';
-import { type GridSelection } from './use-selection';
-import { type SheetView } from './use-sheet-view';
-import { type Workbook, type WorkbookActions } from './use-workbook';
+import type { Commands } from './use-commands';
+import type { MenuName, Popups } from './use-popups';
+import type { GridSelection } from './use-selection';
+import type { SheetView } from './use-sheet-view';
+import type { Workbook, WorkbookActions } from './use-workbook';
 
 /** The workbook's menus: the menu bar, and right-click on cells, rows, columns and tabs. */
 export function sheetMenus({ actions, workbook, popups, view, selection, commands }: { actions: WorkbookActions; workbook: Workbook; popups: Popups; view: SheetView; selection: GridSelection; commands: Commands }) {
@@ -127,4 +127,3 @@ export function sheetMenus({ actions, workbook, popups, view, selection, command
     columnActions, canMap, rowActions, tabActions, cellActions, menuActions,
   };
 }
-export type Menus = ReturnType<typeof sheetMenus>;

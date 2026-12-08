@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import type { House } from '../types';
 import { collaborations, getHouse, houses, marketPositionings } from '../data';
 import { collabSearches } from '../data/research-log';
-import { cellKey, collaborationNetwork, foundingDecades, GROWTH_BASE_MIN, growthRows, heatmap, HEATMAP_COUNTRIES, incubators, lastSearchedYear, OTHER_VALUES, pairYears, relocations, shortestChain, stepsFrom, trendRows } from './stats-data';
+import { cellKey, collaborationNetwork, foundingDecades, GROWTH_BASE_MIN, growthRows, heatmap, HEATMAP_COUNTRIES, incubators, lastSearchedYear, OTHER_VALUES, pairYears, relocations, shortestChain, stepsFrom, superlatives, trendRows, wilsonLower } from './stats-data';
+import { knownFor, MIN_TRAIT_LIFT, MIN_TRAIT_SCORE, placeTraits, traitScore } from './place-traits';
 
 describe('pairs and chains', () => {
   const pairs = pairYears([
@@ -114,4 +116,59 @@ it('relocations gain and lose the same brands', () => {
     expect(sum('gained')).toBe(sum('lost'));
     expect(sum('gained')).toBe(houses.filter((house) => house.origin && house.origin[by] !== house[by]).length);
   }
+});
+
+describe('what places are known for', () => {
+  const brand = (id: string, city: string, category: string[], aesthetic = 'Minimalist', tier = 'Premium') => ({
+    id, name: id, city, country: 'FR', tags: { marketPositioning: tier, brandCategory: category, aesthetic: [aesthetic], collections: ['Menswear'], product: ['outerwear'] },
+  }) as unknown as House;
+  const list = [
+    // Paris: 8 of 10 Couture (6 also Heritage and Romantic), 1 of the 14 elsewhere.
+    ...Array.from({ length: 10 }, (_, i) => brand(`p${i}`, 'Paris', i < 6 ? ['Couture', 'Heritage'] : i < 8 ? ['Couture'] : ['Streetwear'], i < 6 ? 'Romantic' : 'Minimalist', i < 6 ? 'High Luxury' : 'Premium')),
+    ...Array.from({ length: 10 }, (_, i) => brand(`t${i}`, 'Tokyo', ['Streetwear'])),
+    brand('o0', 'Oslo', ['Couture']), ...Array.from({ length: 3 }, (_, i) => brand(`o${i + 1}`, 'Oslo', ['Streetwear'])),
+  ];
+  const paris = placeTraits(list.filter((house) => house.city === 'Paris'), list);
+  it('lists the tags that set a place apart from the brands elsewhere', () => {
+    // Market tier is never a trait.
+    expect(paris.map((trait) => trait.value).sort()).toEqual(['Couture', 'Heritage', 'Romantic']);
+    const couture = paris.find((trait) => trait.value === 'Couture')!;
+    expect(couture).toMatchObject({ group: 'brandCategory', count: 8, share: 0.8 });
+    expect(couture.base).toBeCloseTo(1 / 14);
+    expect(couture.lift).toBeCloseTo(0.8 / (1 / 14));
+    expect(couture.houses).toHaveLength(8);
+    expect(couture.ceiling).toBeCloseTo(14);
+    expect(paris.find((trait) => trait.value === 'Romantic')!.lift).toBe(Infinity);
+    expect(paris.every((trait) => trait.lift >= MIN_TRAIT_LIFT && trait.count >= 2 && trait.score >= MIN_TRAIT_SCORE)).toBe(true);
+    expect(paris.map((trait) => trait.score)).toEqual(paris.map((trait) => trait.score).sort((a, b) => b - a));
+    // Nothing elsewhere to compare against, and shared tags, give no traits.
+    expect(placeTraits(list, list)).toEqual([]);
+    expect(placeTraits(list.filter((house) => house.city === 'Tokyo'), list.map((house) => ({ ...house, tags: { ...house.tags, brandCategory: ['Streetwear'], aesthetic: ['Minimalist'] } }) as House))).toEqual([]);
+  });
+  it('is known for its best trait in each tag group', () => {
+    const known = knownFor(paris, 3);
+    expect(known.map((trait) => trait.group).sort()).toEqual(['aesthetic', 'brandCategory']);
+    expect(known.find((trait) => trait.group === 'brandCategory')!.value).toBe('Couture');
+  });
+  it('needs more than a couple of brands of evidence', () => {
+    // Two of three brands against one of four elsewhere is twice as common, but could be chance.
+    expect(traitScore(2, 3, 1, 4)).toBeLessThan(MIN_TRAIT_SCORE);
+    expect(traitScore(8, 10, 1, 14)).toBeGreaterThan(MIN_TRAIT_SCORE);
+  });
+  it('crowns the place where each tag is most common', () => {
+    const rows = superlatives(list, 'city', 5, 'aesthetic');
+    expect(rows.map((row) => [row.value, row.place])).toEqual([['Romantic', 'Paris'], ['Minimalist', 'Tokyo']]);
+    expect(rows[0]).toMatchObject({ n: 10, share: 0.6, lift: Infinity, ceiling: Infinity });
+    expect(rows[1]!.runnerUp).toEqual({ place: 'Paris', share: 0.4 });
+    // Couture and Heritage go to Paris, Streetwear to Tokyo; Oslo is under Min. brands.
+    expect(superlatives(list, 'city', 5, 'brandCategory').map((row) => row.place)).toEqual(['Paris', 'Paris', 'Tokyo']);
+  });
+  it('needs a bigger lead from a smaller place', () => {
+    expect(wilsonLower(30, 40)).toBeGreaterThan(wilsonLower(5, 5));
+    expect(wilsonLower(0, 10)).toBe(0);
+    expect(wilsonLower(10, 10)).toBeLessThan(1);
+  });
+  it('crowns no place holding every brand', () => {
+    expect(superlatives(list, 'country', 1, 'brandCategory')).toEqual([]);
+  });
 });

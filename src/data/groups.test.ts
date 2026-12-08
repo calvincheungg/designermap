@@ -6,7 +6,7 @@ describe('group profiles', () => {
     const owned = housesInGroup(GroupId.TSI).map((house) => house.id);
     const regional = regionalHousesInGroup(GroupId.TSI).map((house) => house.id);
     expect(owned).toEqual(expect.arrayContaining(['margaretHowell', 'sugarCane', 'huf', 'andWander']));
-    expect(regional.sort()).toEqual(['alphaIndustries', 'avirex', 'schott', 'stussy', 'whitesville']);
+    expect(regional.sort()).toEqual(['alphaIndustries', 'avirex', 'jillStuart', 'schott', 'stussy', 'whitesville']);
     for (const id of regional) expect(owned).not.toContain(id);
     expect(housesInGroup(GroupId.CentricBrands).map((house) => house.id)).toContain('avirex');
     expect(regionalHousesInGroup('unknown')).toEqual([]);
@@ -41,7 +41,7 @@ describe('group profiles', () => {
 
   it('groups the existing WHP portfolio and Vera Wang under the same stable ID', () => {
     expect(housesInGroup(GroupId.WHPGlobal).map((h) => h.id).sort()).toEqual([
-      'gStar', 'heavenMarcJacobs', 'landsEnd', 'lotto', 'marcJacobs', 'ragAndBone', 'veraWang',
+      'anneKlein', 'bonobos', 'gStar', 'heavenMarcJacobs', 'landsEnd', 'lotto', 'marcJacobs', 'ragAndBone', 'veraWang',
     ]);
     expect(housesInGroup(GroupId.LVMH).map((h) => h.id)).not.toContain('marcJacobs');
     expect(houses.find((h) => h.id === 'marcJacobs')?.notes).toContain('owned equally');

@@ -1,11 +1,11 @@
-import { type KeyboardEvent } from 'react';
+import type { KeyboardEvent } from 'react';
 import { cycle, blockEdge } from './select';
-import { type Commands } from './use-commands';
-import { type GridDrag } from './use-grid-drag';
-import { type Popups } from './use-popups';
-import { type GridSelection } from './use-selection';
-import { type SheetView } from './use-sheet-view';
-import { type Workbook } from './use-workbook';
+import type { Commands } from './use-commands';
+import type { GridDrag } from './use-grid-drag';
+import type { Popups } from './use-popups';
+import type { GridSelection } from './use-selection';
+import type { SheetView } from './use-sheet-view';
+import type { Workbook } from './use-workbook';
 
 /** The grid's keyboard. */
 export function gridKeys({ workbook, popups, view, selection, commands, drag }: { workbook: Workbook; popups: Popups; view: SheetView; selection: GridSelection; commands: Commands; drag: GridDrag }) {

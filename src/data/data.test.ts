@@ -262,7 +262,8 @@ describe('data', () => {
     for (const [designer, from, to, year] of [
       ['cecilieBahnsen', 'erdem', 'cecilieBahnsen', 2015],
       ['nickWakeman', 'diesel', 'studioNicholson', 2010],
-      ['patrickRobinson', 'armani', 'rabanne', 2005],
+      ['patrickRobinson', 'armani', 'anneKlein', 1995],
+      ['patrickRobinson', 'anneKlein', 'rabanne', 2005],
       ['patrickRobinson', 'rabanne', 'gap', 2007],
       ['alistairCarr', 'balenciaga', 'pringleOfScotland', 2011],
       ['massimoNicosia', 'pringleOfScotland', 'zegna', 2017],
@@ -440,7 +441,9 @@ describe('data', () => {
       ['balenciaga', 'gap', 2022, true],
       ['balenciaga', 'gucci', 2025, false],
     ]);
-    expect(movesOf('guramGvasalia')).toEqual([]);
+    expect(movesOf('guramGvasalia').map((m) => [m.from.house, m.to.house, m.year, m.concurrent])).toEqual([
+      ['vetements', 'vtmnts', 2021, true],
+    ]);
   });
 
   it('picks the house they actually left as the origin', () => {

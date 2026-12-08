@@ -14,23 +14,24 @@ import { BarTable, houseName, involvesRetailer, LimitedSection, RetailerToggle, 
 import { MIN_SHARE_RELEASES, releasesText, Swatch, TOTAL_SCHEME, YearChart, type Scheme, type Segment } from './year-chart';
 import { DegreesSection, HeatmapSection, PairingsSection } from './stats-connections';
 import { DecadesSection, GrowthSection, IncubatorsSection, RelocationsSection, TrendsSection } from './stats-trends';
+import { SuperlativesSection } from './stats-superlatives';
 
 /** Remember, per table, whether it counts releases with a retailer. */
 const RETAILER_COLLABS_KEY = 'designer-map:stats-retailer-collabs';
 const RETAILER_DIVERSE_KEY = 'designer-map:stats-retailer-diverse';
 
 /** How the Collaborations by year bars are split: one colour, by partner type, or first-time vs repeat pairings. */
-export type YearBreakdown = 'total' | 'partners' | 'pairings' | 'tags';
+type YearBreakdown = 'total' | 'partners' | 'pairings' | 'tags';
 const BREAKDOWNS: readonly (readonly [YearBreakdown, string])[] = [['total', 'Total'], ['partners', 'Partner type'], ['pairings', 'First-time vs repeat'], ['tags', 'My tags…']];
 const BREAKDOWN_VALUES = BREAKDOWNS.map(([value]) => value);
 const BREAKDOWN_KEY = 'designer-map:stats-year-breakdown';
 /** Collaborations by year: bar heights as release counts, or as each colour's share of the year's releases. */
-export type YearScale = 'count' | 'share';
+type YearScale = 'count' | 'share';
 const SCALES: readonly (readonly [YearScale, string])[] = [['count', 'Count'], ['share', 'Share of year']];
 const SCALE_VALUES = SCALES.map(([value]) => value);
 const SCALE_KEY = 'designer-map:stats-year-scale';
 /** Collaborations by year drawn as (stacked) bars or as one line per colour. */
-export type YearStyle = 'bars' | 'lines';
+type YearStyle = 'bars' | 'lines';
 const STYLES: readonly (readonly [YearStyle, string])[] = [['bars', 'Bars'], ['lines', 'Lines']];
 const STYLE_VALUES = STYLES.map(([value]) => value);
 const STYLE_KEY = 'designer-map:stats-year-style';
@@ -91,7 +92,7 @@ export function pairingKind(project: Pick<Collaboration, 'houses' | 'year'>): 'f
 }
 
 /** One brand tag from the filter groups (`group` keeps Avant-garde the category apart from Avant-garde the aesthetic). */
-export interface TagRef { group: FilterGroup; value: string }
+interface TagRef { group: FilterGroup; value: string }
 /**
  * A "My tags" chart series: one tag (a release with any brand tagged it), or two tags
  * (one brand tagged the first with a different brand tagged the second; both can be the same tag).
@@ -99,7 +100,7 @@ export interface TagRef { group: FilterGroup; value: string }
 export type TagSeries = readonly [TagRef] | readonly [TagRef, TagRef];
 
 /** Most series the chart holds, one per colour. */
-export const MAX_TAG_SERIES = 6;
+const MAX_TAG_SERIES = 6;
 const SERIES_COLORS = ['#000080', '#800000', '#008000', '#800080', '#808000', '#008080'] as const;
 const OTHER_TAGS: Segment = { key: 'other', label: 'Other', color: '#808080', hint: 'Matches none of your tags' };
 const TAG_SERIES_KEY = 'designer-map:stats-year-tags';
@@ -484,7 +485,7 @@ function DiversitySection({ releases, house }: { releases: readonly Collaboratio
   </div>}</LimitedSection>;
 }
 
-export type StatsTab = 'overview' | 'collaborations' | 'connections' | 'people' | 'places';
+type StatsTab = 'overview' | 'collaborations' | 'connections' | 'people' | 'places';
 const TABS: readonly (readonly [StatsTab, string])[] = [['overview', 'Overview'], ['collaborations', 'Collaborations'], ['connections', 'Connections'], ['people', 'People'], ['places', 'Brands & places']];
 const TAB_KEY = 'designer-map:stats-tab';
 
@@ -604,6 +605,7 @@ export function StatisticsContent({ visibleHouses, year, filtered, onSelect, onO
           label: <PlaceLink place={{ kind: 'city', id: mapLocationForCity(city) }} onOpenPlace={onOpenPlace}>{city}</PlaceLink> }))} />
       </ProfileSection>
         <RelocationsSection houses={stats.main} year={year} house={house} onOpenPlace={onOpenPlace} />
+        <SuperlativesSection houses={stats.main} onOpenPlace={onOpenPlace} onSelect={onSelect} />
       </>,
     }} />
   </>;

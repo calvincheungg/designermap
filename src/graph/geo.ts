@@ -38,6 +38,7 @@ export function project([lat, lng]: LatLng): Point {
 
 /** Map names in world-atlas that differ from `countryNames`. */
 const atlasNames: Partial<Record<string, string>> = {
+  [CountryCode.CoteDIvoire]: "Côte d'Ivoire",
   [CountryCode.UnitedArabEmirates]: 'United Arab Emirates',
   [CountryCode.UnitedKingdom]: 'United Kingdom',
   [CountryCode.UnitedStates]: 'United States of America',
@@ -122,7 +123,7 @@ export function mapSvgMarkup(): string {
 /** Furthest the map can be zoomed out (it also never zooms out past filling the view). */
 export const MAP_MIN_ZOOM = 0.3;
 /** Pin art pixels → model units when zoomed all the way out. */
-export const PIN_SCALE = 5;
+const PIN_SCALE = 5;
 /** Largest a pin gets on screen: 2 screen px per art pixel, so the city under it stays visible. */
 const PIN_MAX_PX_PER_PIXEL = 2;
 /** City names are always drawn at this size on screen. */
@@ -138,7 +139,7 @@ const GAP = 24;
 /** Model units per pin art pixel at a given zoom: scales with the map, then stops growing on screen. */
 export const pinScale = (zoom: number) => Math.min(PIN_SCALE, PIN_MAX_PX_PER_PIXEL / zoom);
 
-export interface CityLayout {
+interface CityLayout {
   /** Map location ID: an individual city or a display-only regional group. */
   city: string;
   /** Position of the city, or the representative city for a region. */
@@ -212,7 +213,7 @@ const copyBoxes = (boxes: readonly Box[]) => boxes.map((box) => ({
 }));
 
 /** Place open-city grids near their pins, reserving an anchored family first. */
-export function placeGrids(expanded: ReadonlySet<string>, byCity = housesByMapLocation(), anchor?: HouseAnchor): Box[] {
+function placeGrids(expanded: ReadonlySet<string>, byCity = housesByMapLocation(), anchor?: HouseAnchor): Box[] {
   const key = JSON.stringify([
     [...byCity].map(([city, hs]) => [city, hs.length, expanded.has(city)]),
     anchor && [anchor.houseId, anchor.position.x, anchor.position.y,
@@ -305,7 +306,7 @@ function placeNear(m: Box, w: number, h: number, placed: Box[], index: BoxIndex)
 }
 
 /** House positions for the open cities' grids, alphabetical, row by row. */
-export function housePositions(grids: Box[], byCity = housesByMapLocation()): Map<string, Point> {
+function housePositions(grids: Box[], byCity = housesByMapLocation()): Map<string, Point> {
   const out = new Map<string, Point>();
   for (const g of grids) {
     const hs = byCity.get(g.city)!;
@@ -410,7 +411,7 @@ export const RING_RADIUS = 120;
 /** Arc length per partner, roomy enough for an icon and its name. */
 const RING_SPACING = 88;
 /** Above this many partners, use two rings rather than one very large one. */
-export const RING_CAPACITY = 12;
+const RING_CAPACITY = 12;
 const RING_GAP = 96;
 
 const angleBetween = (a: number, b: number) => {

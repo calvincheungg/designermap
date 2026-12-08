@@ -22,11 +22,11 @@ export interface PinCluster {
 }
 
 /** Widest level: one pin per country (per state/province where subdivided), then proximity, then every city. */
-export const CLUSTER_ZOOMS = [1.2, 2.4, 4.8] as const;
+const CLUSTER_ZOOMS = [1.2, 2.4, 4.8] as const;
 /** Minimum distinct city pins in a country or state cluster, independent of brand count. */
-export const MIN_AREA_CITIES = 2;
+const MIN_AREA_CITIES = 2;
 /** Minimum distinct city pins in a proximity cluster. */
-export const MIN_CLUSTER_CITIES = 4;
+const MIN_CLUSTER_CITIES = 4;
 /** Proximity span at levels 1 and 2. */
 const DIAMETERS = [64, 32] as const;
 export const clusterLevel = (zoom: number): number => {

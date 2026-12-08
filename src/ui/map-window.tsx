@@ -5,11 +5,11 @@ import { useSettingsCleared, writeJson } from './storage';
 export const MAP_RECT_KEY = 'designer-map:map-window-rect';
 const MARGIN = 12;
 /** Room kept on the left of the default map window for the desktop icon column. */
-export const ICON_COLUMN = 96;
-export const MAP_MIN_SIZE: Size = { width: 320, height: 240 };
+const ICON_COLUMN = 96;
+const MAP_MIN_SIZE: Size = { width: 320, height: 240 };
 
 /** Default map window: the desktop area right of the icon column, inset like other windows. */
-export function defaultMapRect(area: Size): WindowRect {
+function defaultMapRect(area: Size): WindowRect {
   const left = area.width - ICON_COLUMN - MARGIN >= MAP_MIN_SIZE.width ? ICON_COLUMN : MARGIN;
   return { x: left, y: MARGIN, width: area.width - left - MARGIN, height: area.height - 2 * MARGIN };
 }

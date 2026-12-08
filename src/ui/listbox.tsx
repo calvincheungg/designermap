@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import uFuzzy from '@leeoniya/ufuzzy';
 
 /** Styled list and arrow keep the opened menu consistent across operating systems. */
 export function SelectBox<T extends string | number>({ label, values, value, onChange, text = String, className }: {
@@ -78,18 +79,60 @@ export interface ListItem<T> { label: string; aliases?: readonly string[]; hint?
 const words = (value: string) => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const compact = (value: string) => words(value).join('');
 
+/** Each item's names (label and aliases), folded once per list rather than on every keystroke. */
+interface SearchIndex {
+  /** Per item: each name without spaces, and each name from every word on ("maison margiela" → "margiela"). */
+  names: string[][];
+  suffixes: string[][];
+  /** Every name as spaced words for uFuzzy, and the item each belongs to. */
+  haystack: string[];
+  owner: number[];
+}
+const indexes = new WeakMap<readonly ListItem<unknown>[], SearchIndex>();
+function searchIndex(items: readonly ListItem<unknown>[]): SearchIndex {
+  let index = indexes.get(items);
+  if (index) return index;
+  index = { names: [], suffixes: [], haystack: [], owner: [] };
+  items.forEach((item, i) => {
+    const terms = [item.label, ...(item.aliases ?? [])].map(words);
+    index!.names.push(terms.map((tokens) => tokens.join('')));
+    index!.suffixes.push(terms.flatMap((tokens) => tokens.map((_, k) => tokens.slice(k).join(''))));
+    for (const tokens of terms) { index!.haystack.push(tokens.join(' ')); index!.owner.push(i); }
+  });
+  indexes.set(items, index);
+  return index;
+}
+
+/** One typo per word (a missing, extra, wrong or swapped letter): "Balenciga", "Givency", "Comme des Garsons". */
+const fuzzy = new uFuzzy({ intraMode: 1, intraIns: 1, intraSub: 1, intraTrn: 1, intraDel: 1 });
+/** Shorter queries already match plenty without typos. */
+const FUZZY_MIN_LETTERS = 4;
+
 /**
  * Ignore case, accents, punctuation and spaces; prefer prefix/word matches.
  * `exactFirst` lists exact names (or aliases) before them, as Run… needs.
+ * Names that only match with a typo come last.
  */
 export function matchingItems<T>(items: readonly ListItem<T>[], query: string, limit = 60, exactFirst = false): ListItem<T>[] {
   const q = compact(query);
   if (!q) return items.slice(0, limit);
-  const folded = items.map((item) => ({ item, terms: [item.label, ...(item.aliases ?? [])].map(words) }));
-  const exact = exactFirst ? folded.filter(({ terms }) => terms.some((tokens) => tokens.join('') === q)) : [];
-  const starts = folded.filter((item) => !exact.includes(item) && item.terms.some((tokens) => tokens.some((_, index) => tokens.slice(index).join('').startsWith(q))));
-  const contains = folded.filter((item) => !exact.includes(item) && !starts.includes(item) && item.terms.some((tokens) => tokens.join('').includes(q)));
-  return [...exact, ...starts, ...contains].slice(0, limit).map(({ item }) => item);
+  const { names, suffixes, haystack, owner } = searchIndex(items);
+  const exact: number[] = [], starts: number[] = [], contains: number[] = [];
+  names.forEach((itemNames, i) => {
+    if (exactFirst && itemNames.includes(q)) exact.push(i);
+    else if (suffixes[i]!.some((suffix) => suffix.startsWith(q))) starts.push(i);
+    else if (itemNames.some((name) => name.includes(q))) contains.push(i);
+  });
+  const ranked = [...exact, ...starts, ...contains];
+  if (ranked.length < limit && q.length >= FUZZY_MIN_LETTERS) {
+    const seen = new Set(ranked);
+    const [found, info, order] = fuzzy.search(haystack, words(query).join(' '), 0, 1000);
+    for (const at of order && info ? order.map((o) => info.idx[o]!) : found ?? []) {
+      const i = owner[at]!;
+      if (!seen.has(i)) { seen.add(i); ranked.push(i); }
+    }
+  }
+  return ranked.slice(0, limit).map((i) => items[i]!);
 }
 
 export function SearchBox<T>({ items, value, onChange, onPick, label = 'Find:', caption, inputId = 'search', placeholder = 'House, person or group', limit = 60,

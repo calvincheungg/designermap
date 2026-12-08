@@ -5,8 +5,8 @@ import type { Place, Selection } from './panel';
 
 /** The Start menu's Documents: the brands, designers, groups and places opened most recently. */
 export type RecentItem = NonNullable<Selection> | Place;
-export const RECENT_KEY = 'designer-map:recent';
-export const MAX_RECENT = 10;
+const RECENT_KEY = 'designer-map:recent';
+const MAX_RECENT = 10;
 
 export const itemExists = (item: RecentItem) => item.kind === 'house' ? !!getHouse(item.id)
   : item.kind === 'designer' ? !!getDesigner(item.id)

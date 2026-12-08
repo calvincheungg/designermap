@@ -63,6 +63,8 @@ export enum GroupId {
   Armonia = 'armonia',
   Gildan = 'gildan',
   AdityaBirlaFashionRetail = 'adityaBirlaFashionRetail',
+  RelianceRetail = 'relianceRetail',
+  AdityaBirlaLifestyleBrands = 'adityaBirlaLifestyleBrands',
   AntaSports = 'antaSports',
   Clarus = 'clarus',
   Youngone = 'youngone',
@@ -125,6 +127,7 @@ export enum GroupId {
   LCattertonDellaValle = 'lCattertonDellaValle',
   AmerSports = 'amerSports',
   VF = 'vf',
+  DeltaGalil = 'deltaGalil',
   Kontoor = 'kontoor',
   EssilorLuxottica = 'essilorLuxottica',
   EsteeLauder = 'esteeLauder',
@@ -176,6 +179,7 @@ export enum GroupId {
   ACON = 'acon',
   NewellBrands = 'newellBrands',
   LPP = 'lpp',
+  VRG = 'vrg',
   WoolworthsHoldings = 'woolworthsHoldings',
   ThreeByOne = 'threeByOne',
   Maeka = 'maeka',
@@ -183,10 +187,15 @@ export enum GroupId {
   OVS = 'ovs',
   Nidecker = 'nidecker',
   Casio = 'casio',
+  SwatchGroup = 'swatchGroup',
   OxfordIndustries = 'oxfordIndustries',
   LuxExperience = 'luxExperience',
   CentralGroup = 'centralGroup',
   Revolve = 'revolve',
+  YMInc = 'ymInc',
+  Miroglio = 'miroglio',
+  Calzedonia = 'calzedonia',
+  Marisfrolg = 'marisfrolg',
 }
 
 /** Group profiles. Brand membership lives only in houses.ts (parentGroup). */
@@ -436,7 +445,19 @@ export const groups = {
     name: 'Aditya Birla Fashion and Retail',
     description: 'Indian fashion company within the Aditya Birla Group, with a portfolio spanning apparel retail and Indian designer houses.',
     website: 'https://www.abfrl.com',
-    notes: 'Acquired a controlling 51% stake in Sabyasachi in 2021. Current brand profile: https://www.adityabirla.com/en/businesses/brands/sabyasachi/',
+    notes: 'Acquired controlling 51% stakes in Shantnu & Nikhil (2019), Sabyasachi (2021) and House of Masaba (2022), and control of TCNS Clothing, owner of W, in 2023; holds a minority stake in Tarun Tahiliani (2021). Brand profiles: https://www.adityabirla.com/en/businesses/brands/sabyasachi/ , https://www.adityabirla.com/businesses/brands/house-of-masaba , https://www.adityabirla.com/businesses/companies/tcns/',
+  },
+  [GroupId.AdityaBirlaLifestyleBrands]: {
+    name: 'Aditya Birla Lifestyle Brands',
+    description: 'Indian apparel company demerged from Aditya Birla Fashion and Retail in 2025, holding the Madura brands Louis Philippe, Van Heusen, Allen Solly and Peter England.',
+    website: 'https://www.adityabirla.com/businesses/companies/aditya-birla-lifestyle-brands-limited/',
+    notes: 'Madura Garments, acquired by the Aditya Birla group in 1999, holds a perpetual right to the Van Heusen name in India; PVH (and from 2021 Authentic Brands Group) owns it elsewhere. https://www.business-standard.com/article/management/van-heusen-goes-off-the-beaten-track-110032900084_1.html , https://www.adityabirla.com/media/stories/lifestyle-gets-a-new-shape-with-ablbl/',
+  },
+  [GroupId.RelianceRetail]: {
+    name: 'Reliance Retail',
+    description: 'Indian retail group within Reliance Industries; through Reliance Retail Ventures and its subsidiary Reliance Brands it holds controlling stakes in Indian designer houses.',
+    website: 'https://relianceretail.com',
+    notes: 'Reliance Retail Ventures acquired 52% of Ritika Private Limited (Ritu Kumar) in October 2021: https://www.ril.com/sites/default/files/2023-01/Media-Release-RRVL-Ritu-Kumar-19102021.pdf . Reliance Brands took 51% of Abu Jani Sandeep Khosla in April 2022, and holds a 40% minority stake in Manish Malhotra’s MM Styles (2021).',
   },
   [GroupId.AntaSports]: {
     name: 'ANTA Sports',
@@ -817,6 +838,11 @@ export const groups = {
     description: 'A group of sports and outdoor brands covering technical apparel, footwear and equipment.',
     website: 'https://www.amersports.com/brands/',
   },
+  [GroupId.DeltaGalil]: {
+    name: 'Delta Galil Industries',
+    description: 'An Israeli apparel manufacturer and brand owner of intimates, activewear and denim, which bought 7 For All Mankind from VF Corporation in 2016.',
+    website: 'https://www.deltagalil.com',
+  },
   [GroupId.VF]: {
     name: 'VF Corporation',
     description: 'An apparel, footwear and accessories company with outdoor and active lifestyle brands.',
@@ -1143,6 +1169,12 @@ export const groups = {
     website: 'https://www.lpp.com',
     notes: 'Acquired Artman, the Kraków owner of House and Mohito, in 2008 and merged with it in July 2009.',
   },
+  [GroupId.VRG]: {
+    name: 'VRG',
+    description: 'Publicly listed Kraków fashion and jewellery company behind Vistula, Wólczanka, Bytom, Deni Cler and W.Kruk.',
+    website: 'https://www.vrg.pl',
+    notes: 'Grew out of the Kraków clothing works behind Vistula. Merged with Wólczanka in 2006 and W.Kruk in 2008 (as Vistula Group), then with Bytom in November 2018, when it took the name VRG (Vistula Retail Group).',
+  },
   [GroupId.WoolworthsHoldings]: {
     name: 'Woolworths Holdings',
     description: 'South African retail group behind the Woolworths stores and Australia’s Country Road Group. Unrelated to the Australian supermarket chain Woolworths.',
@@ -1184,9 +1216,14 @@ export const groups = {
     website: 'https://nidecker.com',
     notes: 'Acquired the four Sole Technology brands in 2024.',
   },
+  [GroupId.SwatchGroup]: {
+    name: 'The Swatch Group',
+    description: 'Swiss watchmaking group whose brands include Breguet, Blancpain, Omega, Longines, Tissot, Hamilton and Swatch, and the movement maker ETA.',
+    website: 'https://www.swatchgroup.com',
+  },
   [GroupId.Casio]: {
     name: 'Casio',
-    description: 'Japanese electronics company that makes G-SHOCK watches.',
+    description: 'Japanese electronics company that makes Casio and G-SHOCK watches.',
     website: 'https://www.casio.com',
   },
   [GroupId.LDH]: {
@@ -1213,5 +1250,25 @@ export const groups = {
     name: 'Revolve Group',
     description: 'Los Angeles-area online fashion retailer, listed in New York since 2019, that runs REVOLVE and its luxury site FWRD.',
     website: 'https://www.revolve.com',
+  },
+  [GroupId.YMInc]: {
+    name: 'YM Inc.',
+    description: 'Privately held Toronto retail company that grew from the Stitches stores (opened 1975) and runs Canadian fashion chains including Urban Planet, Bluenotes and Le Château, the US chain Rue21 and the Canadian operations of Forever 21.',
+    website: 'https://www.ym-inc.com',
+  },
+  [GroupId.Miroglio]: {
+    name: 'Miroglio Group',
+    description: 'Italian textile and fashion group based in Alba, Piedmont, whose womenswear brands include Elena Mirò and Motivi; it acquired Trussardi in 2024.',
+    website: 'https://www.miroglio.com',
+  },
+  [GroupId.Calzedonia]: {
+    name: 'Calzedonia Group',
+    description: 'Verona hosiery, lingerie and fashion group behind Calzedonia, Intimissimi, Tezenis and Falconeri; it took an 80% stake in Antonio Marras in 2022.',
+    website: 'https://www.calzedoniagroup.com',
+  },
+  [GroupId.Marisfrolg]: {
+    name: 'Shenzhen Marisfrolg Fashion',
+    description: 'Shenzhen womenswear company led by designer Zhu Chongyun, owner of the Marisfrolg brand; it bought Krizia in 2014.',
+    website: 'https://www.marisfrolg.com',
   },
 } satisfies Record<GroupId, GroupData>;

@@ -28,7 +28,7 @@ const LAST_VISIT_KEY = 'designer-map:last-session';
 export const STARTUP_KEY = 'designer-map:startup';
 export type Startup = 'fresh' | 'restore';
 const restoring = () => readText(STARTUP_KEY) === 'restore';
-const TOOLS: Record<ToolId, true> = { stats: true, recycle: true, missing: import.meta.env.DEV as true, help: true, run: true, list: true, settings: true, computer: true, notepad: true, filters: true };
+const TOOLS: Record<ToolId, true> = { stats: true, recycle: true, missing: import.meta.env.DEV as true, help: true, run: true, list: true, settings: true, computer: true, notepad: true, filters: true, tips: true };
 
 const record = (value: unknown): Record<string, unknown> => value && typeof value === 'object' ? value as Record<string, unknown> : {};
 const numbers = (value: unknown, keys: readonly string[]) => keys.every((key) => Number.isFinite(record(value)[key]));

@@ -1,9 +1,9 @@
 import { useCallback, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
-import { type ChartOptions } from './chart';
-import { type SheetRow, type SheetId, type FindOptions } from './data';
-import { type TabId } from './layout';
-import { type Rect } from './select';
-import { type Workbook } from './use-workbook';
+import type { ChartOptions } from './chart';
+import type { SheetRow, SheetId, FindOptions } from './data';
+import type { TabId } from './layout';
+import type { Rect } from './select';
+import type { Workbook } from './use-workbook';
 
 export type MenuName = 'File' | 'Edit' | 'View' | 'Insert' | 'Format' | 'Data' | 'Window' | 'Help';
 export const MENUS: readonly MenuName[] = ['File', 'Edit', 'View', 'Insert', 'Format', 'Data', 'Window', 'Help'];
@@ -38,8 +38,11 @@ export function usePopups({ workbook }: { workbook: Workbook }) {
   const closePopups = () => { setDropdown(null); setCellMenu(null); setDialog(null); setEditing(false); setChart(null); setFinding(false); setNameText(null); };
   const closeDropdown = useCallback(() => setDropdown(null), []);
   const closeCellMenu = useCallback(() => setCellMenu(null), []);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: grid is a ref.
   const closeRowMenu = useCallback((restoreFocus?: boolean) => { setRowMenu(null); if (restoreFocus) grid.current?.focus(); }, []);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: grid is a ref.
   const closeColumnMenu = useCallback((restoreFocus?: boolean) => { setColumnMenu(null); if (restoreFocus) grid.current?.focus(); }, []);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: grid is a ref.
   const closeTabMenu = useCallback((restoreFocus?: boolean) => { setTabMenu(null); if (restoreFocus) grid.current?.focus(); }, []);
   const openColumnMenu = (event: ReactMouseEvent, target: number) => {
     event.preventDefault();

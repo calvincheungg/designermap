@@ -113,3 +113,24 @@ button.stats-chart-col:focus-visible .stats-chart-track { outline: 1px dotted #0
 .stats-chart-seg { display: block; flex: none; width: 100%; box-shadow: inset -1px 0 rgb(0 0 0 / 0.45), inset 1px 0 rgb(255 255 255 / 0.25); }
 .stats-chart-year { height: 13px; position: relative; left: 50%; width: 0; display: flex; justify-content: center; font-size: 10px; line-height: 13px; white-space: nowrap; }
 
+/* Lift bar (stats-superlatives.tsx LiftBar): ×1–×20 log scale, ticks at ×2, ×5, ×10. */
+.stats-lift-bar { position: relative; display: block; height: 10px; overflow: hidden; background: #fff; box-shadow: inset -1px -1px #fff, inset 1px 1px #808080; }
+.stats-lift-fill { position: absolute; inset: 1px auto 1px 1px; max-width: calc(100% - 2px); background: var(--navy); }
+/* Past ×20 the bar runs off its end. */
+.stats-lift-bar.over .stats-lift-fill { background: repeating-linear-gradient(90deg, var(--navy) 0 6px, #4040c0 6px 8px); }
+.stats-lift-cap { position: absolute; top: 1px; bottom: 1px; right: 1px; background: repeating-linear-gradient(135deg, #c0c0c0 0 2px, transparent 2px 4px); }
+:root[data-theme='night'] .stats-lift-cap { background: repeating-linear-gradient(135deg, #505050 0 2px, transparent 2px 4px); }
+.stats-lift-tick { position: absolute; top: 1px; bottom: 1px; width: 1px; background: #808080; }
+:root[data-theme='night'] .stats-lift-bar { background: #202020; box-shadow: inset -1px -1px #404040, inset 1px 1px #000; }
+:root[data-theme='night'] .stats-lift-fill { background: #4040c0; }
+:root[data-theme='night'] .stats-lift-bar.over .stats-lift-fill { background: repeating-linear-gradient(90deg, #4040c0 0 6px, #8080ff 6px 8px); }
+/* Superlatives (SuperlativesSection): one raised Win98 card per tag's winning place, wrapping in a grid. */
+.side-window .stats-superlatives { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.side-window .stats-superlative { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 6px 8px; background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf; }
+:root[data-theme='night'] .side-window .stats-superlative { background: #303030; box-shadow: inset -1px -1px #000, inset 1px 1px #606060, inset -2px -2px #202020, inset 2px 2px #484848; }
+.side-window .stats-superlative-title { color: #404040; }
+:root[data-theme='night'] .side-window .stats-superlative-title { color: #c0c0c0; }
+.side-window .stats-superlative-place { font-size: 1.25em; font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-window .stats-superlative-lift { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; }
+.side-window .stats-superlative-brands { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

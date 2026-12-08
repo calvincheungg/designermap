@@ -1,6 +1,7 @@
 import { designers, getHouse, isBusinessLeadership } from '../data';
 import { collabSearches, type CollabSearch } from '../data/research-log';
 import type { Collaboration, House, Tenure } from '../types';
+import { connections, MIN_TRAIT_LIFT, tagCounts, tagValues, type TraitGroup } from './place-traits';
 import { dimensionValues, type Dimension } from './collab-diversity';
 
 type Release = Pick<Collaboration, 'houses' | 'year'>;
@@ -283,4 +284,56 @@ export function relocations(houses: readonly House[], by: 'city' | 'country', ye
     at(house[by]).gained.push(house);
   }
   return places;
+}
+
+// ---- Superlatives ----
+
+/** A tag's winning place: the one where the most of its brands have it, after smoothing. */
+export interface Superlative {
+  group: TraitGroup; value: string;
+  place: string;
+  /** The winner's brands with the tag (best connected first), and all its brands counted. */
+  houses: House[]; n: number;
+  /** The winner's raw share, how many times as common it is there as elsewhere, and the most it could be (`1 ÷` that share elsewhere). */
+  share: number; lift: number; ceiling: number;
+  /** The next place, if any. */
+  runnerUp?: { place: string; share: number };
+}
+
+/** The low end of the 95% Wilson interval for `count` of `n`: a share we can be fairly sure of, so small places need a clear lead. */
+export function wilsonLower(count: number, n: number, z = 1.96): number {
+  if (!n) return 0;
+  const p = count / n, z2 = z * z;
+  return (p + z2 / (2 * n) - z * Math.sqrt((p * (1 - p) + z2 / (4 * n)) / n)) / (1 + z2 / n);
+}
+
+/** Fewest brands with the tag a place needs to win it. */
+const MIN_SUPERLATIVE_BRANDS = 3;
+
+/**
+ * For each tag, the place (with at least `min` of `houses`) where it is most common, ranked by `wilsonLower` so a small
+ * place can't win on a handful of brands; a winner needs
+ * `MIN_SUPERLATIVE_BRANDS` with the tag and `MIN_TRAIT_LIFT`× its share elsewhere. Highest lift first.
+ */
+export function superlatives(houses: readonly House[], by: 'city' | 'country', min: number, group: TraitGroup): Superlative[] {
+  const total = houses.length;
+  const overall = tagCounts(houses, group);
+  const places = [...Map.groupBy(houses, (house) => house[by])].filter(([, list]) => list.length >= min && list.length < total);
+  const rank = new Map(houses.map((house) => [house.id, connections(house)]));
+  const out: Superlative[] = [];
+  for (const [value, all] of overall) {
+    const ranked = places.map(([place, list]) => {
+      const tagged = list.filter((house) => tagValues(house, group).includes(value));
+      return { place, tagged, n: list.length, confident: wilsonLower(tagged.length, list.length) };
+    }).sort((a, b) => b.confident - a.confident || b.tagged.length - a.tagged.length || a.place.localeCompare(b.place));
+    const [best, next] = ranked;
+    if (!best || best.tagged.length < MIN_SUPERLATIVE_BRANDS) continue;
+    const share = best.tagged.length / best.n, elsewhere = (all - best.tagged.length) / (total - best.n);
+    const lift = elsewhere ? share / elsewhere : Infinity;
+    if (lift < MIN_TRAIT_LIFT) continue;
+    best.tagged.sort((a, b) => rank.get(b.id)! - rank.get(a.id)! || a.name.localeCompare(b.name));
+    out.push({ group, value, place: best.place, houses: best.tagged, n: best.n, share, lift, ceiling: elsewhere ? 1 / elsewhere : Infinity,
+      runnerUp: next && next.tagged.length ? { place: next.place, share: next.tagged.length / next.n } : undefined });
+  }
+  return out.sort((a, b) => b.lift - a.lift || a.value.localeCompare(b.value));
 }

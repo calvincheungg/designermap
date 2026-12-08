@@ -24,7 +24,7 @@ const byName = <T extends { name: string }>(list: readonly T[]) => [...list].sor
 const PATH_KEY = 'designer-map:computer-path';
 const VIEW_KEY = 'designer-map:computer-view';
 const VIEWS = FOLDER_VIEWS;
-export const DRIVES = { C: 'Locations', D: 'Brands', E: 'Groups', F: 'Designers' } as const;
+const DRIVES = { C: 'Locations', D: 'Brands', E: 'Groups', F: 'Designers' } as const;
 type Drive = keyof typeof DRIVES;
 
 export type ComputerPath = readonly string[];

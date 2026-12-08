@@ -170,6 +170,15 @@
 .city-toolbar { flex: none; display: flex; gap: 4px; align-items: center; }
 .city-toolbar .city-choice { flex: 1; min-width: 0; }
 .city-toolbar .city-map { flex: none; min-width: 8.2em; min-height: 26px; padding: 0 8px; }
+/* "Known for" row above the toolbar (places with 10+ brands): tags as toggle buttons that narrow the grid.
+   One 22px line; city-window.tsx KNOWN_FOR_ROW includes it. */
+.city-known-for { flex: none; display: flex; gap: 4px; align-items: center; height: 22px; overflow: hidden; font-size: 12px; white-space: nowrap; }
+.city-known-for-label { flex: none; }
+.city-known-for .city-known-tag { flex: 0 1 auto; min-width: 0; min-height: 22px; padding: 0 6px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A latched tag: sunken and dithered, like a pressed Win98 toolbar toggle. */
+.city-known-for .city-known-tag[aria-pressed='true'] { box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+  background: repeating-conic-gradient(#fff 0 25%, #c0c0c0 0 50%) 0 0 / 2px 2px; }
+.city-known-lift { color: #404040; font-variant-numeric: tabular-nums; }
 /* Details view: an Explorer-style table in the same sunken frame; headers sort. */
 .city-details { flex: 1; min-height: 0; overflow-y: auto; background: #fff; }
 .city-details table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -302,13 +311,13 @@
   margin-bottom: 10px;
 }
 .logo {
-  width: 80px;
-  height: 80px;
+  width: 120px;
+  height: 120px;
   object-fit: contain;
   background: #fff;
   flex-shrink: 0;
 }
-/* A real brand logo gets a little breathing room and a sunken Win98 frame. */
+@media (max-width: 480px) { .logo { width: 96px; height: 96px; } }
 /* A real brand logo sits in the same bevelled frame as the initials badge (set inline). */
 .logo-button { all: unset; display: block; flex-shrink: 0; cursor: var(--cursor-pointer); }
 .logo-button:focus-visible { outline: 1px dotted #000; outline-offset: 2px; }

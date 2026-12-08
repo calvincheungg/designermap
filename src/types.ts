@@ -19,7 +19,7 @@ import type { CountryCode } from './data/countries';
 /** [latitude, longitude] */
 export type LatLng = [lat: number, lng: number];
 
-export interface RegionalAffiliation {
+interface RegionalAffiliation {
   group: GroupId;
   territory: string;
   relationship: 'Licensing and distribution' | 'Regional operations';
@@ -27,7 +27,7 @@ export interface RegionalAffiliation {
 }
 
 /** Founding city, when the brand's current base is a different city. */
-export interface HouseOrigin {
+interface HouseOrigin {
   /** Must be a key in data/cities.ts. */
   city: string;
   country: CountryCode;
@@ -119,7 +119,7 @@ export interface Collaboration extends CollaborationData {
   id: string;
 }
 
-export type Role =
+type Role =
   | 'CEO'
   | 'President'
   | 'Managing Director'

@@ -9,8 +9,8 @@ export const MAX_DESIGNER_WINDOWS = 10;
 /** City and country windows open at once, counted separately from Properties. */
 export const MAX_LOCATION_WINDOWS = 10;
 
-/** Single-instance tool windows: Statistics, the Recycle Bin of ended brands, the What's Missing report, Help, Run, the Spreadsheet, Settings, My Computer, Notepad and Find Brands. */
-export type ToolId = 'stats' | 'recycle' | 'missing' | 'help' | 'run' | 'list' | 'settings' | 'computer' | 'notepad' | 'filters';
+/** Single-instance tool windows: Statistics, the Recycle Bin of ended brands, the What's Missing report, Help, Run, the Spreadsheet, Settings, My Computer, Notepad, Find Brands and Tip of the Day. */
+export type ToolId = 'stats' | 'recycle' | 'missing' | 'help' | 'run' | 'list' | 'settings' | 'computer' | 'notepad' | 'filters' | 'tips';
 export type ToolItem = { kind: 'tool'; id: ToolId };
 export const tool = (id: ToolId): ToolItem => ({ kind: 'tool', id });
 export const STATISTICS = tool('stats');
@@ -21,6 +21,9 @@ export const SETTINGS = tool('settings');
 export const MY_COMPUTER = tool('computer');
 export const NOTEPAD = tool('notepad');
 export const FIND_BRANDS = tool('filters');
+export const TIPS = tool('tips');
+/** Whether Tip of the Day opens on a fresh visit (on by default, like Windows). */
+export const TIPS_AT_STARTUP_KEY = 'designer-map:tips-at-startup';
 /**
  * The Awards window, open at one of its folders or awards (award-nodes.ts). There is only
  * one: opening another award reuses it. Not a map selection.

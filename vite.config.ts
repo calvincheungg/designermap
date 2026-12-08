@@ -3,9 +3,11 @@ import react from '@vitejs/plugin-react';
 import { splitNotesPlugin } from './scripts/split-notes.mjs';
 import { stripSourcesPlugin } from './scripts/strip-sources.mjs';
 import { nightChromePlugin } from './scripts/night-chrome.mjs';
+import { compactCollaborationsPlugin } from './scripts/compact-collaborations.mjs';
+import { pruneLogosPlugin } from './scripts/prune-logos.mjs';
 
 export default defineConfig({
-  plugins: [react(), splitNotesPlugin(), stripSourcesPlugin(), nightChromePlugin()],
+  plugins: [react(), splitNotesPlugin(), stripSourcesPlugin(), compactCollaborationsPlugin(), nightChromePlugin(), pruneLogosPlugin()],
   // The default 5s fails whole suites on a busy machine; they pass in well under this when it isn't.
   test: { testTimeout: 30_000, hookTimeout: 30_000 },
   build: {

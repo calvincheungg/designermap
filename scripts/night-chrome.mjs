@@ -87,7 +87,7 @@ function mapUri(uri, selector) {
   let afterFace = false;
   let whites = 0;
   const totalWhites = (decoded.match(/['"]#fff(?:fff)?['"]/gi) ?? []).length;
-  return uri.replace(URI_COLOUR, (match, hex, quote, named) => {
+  return uri.replace(URI_COLOUR, (_match, hex, quote, named) => {
     const raw = hex ? `#${hex}` : named;
     const c = canon(raw);
     let mapped;

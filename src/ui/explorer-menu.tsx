@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState, type MouseEvent } from 'react';
 import { ContextMenu, type MenuAction } from './context-menu';
 
-export const EXPLORER_MENUS = ['File', 'Edit', 'View', 'Go', 'Favorites', 'Help'] as const;
+const EXPLORER_MENUS = ['File', 'Edit', 'View', 'Go', 'Favorites', 'Help'] as const;
 export type ExplorerMenuName = (typeof EXPLORER_MENUS)[number];
 
 /** Explorer's Win98 menu bar. */

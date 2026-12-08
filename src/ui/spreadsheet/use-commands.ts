@@ -1,17 +1,17 @@
 import { useMemo } from 'react';
 import { download } from '../download';
-import { type Selection } from '../panel';
+import type { Selection } from '../panel';
 import { sharedViewHash } from '../share-link';
 import { SHEETS, columnIndex, cellText, filterSheet, columnValues, sheetCsv, MIN_COLUMN_WIDTH, autoFitWidth, rangeTsv, rangeHtml, findMatches, GRAND, listRows, type CellLink, type SheetRow, type SheetId, type ColumnFilter, type ListFilters, type FindOptions, type Subtotals } from './data';
-import { type ListEntry } from './dialogs';
+import type { ListEntry } from './dialogs';
 import { NO_RANGE, type SheetState, type TabId } from './layout';
 import { measureText } from './metrics';
-import { type PivotOptions } from './pivot';
+import type { PivotOptions } from './pivot';
 import { rectsRows, copyBlock, parseReference } from './select';
-import { type Popups } from './use-popups';
-import { type GridSelection } from './use-selection';
-import { type SheetView } from './use-sheet-view';
-import { type Workbook, type WorkbookActions } from './use-workbook';
+import type { Popups } from './use-popups';
+import type { GridSelection } from './use-selection';
+import type { SheetView } from './use-sheet-view';
+import type { Workbook, WorkbookActions } from './use-workbook';
 import { zip, xlsxFiles } from './xlsx';
 
 /** What the menus, keys and toolbar do to the sheet: sort, filter, copy, export, columns, rows, Go To and Find. */
@@ -200,6 +200,7 @@ export function useCommands({ actions, workbook, popups, view, selection }: { ac
     setActive({ row: -1, col: target });
     setDropdown((current) => current?.col === target ? null : { col: target, anchor });
   };
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the entries' actions are only run on click, with the current state.
   const dropdownEntries = useMemo((): ListEntry[] => {
     if (!dropdown) return [];
     const column = columns[dropdown.col]!;
@@ -217,7 +218,7 @@ export function useCommands({ actions, workbook, popups, view, selection }: { ac
         { key: 'nonBlanks', label: '(NonBlanks)', run: () => setColumnFilter(dropdown.col, { kind: 'nonBlanks' }) },
       ] : []),
     ];
-  }, [dropdown, sheet, searched, filters]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [dropdown, sheet, searched, filters]);
   const dropdownSelected = (() => {
     const filter = dropdown && filters[columns[dropdown.col]!.id];
     return !filter ? 'all' : filter.kind === 'values' ? '' : filter.kind === 'value' ? `value:${filter.value}` : filter.kind;
@@ -242,10 +243,11 @@ export function useCommands({ actions, workbook, popups, view, selection }: { ac
     const target = cellMenu && all.find((r) => r.key === cellMenu.key);
     return target ? `${columns[cellMenu.col]!.label} ${sheetId === 'locations' ? 'in' : 'of'} ${target.name}` : '';
   })();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: followLink is only run on click.
   const cellMenuEntries = useMemo((): ListEntry[] => {
     const entries = cellMenu ? all.find((r) => r.key === cellMenu.key)?.menus[cellMenu.col] ?? [] : [];
     return entries.map((entry, i) => ({ key: `${i}`, label: entry.label, run: () => followLink(entry.link) }));
-  }, [cellMenu, all]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [cellMenu, all]);
 
   return {
     followLink, toggleGroup, openRow, showRowOnMap, applySort, setColumnFilter, showAll, setSearch,

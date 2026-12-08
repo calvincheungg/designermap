@@ -70,6 +70,7 @@ export enum ProductTag {
   Leather = 'leather',
   Bags = 'bags',
   Jewelry = 'jewelry',
+  Watches = 'watches',
   Eyewear = 'eyewear',
   Luggage = 'luggage',
   Textiles = 'textiles',

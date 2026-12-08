@@ -24,15 +24,15 @@ import { Tabs } from './tabs';
 
 /** Saved searches: a name and the share-link hash of its filters and year (share-link.ts). */
 export interface SavedSearch { name: string; hash: string }
-export const SAVED_SEARCHES_KEY = 'designer-map:saved-searches';
-export function readSavedSearches(): SavedSearch[] {
+const SAVED_SEARCHES_KEY = 'designer-map:saved-searches';
+function readSavedSearches(): SavedSearch[] {
   const value = readJson(SAVED_SEARCHES_KEY);
   return (Array.isArray(value) ? value : []).filter((item): item is SavedSearch =>
     !!item && typeof item === 'object' && typeof (item as SavedSearch).name === 'string' && (item as SavedSearch).name.trim() !== ''
     && typeof (item as SavedSearch).hash === 'string');
 }
 /** Add or replace a search by name (names ignore case), keeping the list in name order. */
-export function saveSearch(list: readonly SavedSearch[], search: SavedSearch): SavedSearch[] {
+function saveSearch(list: readonly SavedSearch[], search: SavedSearch): SavedSearch[] {
   const name = search.name.trim();
   return [...list.filter((item) => collator.compare(item.name, name) !== 0), { name, hash: search.hash }].sort((a, b) => collator.compare(a.name, b.name));
 }

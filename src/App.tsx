@@ -9,7 +9,7 @@ import { StartIcon } from './ui/start-icons';
 import { StartMenu } from './ui/start-menu';
 import { PanelContent, type Place, type Selection } from './ui/panel';
 import { PropertiesWindow, WINDOW_PLACES, type WindowRect } from './ui/side-panel';
-import { awardItem, FIND_BRANDS, closeWindow, focusWindow, initialDesk, isAward, isPlace, isTool, isSelectionItem, HELP, RUN, SETTINGS, MY_COMPUTER, NOTEPAD, minimizeWindow, toggleMaximized as toggleWindowMaximized, anchorWindow, openItem, openItemAt, retainItems, sameItem, toggleTask, windowFor, windowType, closeWindows, minimizeWindows, restoreWindows, type Desk, type Item } from './ui/desktop';
+import { awardItem, FIND_BRANDS, closeWindow, focusWindow, initialDesk, isAward, isPlace, isTool, isSelectionItem, HELP, RUN, SETTINGS, MY_COMPUTER, NOTEPAD, TIPS, TIPS_AT_STARTUP_KEY, minimizeWindow, toggleMaximized as toggleWindowMaximized, anchorWindow, openItem, openItemAt, retainItems, sameItem, toggleTask, windowFor, windowType, closeWindows, minimizeWindows, restoreWindows, type Desk, type Item } from './ui/desktop';
 import { TaskGroup, type Task } from './ui/taskbar';
 import { YearTray } from './ui/year-tray';
 import { HelpContent, MissingReportContent, RecycleBinContent } from './ui/tool-windows';
@@ -24,13 +24,12 @@ import { MAP_RECT_KEY, MapWindowFrame } from './ui/map-window';
 import { TaskSwitcher, useTaskSwitcher, type SwitchTarget } from './ui/task-switcher';
 import { desktopShortcuts, image, MAP_ICON, minimumSize, preferredSize, TITLE_ICONS, windowClass, windowIcon, windowTitle } from './ui/desk-windows';
 import { preloadWindows, whenIdle } from './ui/lazy-window';
-import { MyComputerWindow, NotepadWindow, SpreadsheetWindow, StatisticsWindow } from './ui/lazy-windows';
+import { MyComputerWindow, NotepadWindow, SpreadsheetWindow, StatisticsWindow, TipsWindow } from './ui/lazy-windows';
 import { maxYear, minYear, placeRunItems, searchItems, yearRunItems } from './ui/search-items';
 import { readSession, writeSessionState } from './ui/session';
 import { readFullScreen } from './ui/spreadsheet/layout-key';
 import { StartMenuItems } from './ui/start-menu-items';
-import { clearSettings, readText, useSwitch, writeSetting } from './ui/storage';
-import { loadNotes } from './ui/use-notes';
+import { clearSettings, readSetting, readText, useSwitch, writeSetting } from './ui/storage';
 import { useSettings, useSyncSettings } from './ui/use-settings';
 import { readSharedView, sharedViewHash } from './ui/share-link';
 
@@ -68,7 +67,8 @@ export function App() {
   /** Map locations whose whole grid is open. */
   const [openCities, setOpenCities] = useState<ReadonlySet<string>>(new Set());
   const [connectionFilter, setConnectionFilter] = useState<ConnectionFilter>(session?.connectionFilter ?? 'all');
-  const [desk, setDesk] = useState<Desk>(() => session?.desk ?? initialDesk());
+  // A fresh visit opens Tip of the Day, unless its "Show tips at startup" box was cleared.
+  const [desk, setDesk] = useState<Desk>(() => session?.desk ?? (readSetting(TIPS_AT_STARTUP_KEY, (stored) => stored !== 'off', true) ? openItem(initialDesk(), TIPS) : initialDesk()));
   const [recent, setRecent] = useState<readonly RecentItem[]>(readRecent);
   const [favorites, setFavorites] = useState<readonly Favorite[]>(readFavorites);
   useEffect(() => saveFavorites(favorites), [favorites]);
@@ -245,9 +245,10 @@ export function App() {
   }, []);
   // Start ▸ Documents: whatever brand, designer, group or place window is brought to the front.
   const activeItem = windowFor(desk, desk.active)?.item;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-run only when a different item comes to the front, not when its window object is rebuilt.
   useEffect(() => {
     if (activeItem && !isTool(activeItem) && !isAward(activeItem)) setRecent((list) => addRecent(list, activeItem));
-  }, [activeItem?.kind, activeItem?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [activeItem?.kind, activeItem?.id]);
   useEffect(() => saveRecent(recent), [recent]);
   // Reset View: once the cleared selection reaches the graph, close open cities and show the whole map.
   useLayoutEffect(() => {
@@ -423,6 +424,7 @@ export function App() {
   // Keyboard shortcuts: Alt+Tab switches windows (task-switcher.tsx), Alt+F4 closes the active one, F1 opens Help, F3 Find Brands.
   const recency = useRef<string[]>([]);
   const touch = (key: string) => { recency.current = [key, ...recency.current.filter((k) => k !== key)]; };
+  // biome-ignore lint/correctness/useExhaustiveDependencies: touch only writes a ref.
   useEffect(() => { if (desk.active) touch(desk.active); }, [desk.active]);
   const switchTargets = (): SwitchTarget[] => {
     const rank = (key: string) => { const i = recency.current.indexOf(key); return i < 0 ? Infinity : i; };
@@ -455,8 +457,9 @@ export function App() {
     return () => window.removeEventListener('keydown', listener);
   }, []);
 
-  // Once the map is up, fetch the rest so windows and descriptions open at once.
-  useEffect(() => whenIdle(() => { void preloadWindows(); void loadNotes().catch(() => {}); }), []);
+  // Once the map is up, fetch the windows so they open at once. Descriptions
+  // download per shard, when a Properties window first needs one (use-notes.ts).
+  useEffect(() => whenIdle(() => { void preloadWindows(); }), []);
 
   const mapHidden = mapWindow.state !== 'open';
   const icons = desktopShortcuts(openMap, (item) => changeDesk((d) => openItem(d, item)));
@@ -516,6 +519,7 @@ export function App() {
             showLines={showLines} onShowLines={setShowLines} showCollaborations={showCollaborations} onShowCollaborations={setShowCollaborations}
             connectionFilter={connectionFilter} onConnectionFilter={setConnectionFilter} onSelect={select} onShowOnMap={revealOnMap}
             onShowBrands={showBrandsOnMap} onCopyLink={() => void copyLink(null)} />
+          : w.item.id === 'tips' ? <TipsWindow onSelect={select} onClose={() => closeKeys([w.key])} />
           : w.item.id === 'notepad' ? <NotepadWindow clock={clock} fontSize={notepadFontSize} onFontSize={setNotepadFontSize} onClose={() => closeKeys([w.key])} onHelp={() => openTool(HELP)} />
           : <MissingReportContent onSelect={select} />
         : <PanelContent key={`${w.revision}:${filterKey}`} selection={w.item} year={visibleYear} onSelect={select} onTag={addTag} onOpenPlace={openPlace} onOpenAward={openAward} onShowOnMap={revealSelection}
@@ -550,7 +554,7 @@ export function App() {
       onClick={() => setMapWindow((w) => ({ ...w, state: w.state === 'open' ? 'minimized' : 'open' }))}>
       <img className="task-icon" src={MAP_ICON} alt="" width={16} height={16} draggable={false} /><span className="task-label">Explorer</span>
     </button>}
-    {([['Brands', 'brand'], ['Designers', 'designer'], ['Locations', 'place'], ['Awards', 'award'], ['Statistics', 'stats'], ['Spreadsheet', 'list'], ['Recycle Bin', 'recycle'], ["What's Missing", 'missing'], ['Settings', 'settings'], ['My Computer', 'computer'], ['Notepad', 'notepad'], ['Find Brands', 'filters'], ['Help', 'help'], ['Run', 'run']] as const).map(([label, type]) => <TaskGroup key={label} label={label} active={desk.active}
+    {([['Brands', 'brand'], ['Designers', 'designer'], ['Locations', 'place'], ['Awards', 'award'], ['Statistics', 'stats'], ['Spreadsheet', 'list'], ['Recycle Bin', 'recycle'], ["What's Missing", 'missing'], ['Settings', 'settings'], ['My Computer', 'computer'], ['Notepad', 'notepad'], ['Find Brands', 'filters'], ['Help', 'help'], ['Tip of the Day', 'tips'], ['Run', 'run']] as const).map(([label, type]) => <TaskGroup key={label} label={label} active={desk.active}
       onToggle={toggle} onShow={show} onClose={(key) => closeKeys([key])} windowActions={windowActions} groupActions={groupActions} tasks={desk.windows.filter((w) => windowType(w.item) === type)
         .map((w) => ({ key: w.key, title: windowTitle(w.item), minimized: w.minimized, controls: w.key }))} />)}<YearTray clock={clock} year={year} minYear={minYear} maxYear={maxYear} playing={playFrom !== null} onYear={setYear}
       onPlay={togglePlay} />

@@ -7,7 +7,7 @@ import type { House, LatLng } from '../types';
  * Geographic names for nearby-city clusters. These are label hints only:
  * every city keeps its own pin and grid, revealed as the map zooms in.
  */
-export const mapRegions = {
+const mapRegions = {
   'Bay Area': {
     anchor: 'Richmond',
     cities: ['Richmond'],
@@ -43,7 +43,7 @@ export const mapRegions = {
 } as const satisfies Record<string, { anchor: CityName; cities: readonly CityName[] }>;
 
 /** Main brands a city needs to keep its own pin; smaller cities join their country's. */
-export const MAJOR_CITY_BRANDS = 5;
+const MAJOR_CITY_BRANDS = 5;
 
 /** Count main brands across all years/filters, so a major city never flickers into a cluster. */
 export const isMajorCity = (brandCount: number): boolean => brandCount >= MAJOR_CITY_BRANDS;
@@ -107,7 +107,7 @@ export function mapHousePath(id: string): string[] {
   return path;
 }
 
-export const mapHouseRoot = (id: string): string => mapHousePath(id)[0] ?? id;
+const mapHouseRoot = (id: string): string => mapHousePath(id)[0] ?? id;
 export const mapLocationForHouse = (id: string): string => mapLocationForCity(mapCityOf(getHouse(mapHouseRoot(id))!));
 
 export function mapLocationCoordinates(location: string): LatLng {

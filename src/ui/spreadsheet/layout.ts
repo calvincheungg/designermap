@@ -32,7 +32,7 @@ export interface SheetState {
   collapsed: readonly string[];
   formats: Partial<Record<string, CellFormat>>;
 }
-export type SavedSheet = Pick<SheetState, 'sort' | 'widths' | 'hidden' | 'order'> & Partial<Pick<SheetState, 'freeze' | 'formats'>>;
+type SavedSheet = Pick<SheetState, 'sort' | 'widths' | 'hidden' | 'order'> & Partial<Pick<SheetState, 'freeze' | 'formats'>>;
 export const FIRST_COLUMN = { rows: 0, cols: 1 };
 /** A change that moves cells about ends any selection beyond the active cell. */
 export const NO_RANGE = { extent: null, areas: [], cursor: null } as const;
@@ -55,7 +55,7 @@ export interface StoredLayout {
   pivotOpen: boolean;
   pivot: PivotOptions;
 }
-export const DEFAULT_LAYOUT: StoredLayout = { sheet: 'brands', sheets: {}, tabColors: {}, hiddenTabs: [], zoom: 100, gridlines: true, formulaBar: true, autoFilter: true, greyEnded: true, fullScreen: false, pivotOpen: false, pivot: DEFAULT_PIVOT };
+const DEFAULT_LAYOUT: StoredLayout = { sheet: 'brands', sheets: {}, tabColors: {}, hiddenTabs: [], zoom: 100, gridlines: true, formulaBar: true, autoFilter: true, greyEnded: true, fullScreen: false, pivotOpen: false, pivot: DEFAULT_PIVOT };
 /** Read the saved layout, keeping only values that still fit the sheets (a renamed column is dropped, not an error). */
 export function readLayout(): StoredLayout {
   const saved = readJson(LAYOUT_KEY) as Record<string, unknown> | null | undefined;

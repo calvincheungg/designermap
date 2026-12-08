@@ -2,8 +2,8 @@ import { useMemo } from 'react';
 import { cellText, rangeStats } from './data';
 import { NO_RANGE, type Cell } from './layout';
 import { rectOf, inRects, rectsRows, rectsColumns, type Rect } from './select';
-import { type SheetView } from './use-sheet-view';
-import { type Workbook } from './use-workbook';
+import type { SheetView } from './use-sheet-view';
+import type { Workbook } from './use-workbook';
 
 /** The selected cells: an anchored range, Ctrl+clicked areas, and the active cell among them. */
 export function useSelection({ workbook, view }: { workbook: Workbook; view: SheetView }) {
@@ -18,10 +18,11 @@ export function useSelection({ workbook, view }: { workbook: Workbook; view: She
   const extent = state.extent && state.extent.row < shown.length && shownCols.includes(state.extent.col) ? state.extent : null;
   const extentPosition = extent ? shownCols.indexOf(extent.col) : anchorPosition;
   const current = rectOf(anchorRow, anchorPosition, extent?.row ?? anchorRow, extentPosition);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: current and clampRow derive from the listed state.
   const rects: readonly Rect[] = useMemo(() => [...state.areas.flatMap(({ from, to }) => {
     const p0 = shownCols.indexOf(from.col), p1 = shownCols.indexOf(to.col);
     return p0 < 0 || p1 < 0 ? [] : [rectOf(clampRow(from.row), p0, clampRow(to.row), p1)];
-  }), current], [state.areas, state.active, state.extent, shown, columnKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  }), current], [state.areas, state.active, state.extent, shown, columnKey]);
   const multi = rects.length > 1 || current.r0 !== current.r1 || current.p0 !== current.p1;
   const cursor = state.cursor && inRects(rects, state.cursor.row, shownCols.indexOf(state.cursor.col)) ? state.cursor : null;
   const row = cursor?.row ?? anchorRow;

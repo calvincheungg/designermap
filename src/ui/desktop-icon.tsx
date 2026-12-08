@@ -18,7 +18,7 @@ const ARRANGE_KEY = 'designer-map:desktop-arrange';
 export const iconPlaceKeys = () => [...storedKeys('designer-map:desktop-icon:'), ARRANGE_KEY];
 const TYPE_ORDER = { system: 0, program: 1 } as const;
 /** The icons in slot order: by type (keeping the given order within a type) or alphabetically. */
-export function arrangeIcons<T extends Pick<DesktopShortcut, 'label' | 'type'>>(icons: readonly T[], by: ArrangeBy): T[] {
+function arrangeIcons<T extends Pick<DesktopShortcut, 'label' | 'type'>>(icons: readonly T[], by: ArrangeBy): T[] {
   return by === 'name' ? [...icons].sort((a, b) => a.label.localeCompare(b.label))
     : [...icons].sort((a, b) => TYPE_ORDER[a.type ?? 'program'] - TYPE_ORDER[b.type ?? 'program']);
 }
@@ -89,6 +89,7 @@ export function DesktopIcons({ icons: given, desktopActions = [] }: {
 
   // Rubber-band selection: a press on the bare desktop (the layer's parent) starts a dotted band.
   // Any other press outside the icons (a window, the map) deselects them, as in Win98.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: listeners are attached once and read the latest values through refs.
   useEffect(() => {
     const area = layer.current?.parentElement;
     if (!area) return;
@@ -129,7 +130,7 @@ export function DesktopIcons({ icons: given, desktopActions = [] }: {
     document.addEventListener('pointerdown', press, true);
     area.addEventListener('contextmenu', context);
     return () => { document.removeEventListener('pointerdown', press, true); area.removeEventListener('contextmenu', context); };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
   const selectedRef = useRef(selected);
   selectedRef.current = selected;
   const iconsRef = useRef(icons);

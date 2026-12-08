@@ -1,5 +1,5 @@
 import { byName, collator, fold } from '../../text';
-import { collaborations, collaborationsOf, CountryCode, countryNames, designers, getDesigner, getGroup, getHouse, groups, houses, housesInGroup, isBusinessLeadership, labelsOf, MarketPositioning, regionalHousesInGroup, tenuresAt } from '../../data';
+import { collaborations, collaborationsOf, type CountryCode, countryNames, designers, getDesigner, getGroup, getHouse, groups, houses, housesInGroup, isBusinessLeadership, labelsOf, MarketPositioning, regionalHousesInGroup, tenuresAt } from '../../data';
 import { cities, cityRegions, type CityName } from '../../data/cities';
 import type { Collaboration, Designer, House, Tenure } from '../../types';
 import { mapLocationForCity } from '../../graph/locations';
@@ -15,7 +15,7 @@ import type { Place } from '../panel';
 
 /** What a cell links to: a Properties window, a place window or an outside page. */
 export type CellLink = { kind: 'house' | 'designer' | 'group'; id: string } | { kind: 'place'; place: Place } | { kind: 'url'; href: string };
-export interface MenuEntry { label: string; link: CellLink }
+interface MenuEntry { label: string; link: CellLink }
 interface Column<T> {
   /** `width` is the column's default; a double-click on its border AutoFits it instead. */
   id: string; label: string; width: number; numeric?: boolean;
@@ -252,7 +252,7 @@ export type ColumnFilter =
 export type ListFilters = Partial<Record<string, ColumnFilter>>;
 
 /** Does one cell meet one Custom AutoFilter condition? Text matching ignores case and accents. */
-export function matchesCondition(values: readonly string[], { op, operand }: Condition, numeric = false): boolean {
+function matchesCondition(values: readonly string[], { op, operand }: Condition, numeric = false): boolean {
   const negative = op === 'notEquals' || op === 'notBeginsWith' || op === 'notEndsWith' || op === 'notContains';
   if (!values.length) return negative;
   const text = fold(values.join(', ')), wanted = fold(operand);
@@ -287,7 +287,7 @@ export function matchesColumnFilter(values: readonly string[], filter: Exclude<C
 }
 
 /** The cut-off value for a Top 10 filter, over every row of the sheet (ties are kept, as in Excel). */
-export function topThreshold(sheet: Sheet, col: number, filter: Extract<ColumnFilter, { kind: 'top' }>): number {
+function topThreshold(sheet: Sheet, col: number, filter: Extract<ColumnFilter, { kind: 'top' }>): number {
   const numbers = sheet.rows().flatMap((row) => row.cells[col]!.length ? [Number(row.cells[col]![0])] : []).filter(Number.isFinite)
     .sort((a, b) => filter.bottom ? a - b : b - a);
   if (!numbers.length) return filter.bottom ? -Infinity : Infinity;
@@ -381,7 +381,7 @@ export function sheetCsv(sheet: Sheet, rows: readonly SheetRow[], columns: reado
 /* ---------- Format ▸ Column ▸ AutoFit ---------- */
 
 /** Widest a double-click AutoFit makes a column. */
-export const AUTOFIT_MAX = 900;
+const AUTOFIT_MAX = 900;
 /** Narrowest a column can be dragged, like Excel's smallest readable width. */
 export const MIN_COLUMN_WIDTH = 24;
 /** Cell padding, grid line and the active cell's 2px border; field names also leave room for their AutoFilter arrow, and drop-down cells for theirs. */
@@ -406,11 +406,11 @@ export function autoFitWidth(sheet: Sheet, col: number, measure: (text: string, 
 /* ---------- buckets: what the Chart Wizard and PivotTable count by ---------- */
 
 /** One category of a column: its label, the AutoFilter that lists its rows, and how it sorts. */
-export interface Bucket { key: string; label: string; filter: ColumnFilter; order: number | string }
+interface Bucket { key: string; label: string; filter: ColumnFilter; order: number | string }
 export const BLANK_LABEL = '(blank)';
 const decadeOf = (value: string) => Math.floor(Number(value) / 10) * 10;
 /** A cell's buckets: each of its values, or each value's decade for a year column; a blank cell is "(blank)". */
-export function cellBuckets(column: ColumnInfo, values: readonly string[], decades: boolean): Bucket[] {
+function cellBuckets(column: ColumnInfo, values: readonly string[], decades: boolean): Bucket[] {
   if (!values.length) return [{ key: '\u0000blank', label: BLANK_LABEL, filter: { kind: 'blanks' }, order: Infinity }];
   return unique(values).map((value): Bucket => {
     if (decades && column.year && Number.isFinite(Number(value))) {
@@ -553,7 +553,7 @@ export function subtotalLines(sheet: Sheet, rows: readonly SheetRow[], { by, fn,
   return [...out, line(`Grand ${label}`, GRAND, rows, true)];
 }
 /** The subtotal lines left when groups are collapsed to their totals. */
-export function collapseLines(sheet: Sheet, lines: readonly SheetRow[], by: string, collapsed: readonly string[]): SheetRow[] {
+function collapseLines(sheet: Sheet, lines: readonly SheetRow[], by: string, collapsed: readonly string[]): SheetRow[] {
   if (!collapsed.length) return [...lines];
   const index = columnIndex(sheet, by), closed = new Set(collapsed);
   return lines.filter((row) => row.subtotal ? row.subtotal.grand || !closed.has(GRAND) : !closed.has(GRAND) && !closed.has(cellText(row, index) || BLANK_LABEL));

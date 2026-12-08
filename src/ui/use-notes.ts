@@ -1,20 +1,33 @@
 import { useEffect, useState } from 'react';
+import { loadNotesShard, type NotesShard } from '../data/notes';
+import { noteShard } from '../../scripts/note-shard.mjs';
 
-type Notes = typeof import('../data/notes').notes;
-let loaded: Notes | undefined;
-let pending: Promise<Notes> | undefined;
-/** Fetch the descriptions (see data/notes.ts). A failure is tried again next time. */
-export const loadNotes = (): Promise<Notes> => pending ??= import('../data/notes').then((m) => loaded = m.notes, (error: unknown) => { pending = undefined; throw error; });
+const loaded = new Map<number, NotesShard>();
+const pending = new Map<number, Promise<NotesShard>>();
+
+/** Fetch the descriptions download that holds `id` (see data/notes.ts). A failure is tried again next time. */
+function loadNotes(id: string): Promise<NotesShard> {
+  const shard = noteShard(id);
+  let request = pending.get(shard);
+  if (!request) {
+    request = loadNotesShard(shard).then(
+      (notes) => { loaded.set(shard, notes); return notes; },
+      (error: unknown) => { pending.delete(shard); throw error; });
+    pending.set(shard, request);
+  }
+  return request;
+}
 
 /** A brand's or designer's description: on its record in development, downloaded separately in production. */
-export function useNotes(kind: keyof Notes, id: string, onRecord: string | undefined): string | undefined {
+export function useNotes(kind: keyof NotesShard, id: string, onRecord: string | undefined): string | undefined {
   const [, redraw] = useState(0);
-  const waiting = onRecord === undefined && !loaded;
+  const shard = loaded.get(noteShard(id));
+  const waiting = onRecord === undefined && !shard;
   useEffect(() => {
     if (!waiting) return;
     let open = true;
-    loadNotes().then(() => { if (open) redraw((n) => n + 1); }, () => { /* no description this time */ });
+    loadNotes(id).then(() => { if (open) redraw((n) => n + 1); }, () => { /* no description this time */ });
     return () => { open = false; };
-  }, [waiting]);
-  return onRecord ?? (loaded && Object.hasOwn(loaded[kind], id) ? loaded[kind][id] : undefined);
+  }, [waiting, id]);
+  return onRecord ?? (shard && Object.hasOwn(shard[kind], id) ? shard[kind][id] : undefined);
 }

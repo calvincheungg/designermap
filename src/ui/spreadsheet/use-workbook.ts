@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { type Actions, type Selection } from '../panel';
+import type { Actions, Selection } from '../panel';
 import { LAYOUT_KEY } from './layout-key';
 import { readSessionJson, writeJson, writeSession } from '../storage';
 import { SHEETS, getSheet, listRows, type SheetRow, type SheetId, type Sheet } from './data';
 import { initialStates, readLayout, type SheetState, type TabId, type StoredLayout } from './layout';
-import { type PivotOptions } from './pivot';
+import type { PivotOptions } from './pivot';
 
 export interface WorkbookActions {
   onSelect: Actions['onSelect']; onOpenPlace: NonNullable<Actions['onOpenPlace']>;

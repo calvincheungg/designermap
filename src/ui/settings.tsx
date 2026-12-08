@@ -17,12 +17,12 @@ export const DESKTOP_COLORS = [['teal', 'Teal'], ['navy', 'Navy'], ['maroon', 'M
 export type DesktopColor = typeof DESKTOP_COLORS[number][0];
 export type CityView = 'window' | 'map';
 /** Win98 Display Properties-style font sizes, as multipliers of the normal 11–14px text. */
-export const TEXT_SIZES = [['normal', 'Normal', 1], ['large', 'Large', 1.25], ['extra-large', 'Extra large', 1.5]] as const;
+const TEXT_SIZES = [['normal', 'Normal', 1], ['large', 'Large', 1.25], ['extra-large', 'Extra large', 1.5]] as const;
 export type TextSize = typeof TEXT_SIZES[number][0];
 export const textScale = (size: TextSize) => TEXT_SIZES.find(([id]) => id === size)![2];
 export const isTextSize = (value: unknown): value is TextSize => TEXT_SIZES.some(([id]) => id === value);
 /** Mouse pointer sizes: the Win98 cursors drawn at 1x, 2x or 3x (style.css `data-cursor-size`). */
-export const CURSOR_SIZES = [['normal', 'Normal'], ['large', 'Large (2x)'], ['extra-large', 'Extra large (3x)']] as const;
+const CURSOR_SIZES = [['normal', 'Normal'], ['large', 'Large (2x)'], ['extra-large', 'Extra large (3x)']] as const;
 export type CursorSize = typeof CURSOR_SIZES[number][0];
 export const isCursorSize = (value: unknown): value is CursorSize => CURSOR_SIZES.some(([id]) => id === value);
 
@@ -30,7 +30,7 @@ export const isCursorSize = (value: unknown): value is CursorSize => CURSOR_SIZE
 export const NOTEPAD_KEY = 'designer-map:notepad';
 /** Notepad's font sizes in px (its Set Font… list and Settings ▸ Notepad); 16 by default. */
 export const NOTEPAD_FONT_SIZES = [12, 14, 16, 18, 20, 24, 28, 32] as const;
-export const DEFAULT_NOTEPAD_FONT_SIZE = 16;
+const DEFAULT_NOTEPAD_FONT_SIZE = 16;
 export const isNotepadFontSize = (value: unknown): value is number => NOTEPAD_FONT_SIZES.some((size) => size === value);
 
 export interface MapSettings {

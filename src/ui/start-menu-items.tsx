@@ -1,7 +1,7 @@
 import { filterCount, type HouseFilters } from '../data/tags';
 import type { ConnectionFilter } from '../graph/graph';
 import { FIND_ICON, HELP_ICON, LIST_VIEW_ICON, NOTEPAD_ICON, SETTINGS_ICON } from './desk-windows';
-import { awardItem, FIND_BRANDS, HELP, LIST_VIEW, MY_COMPUTER, NOTEPAD, RUN, SETTINGS, STATISTICS, tool, type Item } from './desktop';
+import { awardItem, FIND_BRANDS, HELP, LIST_VIEW, MY_COMPUTER, NOTEPAD, RUN, SETTINGS, STATISTICS, TIPS, tool, type Item } from './desktop';
 import { recentLabel, type RecentItem } from './recent';
 import { StartIcon } from './start-icons';
 import type { useSettings } from './use-settings';
@@ -65,6 +65,7 @@ export function StartMenuItems({ close, settings: { showLines, setShowLines, sho
     <button className="start-item start-command" id="find-brands" onClick={() => { close(); onOpen(FIND_BRANDS); }}><img className="start-icon" src={FIND_ICON} alt="" width={32} height={32} /><span className="start-label">Find Brands…{filterCount(filters) ? ` (${filterCount(filters)})` : ''}</span><span className="start-shortcut">F3</span></button>
     {filterCount(filters) > 0 && <button className="start-item start-command" id="clear-filters-start" onClick={() => { close(); onFilters({}); }}><StartIcon name="reset" /><span className="start-label">Clear filters</span></button>}
     <button className="start-item start-command" id="help" onClick={() => { close(); onOpen(HELP); }}><img className="start-icon" src={HELP_ICON} alt="" width={32} height={32} /><span className="start-label">Help</span></button>
+    <button className="start-item start-command" id="tip-of-the-day" onClick={() => { close(); onOpen(TIPS); }}><StartIcon name="tip" /><span className="start-label">Tip of the Day</span></button>
     <button className="start-item start-command" id="run" onClick={() => { close(); onOpen(RUN); }}><StartIcon name="run" /><span className="start-label">Run…</span></button>
     <hr className="start-separator" />
     <button className="start-item start-command" id="reset-view" onClick={() => { close(); onReset(); }}><StartIcon name="reset" /><span className="start-label">Reset View</span></button>

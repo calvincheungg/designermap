@@ -11,12 +11,14 @@ the existing graph engine owns the SVG and canvas inside its map host.
 ```bash
 npm run dev      # dev server on :5173
 npm run check    # tsc --noEmit
+npm run lint     # Biome lint (formatter off; data files skipped)
+npm run knip     # unused files, exports and dependencies
 npm test         # logos:prepare, then vitest: data validation + derived-query tests
 npm run build    # check + production build to dist/
 npm run logos:optimize # shrink oversized raster originals to <=512px when smaller; rebuild map assets
 ```
 
-Run `npm run check && npm test` before committing.
+Run `npm run check && npm run lint && npm test` before committing.
 
 ## Git & PRs
 
@@ -59,6 +61,7 @@ src/ui/share-link.ts  shareable view in the URL hash: #brand=…&year=…&<filte
 src/ui/spreadsheet/     Spreadsheet window: Excel 2000-style workbook (data.ts sheets, select.ts, xlsx.ts writer, grid.tsx, use-* hooks, dialogs, chart, pivot)
 src/ui/statistics.tsx  Statistics window (Start menu): filtered totals, tiers, countries, cities, top lists
 src/ui/year-chart.tsx  releases-per-year chart, columns or lines (Statistics and brand Properties)
+src/ui/tip-of-the-day.tsx Tip of the Day window (startup + Start menu); facts in tips.ts
 src/ui/settings.tsx   Settings window, in tabs: Map, Connections, Appearance, Accessibility, General (DEFAULT_SETTINGS)
 src/ui/explorer-menu.tsx Explorer's File / Edit / View / Go / Favorites / Help menu bar (favorites.ts, use-selection-history.ts)
 src/ui/award-window.tsx the Awards window: presenter tree (award-nodes.ts) beside an award's recipients
@@ -77,7 +80,7 @@ src/ui/dialog.tsx     shared modal Dialog and title-bar dragging
 src/ui/desk-windows.tsx window titles, icons, sizes and desktop shortcuts
 src/ui/use-settings.ts remembered Settings and their effect on the graph
 src/ui/lazy-window.tsx windows downloaded separately (lazy-windows.ts lists them)
-src/data/notes.ts     descriptions, filled in by production builds only (useNotes)
+src/data/notes.ts     descriptions, filled in by production builds only: 32 shards by id hash (useNotes, scripts/note-shard.mjs)
 src/App.tsx           interface state and synchronization with the graph API
 src/main.tsx          React root and startup data validation
 scripts/awards/       fashiondb.mjs: FashionDB award leads for matched designers (review only)
@@ -181,7 +184,7 @@ Key rules:
   at its origin; labels follow their root. Properties shows an Origin row;
   My Computer keeps current bases. Remembered as `designer-map:location-mode`.
 - US and Canadian cities need state/province metadata in `cityRegions` in
-  `cities.ts`. My Computer files US and Canadian brands in state / province folders from `cityRegions`; `formatCity` is not used for display.
+  `cities.ts`. My Computer files US and Canadian brands in state / province folders from `cityRegions`.
   Keep map labels and house location fields concise, without state/province.
   Keep plain city keys for coordinates, grouping and graph IDs. Validation
   checks regional coverage.
@@ -237,7 +240,10 @@ Key rules:
   metadata; preserve existing metadata, but no need to provide new source links.
   Production builds strip `sources` arrays from houses/designers/collaborations
   (`scripts/strip-sources.mjs`), so keep them plain string-literal arrays and
-  never read them at runtime. Browser data validation runs in dev only.
+  never read them at runtime. They also rewrite collaborations.ts as compact
+  tables (`scripts/compact-collaborations.mjs`): keep its records plain literals,
+  and never rely on a collaboration's source key at runtime, because built ids
+  are derived from content (`2019:pleasures+converse`). Browser data validation runs in dev only.
 - `parentGroup` is the *current* owner, not historical.
   `parentHouse` links a distinct label to its parent fashion house, independently
   of ownership, licences or founding. Each label keeps its own tags, city and
@@ -256,9 +262,27 @@ Key rules:
   Record those in sourced `regionalAffiliations` with the relevant territory,
   never as global `parentGroup` ownership. Group profiles display them separately.
 
+## Tip of the Day fun facts
+
+- Tips are a hand-picked list in `src/ui/tips.ts` (`tipFacts()`), not statistics
+  computed from the data. Tips link only to brand windows: every tip must link at
+  least one brand with `house(id)`, and every map brand it names (tested).
+  Designers are plain text via `designer(id)` (spelled as in designers.ts); places are plain strings.
+- When adding fun facts, search online for an interesting, well-documented story
+  (origin stories, how a signature product or logo came about, famous anecdotes)
+  rather than writing from memory. Prefer the brand's own history pages and
+  reputable press; check dates and names against two sources, and leave out or
+  soften ("was said to…") anecdotes that sources tell differently.
+- Keep each tip to one or two plain sentences, and check its founding year and
+  city agree with the house's data.
+
 ## Gotchas
 
 - TypeScript 7 and Vite 8; `lib` is ES2024 (for `Map.groupBy`).
+- App integration tests are split across `App*.test.tsx` so they run in parallel; their graph mock and
+  hooks live in `src/test/app-harness.tsx` (each file: `vi.mock('./graph/graph', …)` + `setupApp()`).
+- Built `dist/` leaves out original logos that have a thumbnail (`scripts/prune-logos.mjs`);
+  only SVGs and thumbnail-less logos are served from `logos/`.
 - Logo files must really be the format their extension says (JPEG XL saved as
   `.png` has slipped in before). `logos.test.ts` fails when a logo is missing or
   undecodable. Logo URLs are `encodeURIComponent`-encoded, so names like `99%is.jpg` work.

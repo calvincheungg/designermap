@@ -1355,7 +1355,7 @@ function quadraticLength(p0: { x: number; y: number }, p1: { x: number; y: numbe
   return length;
 }
 
-export { MANY_COLLABORATIONS_COLOUR, minesweeperColour } from './minesweeper';
+export {  minesweeperColour } from './minesweeper';
 
 function renderedRoute(edge: EdgeSingular) {
   try {

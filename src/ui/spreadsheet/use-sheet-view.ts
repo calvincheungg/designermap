@@ -1,8 +1,8 @@
 import { useLayoutEffect, useMemo, useState } from 'react';
 import { columnIndex, columnLetter, listRows, formatPainter } from './data';
-import { type Cell } from './layout';
+import type { Cell } from './layout';
 import { ROW_HEIGHT, ROW_HEADER_WIDTH, MAX_FROZEN } from './metrics';
-import { type Workbook } from './use-workbook';
+import type { Workbook } from './use-workbook';
 
 /** The current sheet as drawn: its columns, listed rows, frozen panes and scroll position. */
 export function useSheetView({ workbook }: { workbook: Workbook }) {
@@ -21,7 +21,7 @@ export function useSheetView({ workbook }: { workbook: Workbook }) {
   const shownCols = useMemo(() => order.filter((col) => !state.hidden.includes(columns[col]!.id)), [order, columns, state.hidden]);
   const columnKey = shownCols.join();
   const letterOf = (col: number) => columnLetter(order.indexOf(col));
-  const lefts = useMemo(() => shownCols.reduce<number[]>((list, col, p) => [...list, list[p]! + widths[col]!], [ROW_HEADER_WIDTH]), [shownCols, widths]);
+  const lefts = useMemo(() => shownCols.reduce<number[]>((list, col, p) => { list.push(list[p]! + widths[col]!); return list; }, [ROW_HEADER_WIDTH]), [shownCols, widths]);
   const sheetWidth = lefts[shownCols.length]!;
   // Frozen panes keep room for the rest of the sheet, however narrow the window (the first column always fits).
   const frozenCols = (() => {
@@ -38,6 +38,7 @@ export function useSheetView({ workbook }: { workbook: Workbook }) {
   const narrowed = filtered || search.trim() !== '';
   const frozenRows = Math.min(state.freeze.rows, shown.length, Math.max(0, Math.floor((viewport.height * MAX_FROZEN - headerHeight) / rowHeight)));
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the grid element is replaced when the formula bar toggles; grid is a ref.
   useLayoutEffect(() => {
     const element = grid.current;
     if (!element || typeof ResizeObserver === 'undefined') return;
@@ -47,6 +48,7 @@ export function useSheetView({ workbook }: { workbook: Workbook }) {
   }, [formulaBar]);
   const scrollTop = () => { if (grid.current) grid.current.scrollTop = 0; setViewport((current) => ({ ...current, top: 0 })); };
   // A new sheet opens at its top-left corner.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs when the sheet changes; grid is a ref.
   useLayoutEffect(() => { if (grid.current) grid.current.scrollLeft = 0; scrollTop(); }, [sheetId]);
 
   /** Scroll the grid just enough to show a cell past the frozen header rows, row numbers and frozen column. */

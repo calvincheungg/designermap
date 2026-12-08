@@ -148,7 +148,9 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
   its own window type ("Awards" on the taskbar, a trophy icon), not a map selection: it doesn't
   drive the map, Favorites or Start ▸ Documents, ignores year/tag filters, and survives a page
   refresh at the same node.
-  Clicking the brand's logo (top left) selects and frames it on the map (`onShowOnMap`).
+  The brand's logo (top left) is 120px square (96px below 480px wide) and shows the 256px
+  WebP thumbnail from `logo-assets.json` (`mapLogoUrl`), or the original for SVGs and logos
+  without one. Clicking it selects and frames the brand on the map (`onShowOnMap`).
   Each newly selected brand starts with these sections expanded. Collaboration descriptions are
   not displayed at all; do not generate descriptions for new collaborations.
   Do not display research/source links in the UI
@@ -190,7 +192,9 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
   `public/assets/start_logo.jpg`. Find sits in the taskbar beside Start
   (`.taskbar-search`, placeholder "Search"): its suggestions open upward and
   appear only once the user types (`SearchBox previewAll={false} dropUp`); city
-  windows' Find still lists every brand. The year slider and Play live in the
+  windows' Find still lists every brand. Every search box ranks with `matchingItems`
+  (`ui/listbox.tsx`): exact names (Run…), then word prefixes, then substrings, then, for
+  queries of 4+ letters, names one typo per word away (uFuzzy: "Balenciga", "Givency"). The year slider and Play live in the
   clock's pop-up (`ui/year-tray.tsx YearTray`); the clock shows the time and short date (long date in its tooltip; date hidden on phones), and a set year shows beside the
   time. Everything above the taskbar is the `.desktop-area`: desktop icons,
   the map window and every other window are siblings there, measured and kept
@@ -235,6 +239,16 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
   (other open cities stay) and frame them. Once all of them are open the button is Hide
   (`hideCities`; `openCities` in App comes from `onExpandChange`). View and Sort are shared by every
   place window and remembered as `designer-map:place-view` / `designer-map:place-sort`.
+  Places with at least `MIN_KNOWN_FOR_BRANDS` (10) main brands within the filters get a "Known for" row
+  between Find and the toolbar (`placeKnownFor`, memoized per filter state; `placeTraits` in `ui/place-traits.ts`,
+  kept out of stats-data.ts so the main bundle doesn't load research-log): the place's best trait in each tag group
+  (Category, Aesthetic, Collections, Product; never market tier), top three by score. A trait is a tag compared
+  against the main brands shown *elsewhere*: at least `MIN_TRAIT_LIFT` (1.5)× as common, in at least
+  `MIN_TRAIT_BRANDS` (2) brands, with `traitScore` ≥ `MIN_TRAIT_SCORE` (2), a z-score of log-odds smoothed toward
+  the overall share by a 10-brand prior so small places and broad tags don't win on chance or size. Each tag is a
+  toggle button with its multiplier ("Couture ×12", "only here"); its tooltip gives the shares. Latching one narrows
+  both sections to brands with that tag, combined with Find, and the status bar reads "N of M brands · Couture".
+  The row is one 22px line (`KNOWN_FOR_ROW` adds it to `cityWindowSize`). Places under 10, or with no trait, have no row.
   Details is a table (Name, Founded, Tier) whose headers also sort. Right-clicking
   a brand (icon or row) opens a `ContextMenu`: Open (Properties), Show on Map
   (selects and reveals it without opening Properties) and Open <city>/<country>
@@ -331,6 +345,15 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
     (Start menu, `import.meta.env.DEV` only) lists research gaps across all brands:
     no founder of any kind (`housesWithoutFounder`: person, brand, group or organization), likely missing origins (`missingOriginCandidates`), and no
     founding year, logo, website or Instagram.
+  - Tip of the Day (`desktop.ts TIPS`, tool type `tips`, `ui/tip-of-the-day.tsx`, light-bulb `StartIcon` "tip"): Win98's
+    "Did you know..." box, with the bulb in a grey strip beside a white panel, a "Show tips at startup" checkbox, Next Tip
+    and Close. Facts come from `tipFacts()` in `ui/tips.ts` (no React): a hand-picked list of fashion history fun facts
+    (the Dassler brothers' adidas / Puma split, the Birkin, the Swoosh…), not statistics from the data. Every tip links at
+    least one brand (tested), and only brand names are links, opening the brand's window; designers and places are plain text. It starts at a random tip each time and Next Tip walks the
+    list. All Tips swaps the single tip for every tip in one numbered, scrolling list with a Brand: search
+    box (`matchingItems` over each tip's linked brands and their aliases), keeping list order and each match's number in the full list;
+    One at a Time returns to the single tip. A fresh visit (no session restored) opens it unless `designer-map:tips-at-startup` is `off`; Start ▸ Tip of the Day
+    opens it any time.
   - Spreadsheet (`desktop.ts LIST_VIEW`, tool type `list`): an Excel 2000 workbook ("Designer Map.xls"),
     opened from the Start menu, its desktop icon or Quick Launch (
     icon `public/assets/excel.webp`, cropped from `excel.jpg`). The code is in `ui/spreadsheet/`: `data.ts` holds the sheets
@@ -438,7 +461,14 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
     Steadiness and Releases sort; no bar, so names have room; a row opens its yearly counts; remembered as
     `designer-map:stats-growth-span` / `-min` and `designer-map:stats-retailer-growth`), Talent
     incubators (people in an `Other` role who first led a house outside the family later), Brands founded by decade
-    and Where brands move (origin → current base). Collaboration sections each remember their own retailer checkbox.
+    Where brands move (origin → current base). Collaboration sections each remember their own retailer checkbox.
+    Superlatives (`SuperlativesSection`, `ui/stats-superlatives.tsx`; `superlatives` in stats-data.ts): for each tag, the city or country
+    (By) with at least Min. brands (5/10/20/50, default 10) where it is most common, ranked by `wilsonLower` (the low
+    end of the 95% Wilson interval) so a small place needs a clear lead; the winner needs `MIN_SUPERLATIVE_BRANDS` (3)
+    with the tag and `MIN_TRAIT_LIFT`× its share elsewhere. Tags picks Aesthetic ("Most Romantic city"), Category
+    (with Collections; "Top Couture city") or Product. Each winner is a raised Win98 card: title, place link, lift bar
+    with multiplier, share of its brands and the runner-up, and its three best-connected brands; highest lift first.
+    Remembered as `designer-map:stats-superlatives-by` / `-kind` / `-min`.
     Most diverse collaborators (`DiversitySection`, scoring in `ui/collab-diversity.ts`) ranks brands by how varied
     their distinct partners are in category, market position and country. Rank by Variety (chance two partners
     picked at random differ; multi-category partners split their weight) or Number reached; Overall averages the

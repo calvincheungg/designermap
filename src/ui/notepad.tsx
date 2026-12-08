@@ -12,7 +12,7 @@ const MENUS = ['File', 'Edit', 'Search', 'Help'] as const;
 type MenuName = (typeof MENUS)[number];
 
 /** Win98 Notepad's Time/Date (F5): short time, then short date. */
-export const timeDate = (now = new Date(), clock: ClockFormat = 'auto') =>
+const timeDate = (now = new Date(), clock: ClockFormat = 'auto') =>
   `${formatTime(now, clock)} ${now.toLocaleDateString([], { day: 'numeric', month: 'numeric', year: 'numeric' })}`;
 
 /**

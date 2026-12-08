@@ -19,7 +19,6 @@ export interface XlsxSheet {
   href: (link: CellLink) => string | undefined;
 }
 
-// eslint-disable-next-line no-control-regex
 const escape = (text: string) => text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f￾￿]/g, '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const argb = (color: string) => `FF${color.replace('#', '').toUpperCase()}`;

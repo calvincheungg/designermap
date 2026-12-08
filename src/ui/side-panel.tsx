@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
 import { readJson, writeJson, useSettingsCleared } from './storage';
 
-export const DEFAULT_PANEL_WIDTH = 400;
-export const MIN_PANEL_WIDTH = 260;
-export const MIN_PANEL_HEIGHT = 180;
+const DEFAULT_PANEL_WIDTH = 400;
+const MIN_PANEL_WIDTH = 260;
+const MIN_PANEL_HEIGHT = 180;
 const MIN_SIZE: Size = { width: MIN_PANEL_WIDTH, height: MIN_PANEL_HEIGHT };
 const MARGIN = 12;
 /** Space kept below a fold heading so its section's top border shows. */

@@ -1,6 +1,14 @@
 /**
- * Brand and designer descriptions, by id. Empty in development and tests, where
- * `notes` stay on the records. Production builds move them here, into their own
- * download (scripts/split-notes.mjs), since only Properties shows them.
+ * Brand and designer descriptions, by id. In development and tests `notes`
+ * stay on the records and this loads nothing. Production builds move them out
+ * of the data modules into NOTE_SHARDS small downloads (scripts/split-notes.mjs),
+ * so opening one Properties window fetches only the shard holding its id
+ * (scripts/note-shard.mjs).
  */
-export const notes: { houses: Readonly<Record<string, string>>; designers: Readonly<Record<string, string>> } = { houses: {}, designers: {} };
+export interface NotesShard {
+  houses: Readonly<Record<string, string>>;
+  designers: Readonly<Record<string, string>>;
+}
+
+/** Production builds replace this module with one whose loader downloads the shard. */
+export const loadNotesShard = (_shard: number): Promise<NotesShard> => Promise.resolve({ houses: {}, designers: {} });

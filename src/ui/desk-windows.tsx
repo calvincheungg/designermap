@@ -1,7 +1,7 @@
 import type { House } from '../types';
 import { getHouse } from '../data';
 import { awardNodeName } from './award-nodes';
-import { BrandIcon, cityWindowSize, placeTileCount, placeTitle } from './city-window';
+import { BrandIcon, cityWindowSize, placeKnownFor, placeTileCount, placeTitle } from './city-window';
 import { FIND_BRANDS, isAward, isPlace, isTool, LIST_VIEW, MY_COMPUTER, NOTEPAD, SETTINGS, STATISTICS, tool, type Item } from './desktop';
 import { panelTitle } from './panel';
 import { StartIcon } from './start-icons';
@@ -14,7 +14,7 @@ import { FOLDER_ICON, MY_COMPUTER_ICON } from './window-icons';
 const scaleSize = (size: { width: number; height: number }, scale: number) => scale === 1 ? size
   : { width: Math.round(size.width * scale), height: Math.round(size.height * scale) };
 /** Tool windows' opening sizes: Statistics is wider than Properties so its bar tables have room. */
-const TOOL_SIZES = { stats: { width: 560, height: 640 }, recycle: { width: 380, height: 480 }, missing: { width: 420, height: 560 }, help: { width: 440, height: 560 }, run: { width: 400, height: 240 }, list: { width: 820, height: 560 }, settings: { width: 430, height: 500 }, computer: { width: 520, height: 440 }, notepad: { width: 460, height: 380 }, filters: { width: 500, height: 620 } } as const;
+const TOOL_SIZES = { stats: { width: 560, height: 640 }, recycle: { width: 380, height: 480 }, missing: { width: 420, height: 560 }, help: { width: 440, height: 560 }, run: { width: 400, height: 240 }, list: { width: 820, height: 560 }, settings: { width: 430, height: 500 }, computer: { width: 520, height: 440 }, notepad: { width: 460, height: 380 }, filters: { width: 500, height: 620 }, tips: { width: 500, height: 380 } } as const;
 /** The Awards window: the presenter tree beside a recipients table (Year, Designer, Brand). */
 const AWARD_SIZE = { width: 780, height: 520 };
 /** Run is a small dialog-like window, so it may be smaller than the Properties minimum. */
@@ -44,7 +44,7 @@ const LIST_MIN_SIZE = { width: 360, height: 260 };
 const MAP_ICON_KEY = 'designer-map:desktop-icon:explorer';
 
 /** Place windows are titled with the city or country, like an Explorer folder; others as Properties. */
-const TOOL_TITLES = { stats: 'Statistics', recycle: 'Recycle Bin', missing: "What's Missing", help: 'Help', run: 'Run', list: 'Spreadsheet - Designer Map.xls', settings: 'Settings', computer: 'My Computer', notepad: 'Untitled - Notepad', filters: 'Find Brands' } as const;
+const TOOL_TITLES = { stats: 'Statistics', recycle: 'Recycle Bin', missing: "What's Missing", help: 'Help', run: 'Run', list: 'Spreadsheet - Designer Map.xls', settings: 'Settings', computer: 'My Computer', notepad: 'Untitled - Notepad', filters: 'Find Brands', tips: 'Tip of the Day' } as const;
 export const image = (src: string, size: number, className?: string) => <img className={className} src={src} alt="" width={size} height={size} draggable={false} />;
 /** A window's icon (Alt+Tab, title bars): the brand's logo, or a Win98 icon for its kind. */
 export function windowIcon(item: Item, size: number) {
@@ -64,6 +64,7 @@ export function windowIcon(item: Item, size: number) {
     case 'notepad': return image(NOTEPAD_ICON, size);
     case 'missing': return <StartIcon name="folder" size={size} />;
     case 'filters': return image(FIND_ICON, size);
+    case 'tips': return <StartIcon name="tip" size={size} />;
   }
 }
 /** Tool windows with their own 16px title-bar icon. */
@@ -89,7 +90,7 @@ export function desktopShortcuts(openMap: () => void, open: (item: Item) => void
 /** What window sizes depend on: the brands shown (place windows and the Recycle Bin fit their icons) and the text size. */
 interface Shown { visibleHouses: readonly House[]; visibleIds: ReadonlySet<string>; year: number; scale: number }
 export function preferredSize(item: Item, { visibleHouses, visibleIds, year, scale }: Shown) {
-  if (isPlace(item)) return scaleSize(cityWindowSize(placeTileCount(item, visibleIds)), scale);
+  if (isPlace(item)) return scaleSize(cityWindowSize(placeTileCount(item, visibleIds), placeKnownFor(item, visibleIds).length > 0), scale);
   if (isAward(item)) return AWARD_SIZE;
   if (!isTool(item)) return undefined;
   return item.id === 'recycle' ? scaleSize(recycleBinSize(endedBrands(visibleHouses, year).length), scale) : TOOL_SIZES[item.id];

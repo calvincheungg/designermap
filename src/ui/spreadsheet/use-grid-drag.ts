@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
-import { type Cell } from './layout';
+import type { Cell } from './layout';
 import { ROW_HEADER_WIDTH, MAC, adds } from './metrics';
-import { type Commands } from './use-commands';
-import { type GridSelection } from './use-selection';
-import { type SheetView } from './use-sheet-view';
-import { type Workbook } from './use-workbook';
+import type { Commands } from './use-commands';
+import type { GridSelection } from './use-selection';
+import type { SheetView } from './use-sheet-view';
+import type { Workbook } from './use-workbook';
 
 /** Mouse dragging in the grid: selecting (with edge scrolling), moving columns and resizing them. */
 export function useGridDrag({ workbook, view, selection, commands }: { workbook: Workbook; view: SheetView; selection: GridSelection; commands: Commands }) {

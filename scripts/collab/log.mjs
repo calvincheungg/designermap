@@ -35,7 +35,7 @@ for (const pair of pairs) {
     entry.push(`  ${id}: { date: '${date}', complete: true, lastPage: ${result[1]}, oldestYear: ${result[2]} },`);
   }
   let at = lines.findIndex((line, i) => {
-    const key = i > start && line.match(/^  (\w+):/);
+    const key = i > start && line.match(/^ {2}(\w+):/);
     return (key && key[1].toLowerCase() > id.toLowerCase()) || (i > start && line.startsWith('}'));
   });
   while (lines[at - 1].trim().startsWith('//')) at--;
