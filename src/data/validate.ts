@@ -109,8 +109,8 @@ export function validateData(): string[] {
     if (!marketPositionings.includes(h.tags.marketPositioning)) {
       problems.push(`${h.id}: choose a valid market positioning`);
     }
-    if (h.tags.aesthetic.length < 1 || h.tags.aesthetic.length > 3) {
-      problems.push(`${h.id}: choose 1–3 main aesthetics`);
+    if (h.tags.aesthetic.length < 1 || new Set(h.tags.aesthetic).size !== h.tags.aesthetic.length) {
+      problems.push(`${h.id}: choose at least one aesthetic, without repeats`);
     }
     const coutureOnly = h.tags.collections.includes(CollectionTag.Couture);
     if (h.tags.product.length < (coutureOnly ? 0 : 1) || h.tags.product.length > 4) {

@@ -16,7 +16,7 @@ describe('Tip of the Day facts', () => {
   });
   it('links every brand from the map that a tip names', () => {
     // Words that are also a profile's name but mean something else in a tip.
-    const notNames: Record<string, readonly string[]> = { 'new-look': ['newLook'], 'westwood-obe': ['palace'], 'paul-frank-name': ['julius'], 'burton-bulgari': ['burton'], 'safety-pin-dress': ['hurley'], mondrian: ['piet'], 'liberty-warships': ['tudor'] };
+    const notNames: Record<string, readonly string[]> = { 'new-look': ['newLook'], 'westwood-obe': ['palace'], 'paul-frank-name': ['julius'], 'burton-bulgari': ['burton'], 'safety-pin-dress': ['hurley'], mondrian: ['piet'], 'liberty-warships': ['tudor'], 'snow-peak': ['sanjo'], 'hope-diamond-mail': ['hope'], 'wrap-dress': ['chanel'], 'js-wings': ['forum'] };
     // Designers are plain text: a designer's full name (Raf Simons, Ralph Lauren) means the person, not their brand.
     const people = designers.map((person) => person.name).sort((a, b) => b.length - a.length);
     const names = houses.filter((item) => item.name.length >= 4)

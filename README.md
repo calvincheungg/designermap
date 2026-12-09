@@ -46,8 +46,8 @@ maisonMargiela: {
 },
 ```
 
-Tags use enums from `src/data/tags.ts` for autocomplete. Choose 1–3 main
-aesthetics and 1–4 primary product specialties. Menswear and Womenswear belong
+Tags use enums from `src/data/tags.ts` for autocomplete. Choose the aesthetics
+central to the brand (no fixed maximum; definitions in `docs/brand-research.md`) and 1–4 primary product specialties. Menswear and Womenswear belong
 in `collections`; unisex ranges can match both. `DesignerLed` describes creative
 identity, not ownership independence. Market positioning follows the main
 commercial brand; a luxury subline can occupy a different tier.

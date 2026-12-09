@@ -54,6 +54,8 @@ export const collabSearches = {
   adieu: { date: '2026-11-20', complete: true, lastPage: 1, oldestYear: 2014 },
   // No /brands/ archive; crawled /tags/adish.
   adish: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2017 },
+  adolfoDominguez: { date: '2026-12-08', complete: true, noArchive: true },
+  adrianaDegreas: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/adsum.
   adsum: { date: '2026-11-26', complete: true, lastPage: 4, oldestYear: 2017 },
   // No /brands/ archive; crawled /tags/advisory-board-crystals.
@@ -69,25 +71,31 @@ export const collabSearches = {
   // No /brands/ archive; crawled /tags/afield-out.
   afieldOut: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2019 },
   afVandevorst: { date: '2026-11-25', complete: true, noArchive: true },
+  agathaRuizDeLaPrada: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/agent-provocateur.
   agentProvocateur: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2011 },
   // No /brands/ archive; crawled /tags/agi-and-sam.
   agiAndSam: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2015 },
+  // No /brands/ archive; crawled /tags/ag-jeans.
+  agJeans: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2022 },
   agnesB: { date: '2026-12-01', complete: true, lastPage: 3, oldestYear: 2008 },
   // No /brands/ archive; crawled /tags/agolde.
   agolde: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2024 },
   agris: { date: '2026-12-02', complete: true, noArchive: true },
   aguaBendita: { date: '2026-12-07', complete: true, noArchive: true },
+  aguaDeCoco: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/ahluwalia.
   ahluwalia: { date: '2026-11-30', complete: true, lastPage: 4, oldestYear: 2019 },
   aimeLeonDore: { date: '2026-11-24', complete: true, lastPage: 18, oldestYear: 2014 },
   airwalk: { date: '2026-11-19', complete: true, lastPage: 3, oldestYear: 2009 },
+  aje: { date: '2026-12-08', complete: true, noArchive: true },
   akikoaoki: { date: '2026-12-02', complete: true, noArchive: true },
   aKindOfGuise: { date: '2026-12-01', complete: true, lastPage: 9, oldestYear: 2011 },
   // No /brands/ archive; crawled /tags/a-la-garconne.
   aLaGarconne: { date: '2026-12-07', complete: true, lastPage: 1, oldestYear: 2016 },
   // No /brands/ archive; crawled /tags/alaia.
   alaia: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2024 },
+  alainpaul: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/alan-crocetti.
   alanCrocetti: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2022 },
   // No /brands/ archive; crawled /tags/a-lange-sohne.
@@ -101,11 +109,16 @@ export const collabSearches = {
   aldo: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2011 },
   alexanderMcQueen: { date: '2026-12-01', complete: true, lastPage: 21, oldestYear: 2007 },
   alexanderWang: { date: '2026-11-26', complete: true, lastPage: 19, oldestYear: 2009 },
+  alexandraMoura: { date: '2026-12-08', complete: true, noArchive: true },
+  alexandreBirman: { date: '2026-12-08', complete: true, noArchive: true },
+  // No /brands/ archive; crawled /tags/alexandre-herchcovitch.
+  alexandreHerchcovitch: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2012 },
   alexandreVauthier: { date: '2026-12-02', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/alexis-mabille.
   alexisMabille: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2007 },
   // No /brands/ archive; crawled /tags/alice-hollywood.
   aliceHollywood: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2026 },
+  aliceOlivia: { date: '2026-12-08', complete: true, noArchive: true },
   alife: { date: '2026-11-18', complete: true, lastPage: 20, oldestYear: 2007 },
   // No /brands/ archive; crawled /tags/allbirds.
   allbirds: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2019 },
@@ -128,6 +141,7 @@ export const collabSearches = {
   altitudeSports: { date: '2026-12-02', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/altra.
   altra: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2020 },
+  altuzarra: { date: '2026-12-08', complete: true, noArchive: true },
   alyx: { date: '2026-11-24', complete: true, lastPage: 13, oldestYear: 2016 },
   // /brands/ pages redirect; crawled /tags/a-ma-maniere.
   aMaManiere: { date: '2026-11-20', complete: true, lastPage: 13, oldestYear: 2014 },
@@ -141,23 +155,29 @@ export const collabSearches = {
   // No /brands/ archive; crawled /tags/ami.
   amiParis: { date: '2026-11-29', complete: true, lastPage: 8, oldestYear: 2011 },
   amiri: { date: '2026-11-30', complete: true, lastPage: 3, oldestYear: 2017 },
+  amirSlama: { date: '2026-12-08', complete: true, noArchive: true },
   amitAggarwal: { date: '2026-12-02', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/amomento.
   amomento: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2025 },
   anamikaKhanna: { date: '2026-12-07', complete: true, noArchive: true },
   anatomica: { date: '2026-12-01', complete: true, noArchive: true },
+  and1: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2015 },
   andersenAndersen: { date: '2026-12-02', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/andersson-bell.
   anderssonBell: { date: '2026-11-25', complete: true, lastPage: 2, oldestYear: 2020 },
   andreadamo: { date: '2026-12-02', complete: true, noArchive: true },
+  andreaIyamah: { date: '2026-12-08', complete: true, noArchive: true },
   andWander: { date: '2026-11-25', complete: true, lastPage: 6, oldestYear: 2016 },
   // No /brands/ archive; crawled /tags/angel-chen.
   angelChen: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2020 },
   animale: { date: '2026-12-07', complete: true, noArchive: true },
+  anineBing: { date: '2026-12-08', complete: true, noArchive: true },
   anitaDongre: { date: '2026-12-07', complete: true, noArchive: true },
   annaSui: { date: '2026-11-25', complete: true, lastPage: 1, oldestYear: 2010 },
   annDemeulemeester: { date: '2026-11-25', complete: true, lastPage: 7, oldestYear: 2009 },
+  anneBarge: { date: '2026-12-08', complete: true, noArchive: true },
   anneFontaine: { date: '2026-12-02', complete: true, noArchive: true },
+  anneKlein: { date: '2026-12-08', complete: true, noArchive: true },
   annms: { date: '2026-12-02', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/anonymous-club.
   anonymousClub: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2021 },
@@ -165,6 +185,7 @@ export const collabSearches = {
   anotherAspect: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2021 },
   // No /brands/ archive; crawled /tags/anrealage.
   anrealage: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2017 },
+  anta: { date: '2026-12-08', complete: true, lastPage: 6, oldestYear: 2012 },
   // No /brands/ archive; crawled /tags/anthony-vaccarello.
   anthonyVaccarelloLabel: { date: '2026-12-02', complete: true, lastPage: 8, oldestYear: 2016 },
   anthropologie: { date: '2026-12-02', complete: true, noArchive: true },
@@ -173,6 +194,7 @@ export const collabSearches = {
   antiSocialSocialClub: { date: '2026-11-24', complete: true, lastPage: 18, oldestYear: 2015 },
   // No /brands/ archive; crawled /tags/antonia.
   antonia: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2016 },
+  antonioBernardo: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/antonioli.
   antonioli: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2016 },
   // No /brands/ archive; crawled /tags/antonio-marras.
@@ -208,6 +230,7 @@ export const collabSearches = {
   artfulDodger: { date: '2026-11-24', complete: true, lastPage: 1, oldestYear: 2008 },
   // No /brands/ archive; crawled /tags/artist-proof.
   artistProof: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2008 },
+  arturoCalle: { date: '2026-12-08', complete: true, noArchive: true },
   asai: { date: '2026-12-02', complete: true, noArchive: true },
   ashiStudio: { date: '2026-12-02', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/ashya.
@@ -242,7 +265,10 @@ export const collabSearches = {
   avnier: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2017 },
   avVattev: { date: '2026-12-02', complete: true, noArchive: true },
   awakeNy: { date: '2026-11-18', complete: true, lastPage: 18, oldestYear: 2014 },
+  // No /brands/ archive; crawled /tags/away.
+  away: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2018 },
   axelArigato: { date: '2026-11-30', complete: true, lastPage: 3, oldestYear: 2014 },
+  ayres: { date: '2026-12-08', complete: true, noArchive: true },
   azzaro: { date: '2026-12-06', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/babylon-la.
   babylonLa: { date: '2026-12-01', complete: true, lastPage: 6, oldestYear: 2015 },
@@ -276,6 +302,7 @@ export const collabSearches = {
   barragan: { date: '2026-12-07', complete: true, lastPage: 1, oldestYear: 2017 },
   baSh: { date: '2026-12-01', complete: true, noArchive: true },
   bather: { date: '2026-12-02', complete: true, noArchive: true },
+  bathu: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/batoner.
   batoner: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2025 },
   // No /brands/ archive; crawled /tags/battenwear.
@@ -320,6 +347,7 @@ export const collabSearches = {
   benDeLisi: { date: '2026-12-02', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/benetton.
   benetton: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2013 },
+  benitoFernandez: { date: '2026-12-08', complete: true, noArchive: true },
   benitoSantos: { date: '2026-12-07', complete: true, noArchive: true },
   bennyGoldLabel: { date: '2026-12-01', complete: true, lastPage: 11, oldestYear: 2007 },
   benSherman: { date: '2026-11-30', complete: true, lastPage: 2, oldestYear: 2008 },
@@ -409,6 +437,8 @@ export const collabSearches = {
   borisBidjanSaberi: { date: '2026-12-01', complete: true, lastPage: 6, oldestYear: 2010 },
   // No /brands/ archive; crawled /tags/born-x-raised.
   bornXRaised: { date: '2026-12-01', complete: true, lastPage: 7, oldestYear: 2013 },
+  // No /brands/ archive; crawled /tags/bosideng.
+  bosideng: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2014 },
   boss: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2013 },
   // No /brands/ archive; crawled /tags/both, plus the brand's own collaboration pages.
   bothParis: { date: '2026-11-24', complete: true, lastPage: 1, oldestYear: 2016 },
@@ -462,6 +492,7 @@ export const collabSearches = {
   butterGoods: { date: '2026-11-26', complete: true, lastPage: 5, oldestYear: 2011 },
   // No /brands/ archive; crawled /tags/buzz-ricksons.
   buzzRicksons: { date: '2026-11-25', complete: true, lastPage: 1, oldestYear: 2017 },
+  byblos: { date: '2026-12-08', complete: true, noArchive: true },
   byborre: { date: '2026-11-26', complete: true, lastPage: 4, oldestYear: 2014 },
   byWalid: { date: '2026-12-02', complete: true, noArchive: true },
   c2h4: { date: '2026-11-25', complete: true, lastPage: 5, oldestYear: 2016 },
@@ -487,9 +518,11 @@ export const collabSearches = {
   canoeClub: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2023 },
   // Crawled /tags/capsule; the generic tag is mostly unrelated capsule collections.
   capsule: { date: '2026-11-20', complete: true, lastPage: 4, oldestYear: 2009 },
+  cardon: { date: '2026-12-08', complete: true, noArchive: true },
   carhartt: { date: '2026-11-26', complete: true, lastPage: 28, oldestYear: 2007 },
   carharttWip: { date: '2026-11-24', complete: true, lastPage: 39, oldestYear: 2011 },
   carlaFernandez: { date: '2026-12-07', complete: true, noArchive: true },
+  carmenSteffens: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/carol-christian-poell.
   carolChristianPoell: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2011 },
   carolinaHerrera: { date: '2026-12-01', complete: true, noArchive: true },
@@ -511,7 +544,10 @@ export const collabSearches = {
   caselyHayford: { date: '2026-12-01', complete: true, lastPage: 4, oldestYear: 2009 },
   caseyCasey: { date: '2026-12-01', complete: true, noArchive: true },
   casio: { date: '2026-12-07', complete: true, lastPage: 48, oldestYear: 2007 },
+  // No /brands/ archive; crawled /tags/castaner.
+  castaner: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2009 },
   catherineWalker: { date: '2026-12-02', complete: true, noArchive: true },
+  cavalera: { date: '2026-12-08', complete: true, noArchive: true },
   cavEmpt: { date: '2026-11-24', complete: true, lastPage: 15, oldestYear: 2014 },
   // No /brands/ archive; crawled /tags/cayl.
   cayl: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2024 },
@@ -570,6 +606,7 @@ export const collabSearches = {
   // No /brands/ archive; crawled /tags/christian-lacroix.
   christianLacroix: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2012 },
   christianLouboutin: { date: '2026-12-01', complete: true, lastPage: 10, oldestYear: 2010 },
+  christianSiriano: { date: '2026-12-08', complete: true, noArchive: true },
   christianStone: { date: '2026-12-01', complete: true, noArchive: true },
   // Crawled /tags/christian-wijnants.
   christianWijnants: { date: '2026-11-24', complete: true, lastPage: 1, oldestYear: 2022 },
@@ -584,11 +621,14 @@ export const collabSearches = {
   // No /brands/ archive; crawled /tags/churchs.
   churchs: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2012 },
   chylak: { date: '2026-12-02', complete: true, noArchive: true },
+  ciaMaritima: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/ciele-athletics.
   cieleAthletics: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2022 },
   citen: { date: '2026-12-02', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/citizen.
   citizen: { date: '2026-12-07', complete: true, lastPage: 6, oldestYear: 2007 },
+  // No /brands/ archive; crawled /tags/citizens-of-humanity.
+  citizensOfHumanity: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2022 },
   clarks: { date: '2026-11-24', complete: true, lastPage: 22, oldestYear: 2007 },
   clementsRibeiro: { date: '2026-12-02', complete: true, noArchive: true },
   clot: { date: '2026-11-24', complete: true, lastPage: 56, oldestYear: 2007 },
@@ -599,6 +639,8 @@ export const collabSearches = {
   // No /brands/ archive; crawled /tags/cmmawear.
   cmmawear: { date: '2026-12-06', complete: true, lastPage: 1, oldestYear: 2021 },
   coach: { date: '2026-11-25', complete: true, lastPage: 8, oldestYear: 2011 },
+  // No /brands/ archive; crawled /tags/colcci.
+  colcci: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2012 },
   coldCulture: { date: '2026-11-24', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/cole-buxton.
   coleBuxton: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2025 },
@@ -653,6 +695,8 @@ export const collabSearches = {
   daiwaPier39: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2020 },
   // No /brands/ archive; crawled /tags/dale-of-norway.
   daleOfNorway: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2013 },
+  // No /brands/ archive; crawled /tags/damiani.
+  damiani: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2023 },
   damirDoma: { date: '2026-12-01', complete: true, lastPage: 6, oldestYear: 2009 },
   danner: { date: '2026-11-24', complete: true, lastPage: 14, oldestYear: 2007 },
   // No /brands/ archive; crawled /tags/david-koma.
@@ -718,6 +762,7 @@ export const collabSearches = {
   dkny: { date: '2026-11-30', complete: true, lastPage: 2, oldestYear: 2009 },
   // No /brands/ archive; crawled /tags/document.
   documentSeoul: { date: '2026-12-06', complete: true, lastPage: 1, oldestYear: 2014 },
+  doite: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/dolce-gabbana.
   dolceGabbana: { date: '2026-11-30', complete: true, lastPage: 6, oldestYear: 2012 },
   dominnico: { date: '2026-12-06', complete: true, noArchive: true },
@@ -742,6 +787,7 @@ export const collabSearches = {
   dsptch: { date: '2026-11-24', complete: true, lastPage: 5, oldestYear: 2011 },
   // No /brands/ archive; crawled /tags/dsquared2.
   dsquared2: { date: '2026-11-30', complete: true, lastPage: 2, oldestYear: 2014 },
+  dudalina: { date: '2026-12-08', complete: true, noArchive: true },
   duer: { date: '2026-12-06', complete: true, noArchive: true },
   dunhill: { date: '2026-11-23', complete: true, lastPage: 2, oldestYear: 2009 },
   dunst: { date: '2026-11-23', complete: true, noArchive: true },
@@ -783,6 +829,7 @@ export const collabSearches = {
   elisabettaFranchi: { date: '2026-11-23', complete: true, noArchive: true },
   elizabethAndJames: { date: '2026-11-23', complete: true, noArchive: true },
   ellesse: { date: '2026-12-01', complete: true, lastPage: 4, oldestYear: 2010 },
+  ellus: { date: '2026-12-08', complete: true, noArchive: true },
   elspethGibson: { date: '2026-12-06', complete: true, noArchive: true },
   // /brands/ page redirects; crawled /tags/elwood.
   elwood: { date: '2026-11-23', complete: true, lastPage: 1, oldestYear: 2008 },
@@ -804,6 +851,7 @@ export const collabSearches = {
   entireStudios: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2022 },
   // No /brands/ archive; crawled /tags/erdem.
   erdem: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2017 },
+  erdos: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/eric-emanuel.
   ericEmanuel: { date: '2026-12-01', complete: true, lastPage: 6, oldestYear: 2016 },
   // No /brands/ archive; crawled /tags/erl.
@@ -811,6 +859,7 @@ export const collabSearches = {
   // /brands/ page redirects; crawled /tags/ernest-w-baker.
   ernestWBaker: { date: '2026-11-23', complete: true, lastPage: 1, oldestYear: 2023 },
   escada: { date: '2026-12-06', complete: true, noArchive: true },
+  escvdo: { date: '2026-12-08', complete: true, noArchive: true },
   esprit: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2016 },
   // No /brands/ archive; crawled /tags/fear-of-god-essentials.
   essentials: { date: '2026-12-01', complete: true, lastPage: 6, oldestYear: 2018 },
@@ -829,6 +878,7 @@ export const collabSearches = {
   everlast: { date: '2026-11-25', complete: true, lastPage: 2, oldestYear: 2008 },
   evisu: { date: '2026-11-25', complete: true, lastPage: 6, oldestYear: 2008 },
   ewingAthletics: { date: '2026-12-01', complete: true, lastPage: 4, oldestYear: 2012 },
+  exceptionDeMixmind: { date: '2026-12-08', complete: true, noArchive: true },
   extraButter: { date: '2026-11-19', complete: true, lastPage: 9, oldestYear: 2008 },
   extremeCashmere: { date: '2026-12-06', complete: true, noArchive: true },
   // Crawled /tags/eye-junya-watanabe-man.
@@ -854,6 +904,8 @@ export const collabSearches = {
   // No /brands/ archive; crawled /tags/fdmtl.
   fdmtl: { date: '2026-12-01', complete: true, lastPage: 5, oldestYear: 2015 },
   fearOfGod: { date: '2026-11-24', complete: true, lastPage: 36, oldestYear: 2014 },
+  // No /brands/ archive; crawled /tags/feiyue.
+  feiyue: { date: '2026-12-08', complete: true, lastPage: 2, oldestYear: 2008 },
   fendi: { date: '2026-11-25', complete: true, lastPage: 21, oldestYear: 2008 },
   fengChenWang: { date: '2026-11-24', complete: true, lastPage: 6, oldestYear: 2017 },
   // No /brands/ archive; crawled /tags/fennica.
@@ -865,6 +917,7 @@ export const collabSearches = {
   // No /brands/ archive; crawled /tags/fffpostalservice.
   fffpostalservice: { date: '2026-12-06', complete: true, lastPage: 1, oldestYear: 2022 },
   fila: { date: '2026-11-18', complete: true },
+  filippaK: { date: '2026-12-08', complete: true, lastPage: 2, oldestYear: 2008 },
   fillingPieces: { date: '2026-11-20', complete: true, lastPage: 9, oldestYear: 2011 },
   filson: { date: '2026-12-01', complete: true, lastPage: 6, oldestYear: 2009 },
   // No /brands/ archive; crawled /tags/fingercroxx.
@@ -903,7 +956,9 @@ export const collabSearches = {
   fortyOzNyc: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2012 },
   // /brands/ pages redirect; crawled /tags/47 and /tags/47-brand, plus the Japanese /jp/tags/47 (2 pages).
   fortySeven: { date: '2026-11-23', complete: true, lastPage: 4, oldestYear: 2015 },
+  forum: { date: '2026-12-08', complete: true, noArchive: true },
   fossil: { date: '2026-12-07', complete: true, lastPage: 1, oldestYear: 2015 },
+  fourF: { date: '2026-12-08', complete: true, noArchive: true },
   fourOhFourStudio: { date: '2026-12-02', complete: true, noArchive: true },
   fourTwoFour: { date: '2026-12-01', complete: true, lastPage: 7, oldestYear: 2015 },
   // No /brands/ archive; crawled /tags/fox-brothers.
@@ -948,6 +1003,8 @@ export const collabSearches = {
   fumieTanaka: { date: '2026-12-06', complete: true, noArchive: true },
   fumitoGanryu: { date: '2026-12-01', complete: true, lastPage: 3, oldestYear: 2009 },
   furla: { date: '2026-12-06', complete: true, noArchive: true },
+  // No /brands/ archive; crawled /tags/fusalp.
+  fusalp: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2022 },
   // No /brands/ archive; crawled /tags/fwrd.
   fwrd: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2019 },
   // No /brands/ archive; crawled /tags/gabriela-hearst.
@@ -986,9 +1043,12 @@ export const collabSearches = {
   // No /brands/ archive; crawled /tags/g-h-bass.
   ghBass: { date: '2026-11-25', complete: true, lastPage: 1, oldestYear: 2020 },
   giambattistaValli: { date: '2026-12-06', complete: true, noArchive: true },
+  // No /brands/ archive; crawled /tags/gianfranco-ferre.
+  gianfrancoFerre: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2022 },
   giaStudios: { date: '2026-12-06', complete: true, noArchive: true },
   giglio: { date: '2026-12-02', complete: true, noArchive: true },
   gimaguas: { date: '2026-12-02', complete: true, noArchive: true },
+  giordano: { date: '2026-12-08', complete: true, noArchive: true },
   girlsDontCry: { date: '2026-11-25', complete: true, lastPage: 7, oldestYear: 2018 },
   gitmanBros: { date: '2026-11-25', complete: true, lastPage: 1, oldestYear: 2012 },
   giuseppeZanotti: { date: '2026-12-02', complete: true, lastPage: 4, oldestYear: 2011 },
@@ -1039,7 +1099,7 @@ export const collabSearches = {
   gu: { date: '2026-12-01', complete: true, lastPage: 4, oldestYear: 2018 },
   gucci: { date: '2026-11-24', complete: true, lastPage: 86, oldestYear: 2008 },
   guess: { date: '2026-11-22', complete: true, lastPage: 7, oldestYear: 2012 },
-  guidi: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2012 },
+  guidi: { date: '2026-12-08', complete: true, lastPage: 2, oldestYear: 2012 },
   // No /brands/ archive; crawled /tags/guo-pei.
   // No /brands/ archive; crawled /tags/guo-pei.
   guoPei: { date: '2026-12-06', complete: true, lastPage: 1, oldestYear: 2022 },
@@ -1053,6 +1113,7 @@ export const collabSearches = {
   halston: { date: '2026-12-06', complete: true, lastPage: 1, oldestYear: 2021 },
   // No /brands/ archive; crawled /tags/hamilton.
   hamilton: { date: '2026-12-07', complete: true, lastPage: 5, oldestYear: 2009 },
+  handred: { date: '2026-12-08', complete: true, noArchive: true },
   hanes: { date: '2026-11-26', complete: true, lastPage: 2, oldestYear: 2010 },
   hanKjobenhavn: { date: '2026-11-29', complete: true, lastPage: 5, oldestYear: 2010 },
   // No /brands/ archive; crawled /tags/hanon.
@@ -1088,15 +1149,19 @@ export const collabSearches = {
   helmutLang: { date: '2026-11-30', complete: true, lastPage: 14, oldestYear: 2012 },
   henderScheme: { date: '2026-12-01', complete: true, lastPage: 12, oldestYear: 2013 },
   henrikVibskov: { date: '2026-11-30', complete: true, lastPage: 6, oldestYear: 2008 },
+  // No /brands/ archive; crawled /tags/henry-poole.
+  henryPoole: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2017 },
   // No /brands/ archive; crawled /tags/herill.
   herill: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2026 },
   hering: { date: '2026-12-07', complete: true, noArchive: true },
   hermes: { date: '2026-11-30', complete: true, lastPage: 25, oldestYear: 2008 },
+  hernanZajar: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/herno.
   herno: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2017 },
   // No /brands/ archive; crawled /tags/heron-preston.
   heronPreston: { date: '2026-11-24', complete: true, lastPage: 21, oldestYear: 2008 },
   herschelSupply: { date: '2026-11-18', complete: true },
+  hestra: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/hidden-ny.
   hiddenNy: { date: '2026-12-01', complete: true, lastPage: 6, oldestYear: 2020 },
   highsAndLows: { date: '2026-11-19', complete: true, lastPage: 3, oldestYear: 2010 },
@@ -1118,16 +1183,19 @@ export const collabSearches = {
   holzweiler: { date: '2026-11-19', complete: true, lastPage: 2, oldestYear: 2017 },
   // /brands/ pages redirect; crawled /tags/hombre-nino and /jp/tags/hombre-nino (2 pages).
   hombreNino: { date: '2026-11-23', complete: true, lastPage: 2, oldestYear: 2012 },
+  homeroOrtega: { date: '2026-12-08', complete: true, noArchive: true },
   hommePlisse: { date: '2026-12-02', complete: true, lastPage: 4, oldestYear: 2016 },
   // No /brands/ archive; crawled /tags/honor-the-gift.
   honorTheGift: { date: '2026-11-30', complete: true, lastPage: 3, oldestYear: 2017 },
   hoodByAir: { date: '2026-12-01', complete: true, lastPage: 9, oldestYear: 2009 },
+  hope: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/horween.
   horween: { date: '2026-11-30', complete: true, lastPage: 4, oldestYear: 2009 },
   // No /brands/ archive; crawled /tags/house-of-holland.
   houseOfHolland: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2010 },
   // No /brands/ archive; crawled /tags/howlin and /tags/howlin-by-morrison.
   howlin: { date: '2026-11-25', complete: true, lastPage: 1, oldestYear: 2011 },
+  hStern: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/hublot.
   hublot: { date: '2026-12-07', complete: true, lastPage: 16, oldestYear: 2009 },
   // No /brands/ archive; crawled /tags/huckberry.
@@ -1156,10 +1224,13 @@ export const collabSearches = {
   hypegolf: { date: '2026-11-30', complete: true, lastPage: 80, oldestYear: 2016 },
   // /brands/ pages don't paginate; crawled /tags/hysteric-glamour plus the Fashion Press collab list.
   hystericGlamour: { date: '2026-11-19', complete: true, lastPage: 9, oldestYear: 2007 },
+  // No /brands/ archive; crawled /tags/iceberg.
+  iceberg: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2013 },
   // No /brands/ archive; crawled /tags/icebreaker.
   icebreaker: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2021 },
   // No /brands/ archive; crawled /tags/icecream.
   icecream: { date: '2026-11-25', complete: true, lastPage: 7, oldestYear: 2010 },
+  icicle: { date: '2026-12-08', complete: true, noArchive: true },
   // /brands/ pages redirect; crawled /tags/icny.
   icny: { date: '2026-11-23', complete: true, lastPage: 4, oldestYear: 2014 },
   ifSixWasNine: { date: '2026-11-25', complete: true, noArchive: true },
@@ -1181,6 +1252,9 @@ export const collabSearches = {
   internationalGalleryBeams: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2017 },
   // Crawled /tags/invincible.
   invincible: { date: '2026-11-24', complete: true, lastPage: 10, oldestYear: 2010 },
+  iodice: { date: '2026-12-08', complete: true, noArchive: true },
+  ipanema: { date: '2026-12-08', complete: true, noArchive: true },
+  isabelaCapeto: { date: '2026-12-08', complete: true, noArchive: true },
   isabelMarant: { date: '2026-11-30', complete: true, lastPage: 2, oldestYear: 2013 },
   // No /brands/ archive; crawled /tags/isetan.
   isetan: { date: '2026-12-02', complete: true, lastPage: 6, oldestYear: 2008 },
@@ -1218,6 +1292,7 @@ export const collabSearches = {
   japanBlueJeans: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2015 },
   // No /brands/ archive; crawled /tags/jason-wu.
   jasonWuLabel: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2011 },
+  jazminChebar: { date: '2026-12-08', complete: true, noArchive: true },
   // Crawled /tags/j-crew.
   jCrew: { date: '2026-11-24', complete: true, lastPage: 10, oldestYear: 2008 },
   // No /brands/ archive; crawled /tags/jd-sports.
@@ -1230,6 +1305,8 @@ export const collabSearches = {
   jeffHamilton: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2018 },
   // No /brands/ archive; crawled /tags/jeremy-scott.
   jeremyScottLabel: { date: '2026-11-24', complete: true, lastPage: 22, oldestYear: 2008 },
+  jessicaButrich: { date: '2026-12-08', complete: true, noArchive: true },
+  jessicaTrosman: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/jigsaw.
   jigsaw: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2017 },
   jilSander: { date: '2026-11-25', complete: true, lastPage: 17, oldestYear: 2008 },
@@ -1244,10 +1321,13 @@ export const collabSearches = {
   jLindeberg: { date: '2026-12-01', complete: true, lastPage: 3, oldestYear: 2010 },
   jMendel: { date: '2026-12-02', complete: true, noArchive: true },
   jmWeston: { date: '2026-11-26', complete: true, noArchive: true },
+  jnby: { date: '2026-12-08', complete: true, noArchive: true },
   // Crawled /tags/joe-boxer.
   joeBoxer: { date: '2026-11-24', complete: true, lastPage: 1, oldestYear: 2017 },
   // No /brands/ archive; crawled /tags/joe-freshgoods.
   joeFreshgoods: { date: '2026-12-01', complete: true, lastPage: 6, oldestYear: 2017 },
+  // No /brands/ archive; crawled /tags/johanna-ortiz.
+  johannaOrtiz: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2018 },
   // No /brands/ archive; crawled /tags/john-elliott.
   johnElliott: { date: '2026-12-01', complete: true, lastPage: 12, oldestYear: 2014 },
   // No /brands/ archive; crawled /tags/john-lawrence-sullivan.
@@ -1261,6 +1341,7 @@ export const collabSearches = {
   // No /brands/ archive; crawled /tags/john-varvatos.
   johnVarvatos: { date: '2026-11-25', complete: true, lastPage: 3, oldestYear: 2008 },
   jordanBrand: { date: '2026-11-24', complete: true, lastPage: 462, oldestYear: 2007 },
+  josefinas: { date: '2026-12-08', complete: true, noArchive: true },
   // /brands/ pages redirect; crawled /tags/journal-standard and relume, their /jp/ tags, the Fashion Press lists and BAYCREW'S PR TIMES archive (2014+).
   journalStandard: { date: '2026-11-23', complete: true, lastPage: 8, oldestYear: 2009 },
   // No /brands/ archive; crawled /tags/joyce.
@@ -1334,6 +1415,7 @@ export const collabSearches = {
   kidsOfImmigrants: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2020 },
   // No /brands/ archive; crawled /tags/kidsuper.
   kidSuper: { date: '2026-12-01', complete: true, lastPage: 8, oldestYear: 2016 },
+  kikaVargas: { date: '2026-12-08', complete: true, noArchive: true },
   // /brands/ page redirects; crawled /tags/kiko-kostadinov.
   kikoKostadinov: { date: '2026-11-24', complete: true, lastPage: 20, oldestYear: 2015 },
   // No /brands/ archive; crawled /tags/kinetics.
@@ -1347,6 +1429,8 @@ export const collabSearches = {
   koche: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2017 },
   // No /brands/ archive; crawled /tags/kolor.
   kolor: { date: '2026-12-01', complete: true, lastPage: 7, oldestYear: 2009 },
+  kosiuko: { date: '2026-12-08', complete: true, noArchive: true },
+  kostume: { date: '2026-12-08', complete: true, noArchive: true },
   kotohayokozawa: { date: '2026-12-02', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/kozaburo.
   kozaburo: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2017 },
@@ -1358,9 +1442,11 @@ export const collabSearches = {
   // Crawled /brands/ksubi (4 pages) and the fuller /tags/ksubi.
   ksubi: { date: '2026-11-24', complete: true, lastPage: 5, oldestYear: 2008 },
   kSwiss: { date: '2026-11-26', complete: true, lastPage: 6, oldestYear: 2008 },
+  kuna: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/kuon.
   kuon: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2015 },
   kWay: { date: '2026-11-24', complete: true, lastPage: 3, oldestYear: 2008 },
+  labFantasma: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/labrum-london.
   labrum: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2024 },
   labStore: { date: '2026-12-02', complete: true, noArchive: true },
@@ -1388,8 +1474,11 @@ export const collabSearches = {
   leCoqSportif: { date: '2026-11-24', complete: true, lastPage: 7, oldestYear: 2010 },
   // Crawled /tags/lee.
   lee: { date: '2026-11-24', complete: true, lastPage: 7, oldestYear: 2008 },
+  leLisBlanc: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/lemaire.
   lemaire: { date: '2026-11-30', complete: true, lastPage: 5, oldestYear: 2015 },
+  lennyNiemeyer: { date: '2026-12-08', complete: true, noArchive: true },
+  leonisa: { date: '2026-12-08', complete: true, noArchive: true },
   lePetitTrou: { date: '2026-12-02', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/les-benjamins.
   lesBenjamins: { date: '2026-12-02', complete: true, lastPage: 3, oldestYear: 2014 },
@@ -1404,10 +1493,13 @@ export const collabSearches = {
   liberaiders: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2017 },
   // No /brands/ archive; crawled /tags/liberty and /tags/liberty-london (2 pages).
   libertyLondon: { date: '2026-11-24', complete: true, lastPage: 5, oldestYear: 2008 },
+  lillySarti: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/limi-feu.
   limiFeu: { date: '2026-11-26', complete: true, lastPage: 1, oldestYear: 2020 },
   lindaFarrow: { date: '2026-12-01', complete: true, lastPage: 4, oldestYear: 2008 },
   liNing: { date: '2026-12-01', complete: true, lastPage: 8, oldestYear: 2007 },
+  linoVillaventura: { date: '2026-12-08', complete: true, noArchive: true },
+  lippi: { date: '2026-12-08', complete: true, noArchive: true },
   littleTokyoTableTennis: { date: '2026-11-18', complete: true, lastPage: 1, oldestYear: 2022 },
   // No /brands/ archive; crawled /tags/livestock.
   livestock: { date: '2026-12-01', complete: true, lastPage: 6, oldestYear: 2007 },
@@ -1445,6 +1537,7 @@ export const collabSearches = {
   lugz: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2016 },
   // No /brands/ archive; crawled /tags/luisaviaroma.
   luisaviaroma: { date: '2026-12-01', complete: true, lastPage: 6, oldestYear: 2013 },
+  luisBuchinho: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/luker-by-neighborhood.
   luker: { date: '2026-11-30', complete: true, lastPage: 6, oldestYear: 2009 },
   lululemon: { date: '2026-11-30', complete: true, lastPage: 3, oldestYear: 2014 },
@@ -1496,21 +1589,26 @@ export const collabSearches = {
   marcByMarcJacobs: { date: '2026-12-02', complete: true, lastPage: 3, oldestYear: 2009 },
   marcJacobs: { date: '2026-12-01', complete: true, lastPage: 18, oldestYear: 2008 },
   margaretHowell: { date: '2026-12-01', complete: true, lastPage: 6, oldestYear: 2008 },
+  mariaCher: { date: '2026-12-08', complete: true, noArchive: true },
+  mariaFilo: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/marimekko.
   marimekko: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2009 },
   // No /brands/ archive; crawled /tags/marina-yee.
   marinaYeeLabel: { date: '2026-11-25', complete: true, lastPage: 1, oldestYear: 2018 },
   marineSerre: { date: '2026-11-26', complete: true, lastPage: 6, oldestYear: 2017 },
+  marioHernandez: { date: '2026-12-08', complete: true, noArchive: true },
   mariosSchwab: { date: '2026-12-02', complete: true, noArchive: true },
   market: { date: '2026-12-01', complete: true, lastPage: 11, oldestYear: 2016 },
   // No /brands/ archive; crawled /tags/mark-mcnairy.
   markMcNairy: { date: '2026-11-26', complete: true, lastPage: 18, oldestYear: 2009 },
+  marksAndSpencer: { date: '2026-12-08', complete: true, noArchive: true },
   marmot: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2007 },
   // Also read the Fashion Press collab list.
   marni: { date: '2026-11-24', complete: true, lastPage: 12, oldestYear: 2010 },
   marquesAlmeida: { date: '2026-12-02', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/marsell.
   marsell: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2010 },
+  marthaMedeiros: { date: '2026-12-08', complete: true, noArchive: true },
   martineRose: { date: '2026-11-24', complete: true, lastPage: 16, oldestYear: 2010 },
   // No /brands/ archive; crawled /tags/mary-katrantzou.
   maryKatrantzou: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2012 },
@@ -1605,6 +1703,8 @@ export const collabSearches = {
   // No /brands/ archive; crawled /tags/moose-knuckles.
   mooseKnuckles: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2019 },
   moschino: { date: '2026-12-01', complete: true, lastPage: 8, oldestYear: 2012 },
+  // No /brands/ archive; crawled /tags/mother-denim.
+  mother: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2026 },
   // No /brands/ archive; crawled /tags/mountain-hardwear.
   mountainHardwear: { date: '2026-11-26', complete: true, lastPage: 1, oldestYear: 2015 },
   // No /brands/ archive; crawled /tags/mountain-research.
@@ -1617,6 +1717,7 @@ export const collabSearches = {
   // No /brands/ archive; crawled /tags/mschf.
   mschf: { date: '2026-12-01', complete: true, lastPage: 10, oldestYear: 2019 },
   msgm: { date: '2026-12-01', complete: true, lastPage: 3, oldestYear: 2011 },
+  msMin: { date: '2026-12-08', complete: true, noArchive: true },
   mugler: { date: '2026-11-30', complete: true, lastPage: 4, oldestYear: 2011 },
   mulberry: { date: '2026-11-26', complete: true, lastPage: 1, oldestYear: 2009 },
   // No /brands/ archive; crawled /tags/museum-of-peace-quiet.
@@ -1713,6 +1814,7 @@ export const collabSearches = {
   nudeProject: { date: '2026-11-24', complete: true, lastPage: 1, oldestYear: 2025 },
   nudieJeans: { date: '2026-11-22', complete: true, lastPage: 3, oldestYear: 2010 },
   numberNine: { date: '2026-11-24', complete: true, lastPage: 8, oldestYear: 2007 },
+  nunoGama: { date: '2026-12-08', complete: true, noArchive: true },
   oakley: { date: '2026-11-24', complete: true, lastPage: 29, oldestYear: 2007 },
   oamc: { date: '2026-11-25', complete: true, lastPage: 14, oldestYear: 2014 },
   obey: { date: '2026-12-01', complete: true, lastPage: 9, oldestYear: 2007 },
@@ -1734,8 +1836,10 @@ export const collabSearches = {
   oliverPeoples: { date: '2026-11-26', complete: true, lastPage: 5, oldestYear: 2008 },
   // Crawled /tags/oliver-spencer.
   oliverSpencerLabel: { date: '2026-11-24', complete: true, lastPage: 3, oldestYear: 2009 },
+  olympikus: { date: '2026-12-08', complete: true, noArchive: true },
   omega: { date: '2026-12-07', complete: true, lastPage: 18, oldestYear: 2009 },
   omotoDenim: { date: '2026-12-02', complete: true, noArchive: true },
+  ondaDeMar: { date: '2026-12-08', complete: true, noArchive: true },
   oneill: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2014 },
   // No /brands/ archive; crawled /tags/1ldk.
   oneLdk: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2014 },
@@ -1752,6 +1856,8 @@ export const collabSearches = {
   originalFake: { date: '2026-11-24', complete: true, lastPage: 33, oldestYear: 2007 },
   orSlow: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2014 },
   osiris: { date: '2026-11-22', complete: true, lastPage: 1, oldestYear: 2009 },
+  // No /brands/ archive; crawled /tags/osklen.
+  osklen: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2009 },
   // No /brands/ archive; crawled /tags/ottolinger.
   ottolinger: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2016 },
   ourLegacy: { date: '2026-11-18', complete: true, lastPage: 16, oldestYear: 2009 },
@@ -1759,15 +1865,20 @@ export const collabSearches = {
   ourLegacyWorkShop: { date: '2026-11-25', complete: true, lastPage: 6, oldestYear: 2018 },
   // No /brands/ archive; crawled /tags/outdoor-products.
   outdoorProducts: { date: '2026-11-24', complete: true, lastPage: 1, oldestYear: 2012 },
+  // No /brands/ archive; crawled /tags/outdoor-voices.
+  outdoorVoices: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2015 },
   // No /brands/ archive; crawled /tags/outlier.
   outlier: { date: '2026-12-01', complete: true, lastPage: 11, oldestYear: 2008 },
   ovadia: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2011 },
   ovo: { date: '2026-11-22', complete: true, lastPage: 35, oldestYear: 2010 },
+  pabloRamirez: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/paccbet.
   paccbet: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2016 },
   packer: { date: '2026-11-19', complete: true, lastPage: 10, oldestYear: 2011 },
   // No /brands/ archive; crawled /tags/padmore-barnes.
   padmoreBarnes: { date: '2026-12-01', complete: true, lastPage: 3, oldestYear: 2014 },
+  // No /brands/ archive; crawled /tags/paige.
+  paige: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2013 },
   // /brands/ pages don't paginate; crawled /tags/palace-skateboards to page 56 (Jun 2018), then the all-caps /tags/PALACE/ archive pages 75–101.
   palace: { date: '2026-11-19', complete: true, lastPage: 101, oldestYear: 2010 },
   palladium: { date: '2026-11-18', complete: true, lastPage: 7, oldestYear: 2009 },
@@ -1793,22 +1904,31 @@ export const collabSearches = {
   // No /brands/ archive; crawled /tags/pas-normal-studios.
   pasNormalStudios: { date: '2026-11-26', complete: true, lastPage: 3, oldestYear: 2020 },
   patagonia: { date: '2026-11-22', complete: true, lastPage: 7, oldestYear: 2009 },
+  patbo: { date: '2026-12-08', complete: true, noArchive: true },
   patekPhilippe: { date: '2026-12-07', complete: true, lastPage: 17, oldestYear: 2012 },
   // No /brands/ archive; crawled /tags/patrick-church.
   patrickChurch: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2019 },
+  patrickCox: { date: '2026-12-08', complete: true, noArchive: true },
   patta: { date: '2026-11-24', complete: true, lastPage: 38, oldestYear: 2008 },
+  paulaRaia: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/paul-frank.
   paulFrank: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2011 },
   paulSmith: { date: '2026-11-18', complete: true },
   paynterJacketCo: { date: '2026-11-25', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/pdf.
   pdf: { date: '2026-12-02', complete: true, lastPage: 2, oldestYear: 2023 },
+  // No /brands/ archive; crawled /tags/peacebird-men.
+  peacebird: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2021 },
   // No /brands/ archive; crawled /tags/peaceminusone.
   peaceminusone: { date: '2026-11-25', complete: true, lastPage: 8, oldestYear: 2016 },
+  // No /brands/ archive; crawled /tags/pedro-lourenco.
+  pedroLourencoLabel: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2014 },
+  penalty: { date: '2026-12-08', complete: true, noArchive: true },
   // Crawled /tags/p-e-nation.
   peNation: { date: '2026-11-24', complete: true, lastPage: 1, oldestYear: 2018 },
   pendleton: { date: '2026-11-24', complete: true, lastPage: 14, oldestYear: 2007 },
   penfield: { date: '2026-11-26', complete: true, lastPage: 7, oldestYear: 2007 },
+  pepaPombo: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/perfect-moment.
   perfectMoment: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2023 },
   // No /brands/ archive; crawled /tags/pam.
@@ -1882,6 +2002,7 @@ export const collabSearches = {
   proletaReArt: { date: '2026-11-23', complete: true, lastPage: 1, oldestYear: 2022 },
   // No /brands/ archive; crawled /tags/pronounce.
   pronounce: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2018 },
+  prune: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/ps-paul-smith.
   psPaulSmith: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2019 },
   publicSchool: { date: '2026-11-25', complete: true, lastPage: 13, oldestYear: 2008 },
@@ -1900,6 +2021,8 @@ export const collabSearches = {
   quiksilver: { date: '2026-11-30', complete: true, lastPage: 3, oldestYear: 2008 },
   // No /brands/ archive; crawled /tags/paco-rabanne.
   rabanne: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2013 },
+  // No /brands/ archive; crawled /tags/rachel-comey.
+  rachelComey: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2009 },
   // No /brands/ archive; crawled /tags/raeburn and /tags/christopher-raeburn.
   raeburn: { date: '2026-11-30', complete: true, lastPage: 8, oldestYear: 2009 },
   rafSimonsLabel: { date: '2026-11-24', complete: true, lastPage: 60, oldestYear: 2007 },
@@ -1943,13 +2066,16 @@ export const collabSearches = {
   regalShoeCo: { date: '2026-11-25', complete: true, lastPage: 1, oldestYear: 2025 },
   regulationYohjiYamamoto: { date: '2026-12-01', complete: true, noArchive: true },
   reigningChamp: { date: '2026-11-24', complete: true, lastPage: 15, oldestYear: 2007 },
+  reinaldoLourenco: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/rejina-pyo.
   rejinaPyo: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2024 },
   remiRelief: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2014 },
+  renner: { date: '2026-12-08', complete: true, noArchive: true },
   repetto: { date: '2026-11-19', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/represent.
   represent: { date: '2026-12-01', complete: true, lastPage: 4, oldestYear: 2014 },
   reproductionOfFound: { date: '2026-12-01', complete: true, noArchive: true },
+  reserva: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/reserved.
   reserved: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2018 },
   // No /brands/ archive; crawled /tags/retrosuperfuture.
@@ -1965,11 +2091,16 @@ export const collabSearches = {
   richardQuinn: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2019 },
   // /brands/ page redirects; crawled /tags/rick-owens, /tags/drkshdw and /tags/rick-owens-drkshdw, plus the Fashion Press collab list.
   rickOwens: { date: '2026-11-24', complete: true, lastPage: 44, oldestYear: 2009 },
+  rickySarkany: { date: '2026-12-08', complete: true, noArchive: true },
+  // No /brands/ archive; crawled /tags/rider.
+  rider: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2016 },
   // No /brands/ archive; crawled /tags/rier.
   rier: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2023 },
   rimowa: { date: '2026-11-19', complete: true, lastPage: 20, oldestYear: 2008 },
   ripndip: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2015 },
   rituKumar: { date: '2026-12-07', complete: true, noArchive: true },
+  // No /brands/ archive; crawled /tags/river-island.
+  riverIsland: { date: '2026-12-08', complete: true, lastPage: 2, oldestYear: 2012 },
   roa: { date: '2026-12-01', complete: true, lastPage: 6, oldestYear: 2010 },
   // No /brands/ archive; crawled /tags/robert-geller.
   robertGellerLabel: { date: '2026-11-26', complete: true, lastPage: 6, oldestYear: 2008 },
@@ -2002,6 +2133,7 @@ export const collabSearches = {
   ronning: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2022 },
   rooney: { date: '2026-12-02', complete: true, noArchive: true },
   roots: { date: '2026-11-18', complete: true },
+  rosaCha: { date: '2026-12-08', complete: true, noArchive: true },
   rothco: { date: '2026-11-18', complete: true, lastPage: 1, oldestYear: 2012 },
   // No /brands/ archive; crawled /tags/rowing-blazers.
   rowingBlazers: { date: '2026-11-25', complete: true, lastPage: 6, oldestYear: 2018 },
@@ -2017,6 +2149,7 @@ export const collabSearches = {
   rvca: { date: '2026-11-30', complete: true, lastPage: 3, oldestYear: 2007 },
   sabyasachi: { date: '2026-12-01', complete: true, noArchive: true },
   sacai: { date: '2026-11-24', complete: true, lastPage: 42, oldestYear: 2010 },
+  sacoorBrothers: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/sage-nation.
   sageNation: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2020 },
   saintAlfred: { date: '2026-11-19', complete: true, lastPage: 4, oldestYear: 2007 },
@@ -2026,6 +2159,7 @@ export const collabSearches = {
   saintwoods: { date: '2026-11-19', complete: true, lastPage: 3, oldestYear: 2016 },
   // No /brands/ archive; crawled /tags/saks-fifth-avenue.
   saksFifthAvenue: { date: '2026-12-01', complete: true, lastPage: 3, oldestYear: 2011 },
+  salinas: { date: '2026-12-08', complete: true, noArchive: true },
   salomon: { date: '2026-11-24', complete: true, lastPage: 40, oldestYear: 2012 },
   // No /brands/ archive; crawled /tags/samsoe-samsoe.
   samsoeSamsoe: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2021 },
@@ -2034,9 +2168,11 @@ export const collabSearches = {
   samuraiJeans: { date: '2026-12-02', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/sanchez-kane.
   sanchezKane: { date: '2026-12-07', complete: true, lastPage: 1, oldestYear: 2017 },
+  sandqvist: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2009 },
   sandro: { date: '2026-12-02', complete: true, lastPage: 2, oldestYear: 2012 },
   // No /brands/ archive; crawled /tags/sandy-liang.
   sandyLiang: { date: '2026-11-26', complete: true, lastPage: 2, oldestYear: 2020 },
+  sanjo: { date: '2026-12-08', complete: true, noArchive: true },
   sankuanz: { date: '2026-12-01', complete: true, lastPage: 3, oldestYear: 2017 },
   // Crawled /tags/santa-cruz and /jp/tags/santa-cruz.
   santaCruzSkateboards: { date: '2026-11-22', complete: true, lastPage: 3, oldestYear: 2008 },
@@ -2073,6 +2209,8 @@ export const collabSearches = {
   sebago: { date: '2026-11-25', complete: true, lastPage: 7, oldestYear: 2008 },
   // No /brands/ archive; crawled /tags/second-layer.
   secondLayer: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2013 },
+  // No /brands/ archive; crawled /tags/sefr.
+  sefr: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2019 },
   seiko: { date: '2026-12-07', complete: true, lastPage: 21, oldestYear: 2008 },
   // No /brands/ archive; crawled /tags/selfridges.
   selfridges: { date: '2026-12-01', complete: true, lastPage: 10, oldestYear: 2009 },
@@ -2080,15 +2218,19 @@ export const collabSearches = {
   sergioTacchini: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2016 },
   // /tags/serpentine covers the London gallery, not this store; web searches only.
   serpentine: { date: '2026-12-02', complete: true, noArchive: true },
+  serpuiMarie: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/setchu.
   setchu: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2023 },
+  sevenForAllMankind: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2013 },
   // No /brands/ archive; crawled /tags/017.
   seventeenShop: { date: '2026-12-02', complete: true, lastPage: 2, oldestYear: 2017 },
   // No /brands/ archive; crawled /tags/sezane.
   sezane: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2025 },
   // No /brands/ archive; crawled /tags/shanghai-tang.
   shanghaiTang: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2011 },
+  shangXia: { date: '2026-12-08', complete: true, noArchive: true },
   shantnuNikhil: { date: '2026-12-07', complete: true, noArchive: true },
+  shiatzyChen: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/shinyakozuka and /tags/shinya-kozuka.
   shinyakozuka: { date: '2026-11-24', complete: true, lastPage: 1, oldestYear: 2015 },
   // No /brands/ archive; crawled /tags/shushu-tong.
@@ -2099,6 +2241,8 @@ export const collabSearches = {
   simoneRocha: { date: '2026-12-01', complete: true, lastPage: 4, oldestYear: 2015 },
   // No /brands/ archive; crawled /tags/simons.
   simons: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2025 },
+  // No /brands/ archive; crawled /tags/sinead-odwyer.
+  sineadODwyer: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2023 },
   // No /brands/ archive; crawled /tags/sivasdescalzo.
   sivasdescalzo: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2016 },
   sixEightSix: { date: '2026-11-25', complete: true, lastPage: 4, oldestYear: 2007 },
@@ -2131,6 +2275,7 @@ export const collabSearches = {
   soarRunning: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2021 },
   // /brands/ pages don't paginate; crawled /tags/social-status.
   socialStatus: { date: '2026-11-19', complete: true, lastPage: 8, oldestYear: 2012 },
+  solAlpaca: { date: '2026-12-08', complete: true, noArchive: true },
   // Crawled /tags/solebox.
   solebox: { date: '2026-11-24', complete: true, lastPage: 12, oldestYear: 2007 },
   // No /brands/ archive; crawled /tags/solid-homme.
@@ -2207,6 +2352,7 @@ export const collabSearches = {
   studio189: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2020 },
   // No /brands/ archive; crawled /tags/studio-dartisan.
   studioDartisan: { date: '2026-12-02', complete: true, lastPage: 1, oldestYear: 2009 },
+  studioF: { date: '2026-12-08', complete: true, noArchive: true },
   studioNicholson: { date: '2026-12-01', complete: true, lastPage: 3, oldestYear: 2019 },
   // /brands/ page redirects; crawled /tags/studio-seven and /jp/tags/studio-seven (2 pages each) and /tags/seven, plus the Fashion Press collab list and the brand's own news (2021+).
   studioSeven: { date: '2026-11-24', complete: true, lastPage: 2, oldestYear: 2016 },
@@ -2321,6 +2467,8 @@ export const collabSearches = {
   threeParadis: { date: '2026-12-01', complete: true, lastPage: 7, oldestYear: 2013 },
   // No /brands/ archive; crawled /tags/3sixteen.
   threeSixteen: { date: '2026-12-01', complete: true, lastPage: 9, oldestYear: 2007 },
+  // Crawled /brands/361 and /tags/361-degrees.
+  threeSixtyOne: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2019 },
   // No /brands/ archive; crawled /tags/thug-club.
   thugClub: { date: '2026-11-25', complete: true, lastPage: 3, oldestYear: 2022 },
   tiffanyAndCo: { date: '2026-11-25', complete: true, lastPage: 13, oldestYear: 2009 },
@@ -2360,15 +2508,23 @@ export const collabSearches = {
   toogood: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2021 },
   // No /brands/ archive; crawled /tags/topologie.
   topologie: { date: '2026-11-26', complete: true, lastPage: 1, oldestYear: 2024 },
+  // No /brands/ archive; crawled /tags/topper.
+  topper: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2008 },
   topshop: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2008 },
   toriRichard: { date: '2026-11-23', complete: true, noArchive: true },
+  totto: { date: '2026-12-08', complete: true, noArchive: true },
+  trackField: { date: '2026-12-08', complete: true, noArchive: true },
+  tramando: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/trapstar.
   trapstar: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2013 },
   // /brands/ pages don't paginate; crawled /tags/tres-bien.
   tresBien: { date: '2026-12-02', complete: true, lastPage: 8, oldestYear: 2010 },
+  // No /brands/ archive; crawled /tags/tretorn.
+  tretorn: { date: '2026-12-08', complete: true, lastPage: 2, oldestYear: 2007 },
   trickers: { date: '2026-11-19', complete: true, lastPage: 10, oldestYear: 2008 },
   // No /brands/ archive; crawled /tags/tripster.
   tripster: { date: '2026-11-24', complete: true, lastPage: 1, oldestYear: 2010 },
+  triton: { date: '2026-12-08', complete: true, noArchive: true },
   trueReligion: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2017 },
   // No /brands/ archive; crawled /tags/trussardi.
   trussardi: { date: '2026-12-08', complete: true, lastPage: 2, oldestYear: 2009 },
@@ -2397,6 +2553,8 @@ export const collabSearches = {
   undefeated: { date: '2026-11-18', complete: true, lastPage: 66, oldestYear: 2007 },
   underArmour: { date: '2026-11-25', complete: true, lastPage: 34, oldestYear: 2011 },
   undercover: { date: '2026-11-22', complete: true, lastPage: 88, oldestYear: 2007 },
+  // No /brands/ archive; crawled /tags/undercoverism.
+  undercoverism: { date: '2026-12-08', complete: true, lastPage: 4, oldestYear: 2008 },
   uniformExperiment: { date: '2026-11-24', complete: true, lastPage: 27, oldestYear: 2007 },
   // No /brands/ archive; crawled /tags/union-los-angeles.
   unionLosAngeles: { date: '2026-11-24', complete: true, lastPage: 11, oldestYear: 2012 },
@@ -2414,6 +2572,7 @@ export const collabSearches = {
   urbanOutfitters: { date: '2026-12-02', complete: true, lastPage: 4, oldestYear: 2009 },
   // /brands/ page redirects; crawled /tags/urban-research, plus the Fashion Press collab list.
   urbanResearch: { date: '2026-11-24', complete: true, lastPage: 2, oldestYear: 2010 },
+  urbanRevivo: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/vacheron-constantin.
   vacheronConstantin: { date: '2026-12-07', complete: true, lastPage: 7, oldestYear: 2015 },
   valentino: { date: '2026-11-25', complete: true, lastPage: 17, oldestYear: 2009 },
@@ -2433,8 +2592,10 @@ export const collabSearches = {
   vaquera: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2017 },
   // No /brands/ archive; crawled /tags/veja.
   veja: { date: '2026-11-26', complete: true, lastPage: 4, oldestYear: 2010 },
+  velez: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/veneda-carter.
   venedaCarter: { date: '2026-12-01', complete: true, lastPage: 1, oldestYear: 2022 },
+  veronicaBeard: { date: '2026-12-08', complete: true, noArchive: true },
   // No /brands/ archive; crawled /tags/veronique-branquinho.
   veroniqueBranquinhoLabel: { date: '2026-11-25', complete: true, lastPage: 1, oldestYear: 2009 },
   versace: { date: '2026-11-18', complete: true },
@@ -2455,7 +2616,9 @@ export const collabSearches = {
   // Also read the Fashion Press collab list.
   visvim: { date: '2026-11-24', complete: true, lastPage: 110, oldestYear: 2007 },
   vitkac: { date: '2026-12-02', complete: true, noArchive: true },
+  vivara: { date: '2026-12-08', complete: true, noArchive: true },
   vivienneWestwood: { date: '2026-11-25', complete: true, lastPage: 10, oldestYear: 2008 },
+  vixPaulaHermanny: { date: '2026-12-08', complete: true, noArchive: true },
   vlone: { date: '2026-11-22', complete: true, lastPage: 9, oldestYear: 2015 },
   volcom: { date: '2026-12-01', complete: true, lastPage: 2, oldestYear: 2011 },
   vonDutch: { date: '2026-11-30', complete: true, lastPage: 1, oldestYear: 2015 },
@@ -2522,6 +2685,8 @@ export const collabSearches = {
   xlarge: { date: '2026-11-24', complete: true, lastPage: 21, oldestYear: 2007 },
   // No /brands/ archive; crawled /tags/xlim.
   xlim: { date: '2026-12-02', complete: true, lastPage: 3, oldestYear: 2021 },
+  // No /brands/ archive; crawled /tags/xtep.
+  xtep: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2019 },
   y3: { date: '2026-11-30', complete: true, lastPage: 39, oldestYear: 2007 },
   yakampot: { date: '2026-12-07', complete: true, noArchive: true },
   yeezy: { date: '2026-11-26', complete: true, lastPage: 75, oldestYear: 2014 },
@@ -2554,6 +2719,8 @@ export const collabSearches = {
   // No /brands/ archive; crawled /tags/zellerfeld.
   zellerfeld: { date: '2026-11-25', complete: true, lastPage: 4, oldestYear: 2021 },
   zenith: { date: '2026-12-07', complete: true, lastPage: 10, oldestYear: 2013 },
+  // No /brands/ archive; crawled /tags/zero-maria-cornejo.
+  zeroMariaCornejo: { date: '2026-12-08', complete: true, lastPage: 1, oldestYear: 2011 },
   zooYork: { date: '2026-12-01', complete: true, lastPage: 4, oldestYear: 2008 },
   zuhairMurad: { date: '2026-12-06', complete: true, noArchive: true },
 } satisfies Partial<Record<HouseId, CollabSearch>>;

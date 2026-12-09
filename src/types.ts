@@ -165,6 +165,8 @@ export interface AwardRecord<HouseId extends string = string> {
 
 export interface DesignerData<HouseId extends string = string> {
   name: string;
+  /** Alternate names, spellings or professional names accepted by Find. */
+  aliases?: readonly string[];
   born?: number;
   died?: number;
   nationality?: string;

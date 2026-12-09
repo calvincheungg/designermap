@@ -196,6 +196,9 @@ export enum GroupId {
   Miroglio = 'miroglio',
   Calzedonia = 'calzedonia',
   Marisfrolg = 'marisfrolg',
+  Loblaw = 'loblaw',
+  Exor = 'exor',
+  Icicle = 'icicle',
 }
 
 /** Group profiles. Brand membership lives only in houses.ts (parentGroup). */
@@ -1270,5 +1273,22 @@ export const groups = {
     name: 'Shenzhen Marisfrolg Fashion',
     description: 'Shenzhen womenswear company led by designer Zhu Chongyun, owner of the Marisfrolg brand; it bought Krizia in 2014.',
     website: 'https://www.marisfrolg.com',
+  },
+  [GroupId.Loblaw]: {
+    name: 'Loblaw Companies',
+    description: 'Canadian food and pharmacy retailer that created and owns the Joe Fresh clothing brand.',
+    website: 'https://www.loblaw.ca',
+  },
+  [GroupId.Exor]: {
+    name: 'Exor',
+    description: 'Dutch-listed holding company of the Agnelli family, which became the majority owner of Shang Xia in 2020; Hermès keeps a minority stake.',
+    website: 'https://www.exor.com',
+    notes: 'Shang Xia investment: https://www.businessoffashion.com/articles/luxury/can-the-family-behind-ferrari-make-chinese-luxury-stick/',
+  },
+  [GroupId.Icicle]: {
+    name: 'ICCF Group',
+    description: 'Shanghai fashion group of ICICLE founders Ye Shouzeng and Tao Xiaoma (Icicle Carven China France), owner of ICICLE and, since 2018, Carven.',
+    website: 'https://eu.icicle.com/en/pages/iccf-group',
+    notes: 'Carven purchase: https://www.businessoffashion.com/articles/china/china-icicle-fashion-group-buys-carven',
   },
 } satisfies Record<GroupId, GroupData>;

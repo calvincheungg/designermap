@@ -198,6 +198,7 @@ Key rules:
 - Find ignores case, accents, punctuation and whitespace for houses, designers
   and groups. Put alternate/historical brand names in house `aliases` (for
   example, G-Star RAW) instead of changing the displayed name just for search.
+  Designer profiles take `aliases` too (professional names, alternate spellings).
 - Market positioning runs **High Luxury → Luxury → Premium → Mid-market → Budget**.
   High Luxury covers the upper luxury market, based on sustained pricing across
   core products, exclusivity, materials and craftsmanship, and overall positioning.
@@ -211,6 +212,9 @@ Key rules:
   houses that have shown haute couture or atelier couture collections, now or in
   the past (Dior, Balenciaga, Saint Laurent). Couture is not a product tag or brand type; a
   couture-only house may leave `product` empty.
+- Brand category `Contemporary` marks the contemporary segment (Sandro, Ganni,
+  Theory): fashion-led ready-to-wear between the high street and designer luxury,
+  normally Premium. See the definition in `docs/brand-research.md`.
 - Brand category `Retailer` marks a brand that is also a store stocking other
   brands (DSM, Union LA, Bodega, Kith, BEAMS). It sits alongside the brand's
   other categories. Don't add it to retail chains that sell only their own labels.

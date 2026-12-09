@@ -10,7 +10,7 @@ export const [minYear, maxYear] = yearRange();
 export const searchItems: ListItem<NonNullable<Selection>>[] = [
   ...houses.map((h) => ({ label: h.name, aliases: h.aliases, hint: 'house', value: { kind: 'house' as const, id: h.id } })),
   ...groups.map((g) => ({ label: g.name, hint: 'group', value: { kind: 'group' as const, id: g.id } })),
-  ...designers.map((d) => ({ label: d.name, hint: d.career.some(isBusinessLeadership) ? 'leader' : 'designer', value: { kind: 'designer' as const, id: d.id } })),
+  ...designers.map((d) => ({ label: d.name, aliases: d.aliases, hint: d.career.some(isBusinessLeadership) ? 'leader' : 'designer', value: { kind: 'designer' as const, id: d.id } })),
 ].sort((a, b) => collator.compare(a.label, b.label) || a.hint.localeCompare(b.hint));
 /** Run… also opens places (every base or origin city, and every country with a brand) and years. */
 export const placeRunItems: ListItem<RunTarget>[] = [

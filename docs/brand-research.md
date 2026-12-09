@@ -36,7 +36,115 @@ Research these fields:
 | Origin & history | If founded in a different city: `origin: { city, country }` plus `history` events, oldest first: each `moved` (ending at the current base; omit `year` when unsourced), each `acquired` by an owner (link `group`, or `buyer` text), spin-offs and renames. Mark inferred years `approximate: true`; the latest owner must match `parentGroup` |
 | Ownership | Current global owner, acquisition completion, and any relevant regional licence/operator |
 | Creative identity | Design approach, signature materials/products, collection coverage |
-| Classification | Existing market tier, categories, 1–3 aesthetics and up to 4 primary product specialties |
+| Classification | Existing market tier, categories, the aesthetics central to the brand (no maximum; see below) and up to 4 primary product specialties |
+
+**Aesthetics** describe the brand's overall, lasting look, not one collection,
+a trend it followed or a collaboration. There is no maximum: tag every
+aesthetic that is a real core of the brand, and nothing more. Most brands need
+one to three; a fourth is fine when each one would surprise nobody who knows
+the brand. Drop a tag you would have to argue for. Each needs more than one
+of its markers below, seen across the brand's history, not a single detail.
+When two neighbouring tags both seem to fit, prefer the more specific one
+(Gothic over Romantic for dark lace, Technical over Utilitarian for taped
+shells), and add both only when both are signatures.
+
+- **Minimalist**: restraint is the point. Clean lines, little or no visible
+  branding, quiet or neutral palettes, few details. Plain basics from a
+  mass-market or sportswear label are not Minimalist by default: the brand
+  should be known for reduction as a design idea (Jil Sander, The Row, COS).
+- **Maximalist**: excess is the signature. Bold or clashing colour, all-over
+  and mixed prints, heavy embellishment, prominent logos, layered ornament
+  (Versace, Gucci under Alessandro Michele, Moschino). One bright print or a
+  big logo alone is not enough.
+- **Avant-garde**: conceptual work that questions what clothing is or how it
+  shapes the body, presented as ideas before wardrobe staples (Comme des
+  Garçons, Rick Owens' runway, Yohji Yamamoto). Reserve it for brands whose
+  reputation rests on that; challenging one collection is not enough. Distinct
+  from the Avant-garde brand category, which classifies the business.
+- **Experimental**: persistent invention in materials, techniques, cuts or
+  processes while still making wearable clothes (Issey Miyake pleats, Sacai
+  hybrids). Being young, independent or "fresh" is not Experimental.
+- **Deconstructed**: construction shown or undone: exposed seams, raw edges,
+  linings on the outside, spliced or reworked garments, unfinished hems
+  (Maison Margiela, Undercover, Greg Lauren). Patchwork or upcycling counts
+  when garments are visibly taken apart and rebuilt.
+- **Architectural**: sculpted, structural volume: geometric shapes,
+  engineered pleats, cocoon or rigid forms that stand away from the body
+  (Balenciaga under Cristóbal, Courrèges, Issey Miyake). Clean minimal cuts
+  alone are Minimalist; bags with structured shapes alone are not enough.
+- **Romantic**: softness and femininity: florals, lace, ruffles, bows, tulle,
+  pastels, fluid and draped dresses (Chloé, Simone Rocha, Zimmermann). If the
+  mood is dark and Victorian, use Gothic; if it is folk and craft, Bohemian.
+- **Gothic**: dark drama: mostly black, Victorian, religious or occult
+  references, corsetry, dark lace and leather, macabre motifs (Ann
+  Demeulemeester, Rick Owens, Alexander McQueen). A black palette alone is
+  Minimalist or nothing.
+- **Punk**: rebellious subculture codes: tartan, safety pins, studs, bondage
+  straps, slogans, DIY distressing and an anti-establishment attitude
+  (Vivienne Westwood, Undercover). Skate or street attitude alone is not Punk.
+- **Grunge**: 1990s undone anti-fashion: faded, worn or holed fabrics,
+  oversized flannel and knits, slouchy layers, a deliberately unkempt finish
+  (Marc Jacobs' 1993 Perry Ellis collection, R13). Washed denim alone is Vintage or nothing.
+- **Preppy**: Ivy League and country-club dressing: button-downs, polos,
+  chinos, blazers, cable knits, rugby stripes, crests and varsity details
+  (Ralph Lauren, Tommy Hilfiger, J.Press, Aimé Leon Dore).
+- **Classic**: timeless, traditional wardrobe pieces meant to last beyond
+  trends, often with long-standing house codes (Burberry trench, Chanel
+  tweed, Church's). It is also the fallback for brands built on everyday
+  staples with no stronger look, such as sneaker shops and high-street basics.
+  Don't use it as filler: a brand with a more specific look (Preppy, Tailored,
+  Utilitarian, Romantic) carries that look, with Classic only if timelessness
+  is also part of its identity. Avant-garde brands are rarely Classic.
+- **Utilitarian**: function-first workwear and everyday utility: sturdy
+  canvas, denim and twill, many pockets, practical cuts, chore coats, cargos,
+  work boots (Carhartt, Dickies, Red Wing). Outdoor gear that is engineered
+  rather than workwear is Technical.
+- **Military**: uniforms and surplus as the source: field, flight and deck
+  jackets, camouflage, olive drab, insignia, combat details (Alpha
+  Industries, Maharishi, Nigel Cabourn's archive pieces). A single M-65 in the
+  range is not enough.
+- **Technical**: performance engineering is part of the look: technical
+  fabrics, waterproof membranes, taped seams, modular or ergonomic
+  construction (Arc'teryx, Acronym, Salomon, Stone Island). Sportswear that is
+  simply athletic is not Technical unless the engineering is a signature.
+- **Futuristic**: space-age or sci-fi vision: metallics, plastics, chrome,
+  synthetic and tech-driven shapes, a forward-looking silhouette (Courrèges,
+  Paco Rabanne, Pierre Cardin, Coperni). Technical gear is Technical unless
+  it is also styled as a vision of the future.
+- **Tailored**: cut and fit are the core: suiting, sharp shoulders, precise
+  shirting, coats and trousers built from tailoring traditions (Savile Row
+  houses, Giorgio Armani, Saint Laurent's Le Smoking). Brands that only offer
+  a blazer among casual pieces aren't Tailored.
+- **Vintage**: revives the past as a signature: archival reproductions, retro
+  silhouettes and graphics, deadstock or vintage-inspired fabrics, decade
+  references (Kapital, Bode, The Real McCoy's, Nigel Cabourn). A long history
+  is not Vintage; Classic covers timeless heritage, Vintage covers deliberate
+  revival.
+- **Bohemian**: free-spirited dressing drawn from folk, craft and travel. Look
+  for several of these at the core of the brand: loose, flowing shapes (peasant
+  blouses, maxi and prairie dresses, kaftans, tunics); handwork such as
+  embroidery, crochet, patchwork, fringe, block printing, tie-dye and natural
+  dyes; layered, mixed prints; a 1960s–70s, festival or nomadic spirit. Rustic
+  leather and western boots qualify when the brand is known for that look.
+  Leave it off when only one ingredient is present: bright or graphic prints
+  alone are Maximalist, ruffles and florals alone Romantic, vintage references
+  alone Vintage. A heritage of craft or traditional dress is not Bohemian by
+  itself either. Tag the brand's style, not its origin: tailored, structured
+  or mainstream traditional wear stays Classic. Trend-led fast fashion is
+  Bohemian only when boho or festival dressing is what it is known for.
+- **Surrealist**: dreamlike wit: trompe-l'œil, body parts and everyday
+  objects out of context, absurd proportions, objects turned into clothes
+  (Schiaparelli, Loewe under Jonathan Anderson, Jacquemus' oversized and
+  miniature pieces, MSCHF). Playful prints alone are Maximalist.
+
+**Contemporary** (brand category) marks the contemporary segment: fashion-led
+everyday ready-to-wear sold as accessible designer clothing, priced above the
+high street and below designer luxury (Sandro, Maje, Ganni, Theory, Vince,
+A.P.C., Reformation, Staud, Animale). Such brands are normally Premium in market
+tier. Leave it off runway designer houses and Luxury labels, avant-garde
+labels, heritage or workwear specialists, denim-only brands, basics and
+high-street chains, and stores. It describes the segment, not a look, so it
+sits alongside the brand's aesthetics.
 
 **Origin check (do this for every history task, before searching):**
 

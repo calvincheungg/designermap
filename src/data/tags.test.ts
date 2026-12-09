@@ -113,7 +113,6 @@ describe('house tag filters', () => {
   it('keeps market positioning independent of brand identity', () => {
     expect(marketPositionings).toEqual(['High Luxury', 'Luxury', 'Premium', 'Mid-market', 'Budget']);
     expect(brandCategories).not.toContain('Luxury');
-    expect(brandCategories).not.toContain('Contemporary');
     const tags = houses.palmAngels.tags;
     expect(matchesHouseFilters(tags, {
       marketPositioning: [MarketPositioning.Luxury],

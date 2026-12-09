@@ -10,6 +10,8 @@ export enum MarketPositioning {
 
 export enum BrandCategory {
   DesignerFashion = 'Designer Fashion',
+  /** The contemporary segment: fashion-led everyday ready-to-wear priced between the high street and designer luxury (Sandro, Ganni, Theory). Usually Premium. */
+  Contemporary = 'Contemporary',
   Casualwear = 'Casualwear',
   AvantGarde = 'Avant-garde',
   Streetwear = 'Streetwear',
@@ -27,26 +29,56 @@ export enum BrandCategory {
   Retailer = 'Retailer',
 }
 
+/**
+ * A house's lasting overall look, not one collection, trend or collaboration. Tag every
+ * aesthetic that is a real core of the brand, and no weak extras. Requirements and
+ * neighbouring-tag distinctions: "Aesthetics" in docs/brand-research.md.
+ */
 export enum Aesthetic {
+  /** Pared-back clothes defined by restraint: clean lines, quiet or neutral colour, little or no visible branding or ornament. */
   Minimalist = 'Minimalist',
+  /** More is more: bold colour, clashing or all-over prints, heavy ornament, logos and layering as the signature. */
   Maximalist = 'Maximalist',
+  /** Conceptual design that challenges what clothing is or how the body is shaped, shown as runway ideas more than wardrobe staples. */
   AvantGarde = 'Avant-garde',
+  /** Unconventional materials, techniques, cuts or processes, explored season after season without rejecting wearability. */
   Experimental = 'Experimental',
+  /** Visibly taken apart and rebuilt: exposed seams, raw edges, linings and construction shown, reworked or spliced garments. */
   Deconstructed = 'Deconstructed',
+  /** Sculpted, structural volume: geometric shapes, engineered pleats, rigid fabrics that stand away from the body. */
   Architectural = 'Architectural',
+  /** Soft and feminine: florals, lace, ruffles, bows, tulle, pastels and fluid draped dresses. */
   Romantic = 'Romantic',
+  /** Dark and dramatic: predominantly black, Victorian or religious references, corsetry, lace, leather, occult or macabre motifs. */
   Gothic = 'Gothic',
+  /** Rebellious subculture dress: tartan, safety pins, studs, bondage straps, slogans, DIY distressing. */
   Punk = 'Punk',
+  /** Undone 1990s anti-fashion: worn and faded fabrics, oversized flannel, holes, layering, a deliberately unkempt look. */
   Grunge = 'Grunge',
+  /** Ivy League and country-club dressing: button-downs, polos, chinos, blazers, cable knits, rugby stripes, varsity details. */
   Preppy = 'Preppy',
+  /** Timeless, traditional wardrobe pieces made to last rather than to follow trends; refined staples and heritage codes. */
   Classic = 'Classic',
+  /** Function-first workwear and everyday utility: sturdy fabrics, pockets, practical cuts, chore coats, cargos and boots. */
   Utilitarian = 'Utilitarian',
+  /** Drawn from uniforms and military surplus: field jackets, flight jackets, camouflage, olive drab, insignia, combat details. */
   Military = 'Military',
+  /** Performance engineering as the look: technical fabrics, membranes, taped seams, modular or weatherproof gear. */
   Technical = 'Technical',
+  /** Space-age or sci-fi visions: metallics, plastics, chrome, synthetic or tech-driven shapes and a forward-looking silhouette. */
   Futuristic = 'Futuristic',
+  /** Cut and fit as the core: suiting, sharp shoulders, precise shirting and coats from tailoring traditions. */
   Tailored = 'Tailored',
+  /** Revives past decades: archival reproductions, retro silhouettes, deadstock or vintage-inspired fabrics and graphics. */
   Vintage = 'Vintage',
+  /**
+   * Free-spirited dressing drawn from folk, craft and travel: loose, flowing shapes (peasant
+   * blouses, maxi dresses, kaftans, tunics), handwork such as embroidery, crochet, patchwork,
+   * fringe, block printing and natural dyes, and layered prints, often with a 1960s–70s spirit.
+   * Only when it is a lasting core of the brand's look.
+   */
   Bohemian = 'Bohemian',
+  /** Dreamlike and absurd: trompe-l'œil, body parts and everyday objects out of context, witty, unreal proportions. */
   Surrealist = 'Surrealist',
 }
 
@@ -82,14 +114,15 @@ export const aesthetics = Object.values(Aesthetic);
 export const productTags = Object.values(ProductTag);
 export const collectionTags = Object.values(CollectionTag);
 
-/** Tuple lengths also enforce the editorial limits while editing houses.ts. */
+/** Tuple lengths also enforce the editorial limits while editing houses.ts (aesthetics have no maximum). */
 type OneToThree<T> = readonly [T] | readonly [T, T] | readonly [T, T, T];
 type OneToFour<T> = OneToThree<T> | readonly [T, T, T, T];
 
 export interface HouseTags {
   readonly marketPositioning: MarketPositioning;
   readonly brandCategory: readonly [BrandCategory, ...BrandCategory[]];
-  readonly aesthetic: OneToThree<Aesthetic>;
+  /** At least one; as many as are a real core of the brand's look. */
+  readonly aesthetic: readonly [Aesthetic, ...Aesthetic[]];
   /** Unisex ranges can be represented in both collections; Couture is added for houses with a couture line. */
   readonly collections: OneToThree<CollectionTag>;
   /** Empty only for couture-only houses (Couture is a collection, not a product). */
