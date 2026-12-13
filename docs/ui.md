@@ -210,7 +210,7 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
   removes that button and the desktop's Explorer icon reopens it. Other windows
   open, restore and focus without it; only a new map selection (search, Show on
   Map, links) reopens it. Desktop icons (`desktopShortcuts` in App: My Computer,
-  Explorer, Recycle Bin — `type: 'system'` — then Statistics, Spreadsheet, Settings, Notepad) stack down
+  Explorer, Recycle Bin — `type: 'system'` — then Statistics, Spreadsheet, Settings, Notepad, Find Brands, Trivia) stack down
   the desktop's left edge under every window, in `arrangeIcons` order (in the `.desktop-icons` layer; a maximized map covers them, and
   Quick Launch and the Start menu still open the same things),
   laid out by `DesktopIcons` (`ui/desktop-icon.tsx`): drag across bare desktop for a dotted rubber band
@@ -232,6 +232,10 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
   enough for its brands, up to `CITY_GRID_ROWS` (4) rows (`cityWindowSize`);
   larger places scroll. Windows are always wide enough for a scrollbar, so rows of four never wrap, and the columns are centred in
   what it leaves, so the padding is even (at least 16px a side) with or without one.
+  Icon labels (`IconName`, shared by place windows, My Computer and Recycle Bin) take up to
+  two balanced lines and break only between words: a single word wider than the label
+  (TONYWACK, Wooyoungmi) shrinks its font (down to 10px, measured on a canvas) rather than
+  splitting off a letter or two; only a word too long even then breaks mid-word.
   Under Find, a toolbar holds View (Large Icons / Details), Sort by (Name /
   Founded oldest first / Tier from High Luxury down; `sortPlaceBrands`, unknowns
   last, ties by name; each section sorts on its own) and Show on Map, which calls
@@ -258,7 +262,13 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
   window moves to the new pin); place windows opened any other way cascade from the left edge,
   and up to `MAX_LOCATION_WINDOWS` stay open, the least recently used reused.
   Country windows (`Place` kind `country`) list a country's main brands the same
-  way. In brand Properties, "Based in" city and country and the Origin city and
+  way. While a country window is the active window, the map shows only that country
+  (`graph.setCountryFocus`, from App's active window): brands whose map location is in it
+  (`mapCountryForHouse`, so labels follow their root and Origin mode uses origins), combined with
+  the tag and year filters, so partners abroad and their lines hide too; its border is outlined
+  in navy with a faint fill (`.country-focus`, yellow at night; `geo.ts countryOutline`, none for
+  countries too small for the 110m atlas). Focusing any other window, or closing it, restores every
+  country; clicking the map keeps the focus. In brand Properties, "Based in" city and country and the Origin city and
   country are links (`onOpenPlace`) that open these windows; cities open their map
   location (`mapLocationForCity`). Place windows also list main brands founded
   there but based elsewhere now (`placeOrigins`), under a "Founded here, now based
@@ -278,6 +288,16 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
   and year), Show All on Map (`showBrands`), Copy Link, saved searches (a name and the filters' share-link hash,
   `designer-map:saved-searches`; Save Search… replaces a same-named one), then a sortable Details list of the
   matching brands (`designer-map:find-sort`; click for Properties, right-click for Show on Map) and the count.
+- Brand sets are named lists of brands applied as one more filter, `HouseFilters.set` (a set id): App keeps only the
+  set's brands, alongside the tags and year, so Clear Filters, New Search, saved searches and the link (`set=archive`)
+  cover it. Built-in sets are `data/brand-sets.ts` (editorial picks, main houses rather than every label); the user's own
+  sets, edits to built-ins and deleted built-ins live in `designer-map:brand-sets` (`ui/brand-sets.ts`, one
+  `useSyncExternalStore` store; brands no longer in the data drop out). Find Brands ▸ Sets lists them as radios with
+  counts under the tags and year, with New Set…, Edit Set… and Delete (acting on the applied set) and Restore Default
+  Sets; Save as Set… under the tabs makes a set of the listed brands (`BrandSetEditor`). The toolbar shows the applied
+  set as a "Set: name" chip, Explorer ▸ Favorites lists every set (picking the applied one again removes it), and a brand
+  window's Sets… button (`BrandSetsButton`) ticks the sets the brand is in. The user's own sets only open in their
+  browser: a link to one drops the set.
 - The map always fills its window. Properties windows float on the desktop above it
   (`PropertiesWindow`): drag the title bar to move, the corner grip to resize,
   Maximize / Restore (or double-click the title bar; `PropertyWindow.maximized`,
@@ -345,6 +365,9 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
     (Start menu, `import.meta.env.DEV` only) lists research gaps across all brands:
     no founder of any kind (`housesWithoutFounder`: person, brand, group or organization), likely missing origins (`missingOriginCandidates`), and no
     founding year, logo, website or Instagram.
+  - Brand Properties shows the latest recorded Instagram follower count after the @handle
+    (`· 12.3M followers`, compact from 10,000 up, `~` when approximate; hover shows the date), from
+    `instagramFollowersOf` in `data/index.ts`. Brands without a snapshot show only the handle.
   - Tip of the Day (`desktop.ts TIPS`, tool type `tips`, `ui/tip-of-the-day.tsx`, light-bulb `StartIcon` "tip"): Win98's
     "Did you know..." box, with the bulb in a grey strip beside a white panel, a "Show tips at startup" checkbox, Next Tip
     and Close. Facts come from `tipFacts()` in `ui/tips.ts` (no React): a hand-picked list of fashion history fun facts
@@ -354,6 +377,15 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
     box (`matchingItems` over each tip's linked brands and their aliases), keeping list order and each match's number in the full list;
     One at a Time returns to the single tip. A fresh visit (no session restored) opens it unless `designer-map:tips-at-startup` is `off`; Start ▸ Tip of the Day
     opens it any time.
+  - Fashion Trivia (`desktop.ts TRIVIA`, tool type `trivia`, taskbar group "Trivia", `ui/trivia.tsx`, a lazy window;
+    `StartIcon` "trivia", a navy question mark in a yellow speech bubble): opened from its desktop icon or Quick Launch
+    ("Trivia"). Tip of the Day's layout with a navy strip: each round deals 10 distinct questions at random (`newRound`)
+    from the hand-picked bank in `ui/trivia-questions.ts` (no React), with the four choices shuffled (`choicesFor`).
+    Click an answer or press A–D / 1–4: the choices lock, the right one turns green with ✓, a wrong pick red with ✗,
+    the others grey out, and a yellow box says Correct! or "Wrong. The answer is …", then the question's `fact` and a
+    "More about <brand>" link to that brand's window. Next Question (focused, so Enter works) moves on; after the
+    tenth, See Score shows the score out of 10 with a rating line, Play Again and Close. Rounds aren't remembered:
+    a refresh deals a new one. The strip hides at phone width.
   - Spreadsheet (`desktop.ts LIST_VIEW`, tool type `list`): an Excel 2000 workbook ("Designer Map.xls"),
     opened from the Start menu, its desktop icon or Quick Launch (
     icon `public/assets/excel.webp`, cropped from `excel.jpg`). The code is in `ui/spreadsheet/`: `data.ts` holds the sheets
@@ -363,7 +395,7 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
     `menus.ts` and `keys.ts`. `GridRow` is memoized: give it primitives or stable objects (its handlers go
     through `useStable`), or every row redraws on each selection change.
     - Sheets (`SHEETS`, each a `defineSheet` of columns with `values`, a default `width` and optional
-      per-value `links` / in-cell `menu`, `year` for decade grouping): Brands (incl. Website, Instagram,
+      per-value `links` / in-cell `menu`, `year` for decade grouping): Brands (incl. Website, Instagram, Instagram followers (blank without a snapshot),
       Current creative director, Creative directors, Collaborations and Sublabels — creative counts exclude
       `Other` and business roles; the last two have in-cell lists), Groups, Designers, Careers
       (one row per tenure), Collaborations (one row per release, newest first; no names or notes) and
@@ -592,7 +624,7 @@ Architecture and data rules are in [CLAUDE.md](../CLAUDE.md).
 - `style.css` only imports `src/styles/*.css`, in cascade order; `night-chrome.mjs` joins them first, so the
   night styles still come after every day rule. Keep new rules in the matching file.
 - Production builds are split: each big data file, the libraries and the app are separate files (vite.config.ts),
-  so a release only re-downloads what changed. Spreadsheet, Statistics, My Computer and Notepad are
+  so a release only re-downloads what changed. Spreadsheet, Statistics, My Computer, Notepad, Tip of the Day and Trivia are
   `lazyWindow`s (`ui/lazy-windows.ts`), fetched once the map is idle. Importing one of them directly from
   App, or from anything App loads, puts it back in the first download.
 - Brand and designer `notes` move to their own file in production (`scripts/split-notes.mjs`,

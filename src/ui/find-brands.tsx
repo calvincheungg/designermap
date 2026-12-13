@@ -1,9 +1,11 @@
 import { useCallback, useId, useMemo, useState, type MouseEvent } from 'react';
 import { houses } from '../data';
-import { filterCount, filterOptionCounts, hasHouseFilters, isMultiTagGroup, marketPositionings, matchesAll, type HouseFilters } from '../data/tags';
+import { filterOptionCounts, hasHouseFilters, isMultiTagGroup, marketPositionings, matchesAll, matchesHouseFilters, tagFilterCount, type HouseFilters } from '../data/tags';
 import type { ConnectionFilter } from '../graph/graph';
 import type { House } from '../types';
 import { collator } from '../text';
+import { BrandSetEditor } from './brand-set-editor';
+import { defaultSetsChanged, deleteBrandSet, getBrandSet, restoreDefaultSets, useBrandSets } from './brand-sets';
 import { useStoredChoice } from './city-window';
 import { ContextMenu, type MenuAction } from './context-menu';
 import { Dialog } from './dialog';
@@ -17,9 +19,9 @@ import { Tabs } from './tabs';
 
 /**
  * Find Brands (Start ▸ Find Brands…, F3): every map filter in one modeless
- * window, after Win98's Find: Files or Folders. Tabs hold the tag, date and
- * connection filters, which apply as they change; the matching brands are
- * listed underneath.
+ * window, after Win98's Find: Files or Folders. Tabs hold the tag, brand set,
+ * date and connection filters, which apply as they change; the matching brands
+ * are listed underneath.
  */
 
 /** Saved searches: a name and the share-link hash of its filters and year (share-link.ts). */
@@ -69,6 +71,7 @@ export function FindBrandsContent(props: FindBrandsProps) {
   const closeMenu = useCallback(() => setMenu(null), []);
   const [saved, setSaved] = useState<SavedSearch[]>(readSavedSearches);
   const [naming, setNaming] = useState<string | null>(null);
+  const [newSet, setNewSet] = useState<readonly string[] | null>(null);
   const store = (list: SavedSearch[]) => { setSaved(list); writeJson(SAVED_SEARCHES_KEY, list); };
   const hash = sharedViewHash({ selection: null, year, filters }, maxYear);
   const current = saved.find((item) => item.hash === hash)?.name ?? '';
@@ -94,15 +97,16 @@ export function FindBrandsContent(props: FindBrandsProps) {
     onYear(view.year ?? maxYear);
   };
 
-  const tagCount = filterCount(filters);
+  const tagCount = tagFilterCount(filters);
   return <div className="find-brands">
     <Tabs label="Find Brands" storageKey="designer-map:find-tab"
-      tabs={[['tags', tagCount ? `Tags (${tagCount})` : 'Tags'], ['dates', year < maxYear ? 'Date (1)' : 'Date'], ['connections', 'Connections']]}
-      panels={{ tags: () => <TagsPanel {...props} />, dates: () => <DatesPanel {...props} />, connections: () => <ConnectionsPanel {...props} /> }} />
+      tabs={[['tags', tagCount ? `Tags (${tagCount})` : 'Tags'], ['sets', filters.set ? 'Sets (1)' : 'Sets'], ['dates', year < maxYear ? 'Date (1)' : 'Date'], ['connections', 'Connections']]}
+      panels={{ tags: () => <TagsPanel {...props} />, sets: () => <SetsPanel {...props} />, dates: () => <DatesPanel {...props} />, connections: () => <ConnectionsPanel {...props} /> }} />
     <div className="find-commands">
       <button type="button" disabled={!filtered} onClick={() => { onFilters({}); onYear(maxYear); }}>New Search</button>
       <button type="button" disabled={!hasHouseFilters(filters) || !rows.length} onClick={() => onShowBrands(rows.map((house) => house.id))}>Show All on Map</button>
       <button type="button" onClick={onCopyLink}>Copy Link</button>
+      <button type="button" disabled={!filtered || !rows.length} title="A new brand set of the brands listed below" onClick={() => setNewSet(rows.map((house) => house.id))}>Save as Set…</button>
     </div>
     <div className="find-commands find-saved">
       <SelectBox label="Saved searches" className="find-saved-choice" values={['', ...saved.map((item) => item.name)]} value={current}
@@ -123,6 +127,7 @@ export function FindBrandsContent(props: FindBrandsProps) {
     </table></div> : <p className="hint city-empty find-results">No brands match. Untick a box or choose New Search.</p>}
     <p className="status-bar-field city-count" role="status">{rows.length.toLocaleString()} of {houses.length.toLocaleString()} brands</p>
     {menu && <ContextMenu x={menu.x} y={menu.y} label={`${menu.house.name} actions`} actions={actions(menu.house)} onClose={closeMenu} />}
+    {newSet && <BrandSetEditor houses={newSet} onCancel={() => setNewSet(null)} onSaved={(set) => { setNewSet(null); onFilters({ set }); onYear(maxYear); }} />}
     {naming !== null && <Dialog title="Save Search" disabled={!naming.trim()} onCancel={() => setNaming(null)}
       onSubmit={() => { store(saveSearch(saved, { name: naming, hash })); setNaming(null); }}>
       <div className="field-row-stacked"><label htmlFor="find-save-name">Save this search as:</label>
@@ -133,10 +138,20 @@ export function FindBrandsContent(props: FindBrandsProps) {
 }
 
 /** One fieldset per group: "any of" / "all of" where a brand can have several, then checkboxes with how many brands each would show. */
+/** The brands the year leaves on the map (App's visibleHouses before the tag and set filters). */
+function useYearPool(year: number, maxYear: number) {
+  return useMemo(() => year >= maxYear ? houses : houses.filter((house) => (house.founded ?? -Infinity) <= year), [year, maxYear]);
+}
+
 function TagsPanel({ filters, onFilters, year, maxYear }: FindBrandsProps) {
   const id = useId();
-  // The same brands the year leaves on the map (App's visibleHouses before the tag filters).
-  const pool = useMemo(() => year >= maxYear ? houses : houses.filter((house) => (house.founded ?? -Infinity) <= year), [year, maxYear]);
+  const sets = useBrandSets();
+  const yearPool = useYearPool(year, maxYear);
+  // Within the applied brand set, if any.
+  const pool = useMemo(() => {
+    const set = sets.find((item) => item.id === filters.set);
+    return set ? yearPool.filter((house) => set.houses.includes(house.id)) : yearPool;
+  }, [yearPool, sets, filters.set]);
   return <div className="find-tags">{filterFields.map(([group, label, options]) => {
     const counts = filterOptionCounts(pool, filters, group);
     const checked = (option: string) => filters[group]?.some((item) => item === option) ?? false;
@@ -158,6 +173,45 @@ function TagsPanel({ filters, onFilters, year, maxYear }: FindBrandsProps) {
       })}</div>
     </fieldset>;
   })}</div>;
+}
+
+/** Brand sets: pick one to show only its brands (with the tags and year); make, change and delete sets. */
+function SetsPanel({ filters, onFilters, year, maxYear }: FindBrandsProps) {
+  const id = useId();
+  const sets = useBrandSets();
+  const yearPool = useYearPool(year, maxYear);
+  const shown = useMemo(() => new Set(yearPool.filter((house) => matchesHouseFilters(house.tags, filters)).map((house) => house.id)), [yearPool, filters]);
+  const [editing, setEditing] = useState<'new' | 'edit' | null>(null);
+  const [confirming, setConfirming] = useState(false);
+  const applied = getBrandSet(filters.set);
+  const apply = (set: string | undefined) => {
+    const { set: _, ...rest } = filters;
+    onFilters(set ? { ...rest, set } : rest);
+  };
+  return <div className="find-sets">
+    <p>Show only the brands in a set:</p>
+    <div className="find-set-options" role="radiogroup" aria-label="Brand set">
+      <div className="field-row"><input type="radio" id={`${id}-none`} name={`${id}-set`} checked={!applied} onChange={() => apply(undefined)} />
+        <label htmlFor={`${id}-none`}>All brands</label></div>
+      {sets.map((set) => <div className="field-row" key={set.id}>
+        <input type="radio" id={`${id}-${set.id}`} name={`${id}-set`} checked={applied?.id === set.id} onChange={() => apply(set.id)} />
+        <label htmlFor={`${id}-${set.id}`}>{set.name} <span className="find-option-count">({set.houses.filter((house) => shown.has(house)).length.toLocaleString()})</span></label>
+      </div>)}
+    </div>
+    <div className="find-commands">
+      <button type="button" onClick={() => setEditing('new')}>New Set…</button>
+      <button type="button" disabled={!applied} onClick={() => setEditing('edit')}>Edit Set…</button>
+      <button type="button" disabled={!applied} onClick={() => setConfirming(true)}>Delete</button>
+      <button type="button" disabled={!defaultSetsChanged()} onClick={restoreDefaultSets}>Restore Default Sets</button>
+    </div>
+    <p className="hint">Add a brand to a set from its Properties window (Sets…). Counts follow the tags and year.</p>
+    {editing && <BrandSetEditor {...(editing === 'edit' && applied ? applied : {})} onCancel={() => setEditing(null)}
+      onSaved={(set) => { setEditing(null); apply(set); }} />}
+    {confirming && applied && <Dialog title="Delete Brand Set" submitLabel="Yes" onCancel={() => setConfirming(false)}
+      onSubmit={() => { setConfirming(false); apply(undefined); deleteBrandSet(applied.id); }}>
+      <p>Delete the set “{applied.name}”?{applied.builtIn ? ' Restore Default Sets brings it back.' : ''}</p>
+    </Dialog>}
+  </div>;
 }
 
 function MatchRadio({ id, name, checked, label, onPick }: { id: string; name: string; checked: boolean; label: string; onPick: () => void }) {

@@ -1,7 +1,7 @@
 import { FOLDER_VIEWS, useFolderView } from './folder-view';
 import { oneOf, useSetting } from './storage';
 import { collator } from '../text';
-import { useCallback, useContext, useId, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { useCallback, useContext, useId, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { MAX_PROPERTY_WINDOWS } from './desktop';
 import { favoriteAction, FavoritesContext } from './favorites';
 import { PlacePath } from './place-path';
@@ -99,6 +99,51 @@ export function cityWindowSize(count: number, knownFor = false) {
     width: CHROME.width + columns * CELL.width + (columns - 1) * CELL.columnGap,
     height: CHROME.height + (knownFor ? KNOWN_FOR_ROW : 0) + rows * CELL.height + (rows - 1) * CELL.rowGap,
   };
+}
+
+/** Width the label text gets under a Large Icons tile: 72px cell − button and label padding. */
+const ICON_NAME_WIDTH = 64;
+const ICON_NAME_SIZE = 12;
+/** Smallest font a too-long single word shrinks to before it may break mid-word. */
+const ICON_NAME_MIN_SIZE = 10;
+const nameSizes = new Map<string, number>();
+let measureContext: CanvasRenderingContext2D | null | undefined;
+
+/** Font size that fits the name's longest word on one line, so names wrap only between words. */
+function iconNameSize(name: string, family: string): number {
+  const key = `${family}\n${name}`;
+  const cached = nameSizes.get(key);
+  if (cached) return cached;
+  // Created once; null where canvas is unavailable (jsdom), which keeps the plain size.
+  if (measureContext === undefined) measureContext = document.createElement('canvas').getContext('2d');
+  if (!measureContext) return ICON_NAME_SIZE;
+  measureContext.font = `${ICON_NAME_SIZE}px ${family}`;
+  const widest = Math.max(...name.split(/\s+/).map((word) => measureContext!.measureText(word).width));
+  const size = widest > ICON_NAME_WIDTH
+    ? Math.max(ICON_NAME_MIN_SIZE, Math.floor(ICON_NAME_SIZE * ICON_NAME_WIDTH / widest * 4) / 4)
+    : ICON_NAME_SIZE;
+  nameSizes.set(key, size);
+  return size;
+}
+
+/** A Large Icons label: up to two lines, broken between words; a single long word shrinks to fit. */
+export function IconName({ name }: { name: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [size, setSize] = useState(ICON_NAME_SIZE);
+  useLayoutEffect(() => {
+    let live = true;
+    const measure = () => {
+      if (live && ref.current) setSize(iconNameSize(name, getComputedStyle(ref.current).fontFamily));
+    };
+    measure();
+    // Canvas measures with a fallback font until the pixel font loads; measure again then.
+    const fonts = document.fonts as FontFaceSet | undefined;
+    if (ref.current && fonts && !fonts.check(`${ICON_NAME_SIZE}px ${getComputedStyle(ref.current).fontFamily}`)) {
+      void fonts.ready.then(() => { nameSizes.clear(); measure(); });
+    }
+    return () => { live = false; };
+  }, [name]);
+  return <span ref={ref} className="city-icon-name" style={size === ICON_NAME_SIZE ? undefined : { fontSize: size }}>{name}</span>;
 }
 
 /** The map's icon: a logo inside the grey Win98 frame, or the (already framed) initials square. */
@@ -239,7 +284,7 @@ export function PlaceWindowContent({ place, visibleIds, onSelect, onShowOnMap, o
   const tile = (house: House) => <li key={house.id}>
     <button type="button" className={`city-icon${selected.has(house.id) ? ' selected' : ''}`} aria-pressed={selected.has(house.id) || undefined} title={house.name} onClick={pick(house)} onContextMenu={openMenu(house)}>
       <BrandIcon house={house} />
-      <span className="city-icon-name">{house.name}</span>
+      <IconName name={house.name} />
     </button>
   </li>;
   const row = (house: House) => <tr key={house.id} className={selected.has(house.id) ? 'highlighted' : undefined} onClick={pick(house)} onContextMenu={openMenu(house)}>

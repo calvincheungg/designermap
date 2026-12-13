@@ -107,6 +107,39 @@ describe('night mode', () => {
   });
 });
 
+describe('country focus', () => {
+  const shownCities = () => graph.cy.nodes('[kind = "marker"][!isCluster]').not('.hidden').map((n) => n.data('city') as string).sort();
+  const outline = (pane: HTMLElement) => pane.querySelector('.country-focus')!.getAttribute('d') ?? '';
+
+  it("shows only the country's pins, outlines its border, and restores every pin when cleared", () => {
+    graph.destroy();
+    const pane = document.createElement('div');
+    graph = new DesignerGraph(pane, { onSelect });
+    const all = shownCities();
+    expect(outline(pane)).toBe('');
+    graph.setCountryFocus('FR');
+    expect(shownCities()).toEqual(['Paris']);
+    expect(outline(pane)).not.toBe('');
+    // A label shares its root's pin, so focusing the root's country keeps it.
+    graph.setCountryFocus('DE');
+    expect(shownCities()).toEqual(['Berlin']);
+    graph.setCountryFocus(undefined);
+    expect(shownCities()).toEqual(all);
+    expect(outline(pane)).toBe('');
+  });
+
+  it('combines with tag filters and hides connection partners abroad', () => {
+    graph.setHouseFilter(new Set(['regionalOne']));
+    graph.setCountryFocus('US');
+    expect(shownCities()).toEqual(['Gardena']);
+    graph.setHouseFilter(undefined);
+    graph.select({ kind: 'house', id: 'connected' });
+    graph.setCountryFocus('FR');
+    expect(openHouses()).not.toContain('selected');
+    expect(openHouses()).toContain('connected');
+  });
+});
+
 describe('regional cluster interaction', () => {
   const clusters = () => graph.cy.nodes('[kind = "marker"][?isCluster]');
   const settleZoom = (zoom: number) => {

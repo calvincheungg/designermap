@@ -8,11 +8,12 @@ import { afterEach, beforeAll, beforeEach, vi } from 'vitest';
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import type userEvent from '@testing-library/user-event';
 import type { GraphCallbacks } from '../graph/graph';
+import { reloadBrandSets } from '../ui/brand-sets';
 import { preloadWindows } from '../ui/lazy-window';
 
 type Fn = ReturnType<typeof vi.fn>;
 export const mocks = { instances: [] as {
-  select: Fn; setHouseFilter: Fn; setYear: Fn; setShowMoves: Fn; setShowCollaborations: Fn; setConnectionFilter: Fn;
+  select: Fn; setHouseFilter: Fn; setCountryFocus: Fn; setYear: Fn; setShowMoves: Fn; setShowCollaborations: Fn; setConnectionFilter: Fn;
   setAllExpanded: Fn; fit: Fn; destroy: Fn; houseAt: Fn; showCities: Fn; setNight: Fn; setTextScale: Fn; setPulses: Fn;
   locationBox: Fn; restoreView: Fn;
 }[] };
@@ -23,6 +24,7 @@ export const graphModule = {
     allExpanded = false;
     select = vi.fn();
     setHouseFilter = vi.fn();
+    setCountryFocus = vi.fn();
     setYear = vi.fn();
     setShowMoves = vi.fn();
     setShowCollaborations = vi.fn();
@@ -72,6 +74,7 @@ export function setupApp() {
     cleanup();
     localStorage.clear();
     sessionStorage.clear();
+    reloadBrandSets();
     // Share links write the view into the URL hash; start each test from a plain URL.
     history.replaceState(null, '', '/');
     mocks.instances.length = 0;

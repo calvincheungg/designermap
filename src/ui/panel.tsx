@@ -1,8 +1,8 @@
 import { useNotes } from './use-notes';
 import { Fragment, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  awardName, awardsOf, careerOf, collaborationsOf, formatAwardYear, countryNames, formatTenureYears, foundersOf, getDesigner, getGroup,
-  getHouse, housesInGroup, isBusinessLeadership, labelsOf, movesOf, parentHouseOf, regionalHousesInGroup, tenuresAt,
+  awardName, awardsOf, careerOf, collaborationsOf, formatAwardYear, countryNames, formatFollowers, formatTenureYears, foundersOf, getDesigner, getGroup,
+  getHouse, housesInGroup, instagramFollowersOf, isBusinessLeadership, labelsOf, movesOf, parentHouseOf, regionalHousesInGroup, tenuresAt,
 } from '../data';
 import type { Selection as GraphSelection } from '../graph/graph';
 import type { Collaboration, House, HouseEvent, HouseTenure, Tenure } from '../types';
@@ -15,6 +15,7 @@ import type { FilterGroup } from '../data/tags';
 import { matchingItems, SelectBox } from './listbox';
 import { TOTAL_SCHEME, YearChart } from './year-chart';
 import { FavoritesContext } from './favorites';
+import { BrandSetsButton } from './brand-set-editor';
 
 export type Selection = GraphSelection;
 /** A place window: a map location's brands, or a country's. */
@@ -220,6 +221,7 @@ function ItemActions({ item, onShowOnMap, onHideOnMap, shownOnMap, onCopyLink }:
       if (hiding) onHideOnMap?.(); else onShowOnMap(item);
     }}>{hide ? 'Hide' : 'Show on Map'}</button>}
     {onCopyLink && <button type="button" onClick={() => void onCopyLink(item).then(setCopied)}><span role="status">{copied === null ? 'Copy Link' : copied ? 'Copied' : 'Could not copy'}</span></button>}
+    {item.kind === 'house' && favorites && <BrandSetsButton houseId={item.id} />}
   </div>;
 }
 
@@ -300,7 +302,7 @@ function HouseProfile({ house, year, onSelect, onTag, onOpenPlace, onShowOnMap, 
       ['Label of', parent && <EntityLink kind="house" id={parent.id} onSelect={onSelect}>{parent.name}</EntityLink>],
       ['Group', house.parentGroup && <EntityLink kind="group" id={house.parentGroup} onSelect={onSelect}>{getGroup(house.parentGroup)?.name ?? house.parentGroup}</EntityLink>],
       ['Website', house.website && <Website url={house.website} />],
-      ['Instagram', house.instagram && <a href={`https://www.instagram.com/${house.instagram}/`} target="_blank" rel="noreferrer">@{house.instagram}</a>],
+      ['Instagram', house.instagram && <InstagramLink house={house} />],
     ]} /></div></div>
     {!!labels.length && <fieldset><legend>Labels ({labels.length})</legend><HouseList list={labels} onSelect={onSelect} /></fieldset>}
     {!!house.regionalAffiliations?.length && <fieldset><legend>Regional Relationships</legend><ul>
@@ -386,4 +388,13 @@ export function PanelContent({ selection, year = Infinity, onSelect, onTag, onOp
   if (selection?.kind === 'designer') return <DesignerProfile key={selection.id} id={selection.id} onSelect={onSelect} onOpenAward={onOpenAward} onShowOnMap={onShowOnMap} onHideOnMap={onHideOnMap} shownOnMap={shownOnMap} onCopyLink={onCopyLink} />;
   if (selection?.kind === 'group') return <GroupProfile key={selection.id} id={selection.id} onSelect={onSelect} onShowOnMap={onShowOnMap} onHideOnMap={onHideOnMap} shownOnMap={shownOnMap} onCopyLink={onCopyLink} />;
   return <p className="hint">Nothing selected.</p>;
+}
+
+/** The house's @handle link, with its latest recorded follower count when there is one. */
+function InstagramLink({ house }: { house: House }) {
+  const count = instagramFollowersOf(house.id);
+  return <>
+    <a href={`https://www.instagram.com/${house.instagram}/`} target="_blank" rel="noreferrer">@{house.instagram}</a>
+    {count && <span className="instagram-followers" title={`As of ${count.date}`}>{` · ${count.approximate ? '~' : ''}${formatFollowers(count.followers)}`}</span>}
+  </>;
 }

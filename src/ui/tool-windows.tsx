@@ -4,7 +4,7 @@ import { countryNames, getHouse, houses } from '../data';
 import { housesWithoutFounder, missingOriginCandidates } from '../data/validate';
 import { minesweeperColour } from '../graph/minesweeper';
 import type { House } from '../types';
-import { BrandIcon, cityWindowSize, useStoredChoice } from './city-window';
+import { BrandIcon, IconName, cityWindowSize, useStoredChoice } from './city-window';
 import { FOLDER_VIEWS, useFolderView } from './folder-view';
 import { ContextMenu, type MenuAction } from './context-menu';
 import { SelectBox } from './listbox';
@@ -100,7 +100,7 @@ export function RecycleBinContent({ visibleHouses, year, onSelect, onShowOnMap }
             <button type="button" className="city-icon" title={`${house.name}\nOriginal location: ${originalLocation(house)}\nDate deleted: ${house.closed}`}
               onClick={() => open(house.id)} onContextMenu={openMenu(house)}>
               <BrandIcon house={house} />
-              <span className="city-icon-name">{house.name}</span>
+              <IconName name={house.name} />
             </button>
           </li>)}
         </ul>}
@@ -166,6 +166,7 @@ export function HelpContent() {
         <li>Start ▸ Spreadsheet lists every brand, group, designer, career role, collaboration and location, one sheet tab each. Right-click a cell to filter by it, drag or shift-click to select and copy a range, try Insert ▸ Chart and the PivotTable tab, and use File ▸ Save As CSV to export. Type in its formula bar to search. Its sorting, filters and search only change that list, never the map.</li>
         <li>Settings ▸ Appearance switches between Day and Night (or follows your system) and sets the desktop wallpaper; Accessibility sets text size, pointer size and animations.</li>
         <li>My Computer browses everything as folders: Locations (C:) by continent, country and city (states and provinces in the USA and Canada), Brands (D:) by market position, Groups (E:) and Designers (F:) A–Z. Backspace goes up a folder.</li>
+        <li>The Trivia desktop icon plays Fashion Trivia: ten random multiple-choice questions on brand history. Press A–D to answer and Enter for the next question; every answer shows the story behind it.</li>
         <li>Notepad keeps a note in this browser. Press F5 in it to insert the time and date, or use File ▸ Save As… to download it.</li>
         <li>Start ▸ Documents lists what you opened recently. Start ▸ Reset View clears everything and starts again.</li>
       </ul>

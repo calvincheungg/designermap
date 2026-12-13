@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { aesthetics, brandCategories, collectionTags, filterCount, marketPositionings, matchesAll, productTags, type FilterGroup, type HouseFilters, type MultiTagGroup } from '../data/tags';
+import { getBrandSet, useBrandSets } from './brand-sets';
 import { tagLabel } from './labels';
 
 export type { FilterGroup } from '../data/tags';
@@ -30,12 +31,14 @@ export function setMatchAll(filters: HouseFilters, group: MultiTagGroup, all: bo
   return matchAll.length ? { ...plain, matchAll } : plain;
 }
 
-/** Toolbar strip listing active filters as removable chips; hidden when none are set. Clicking the count opens Find Brands. */
+/** Toolbar strip listing the brand set and active filters as removable chips; hidden when none are set. Clicking the count opens Find Brands. */
 export function ActiveFilters({ value, onChange, count, total, onEdit }: {
   value: HouseFilters; onChange: (filters: HouseFilters) => void; count: number; total: number; onEdit?: () => void;
 }) {
   const list = useRef<HTMLDivElement>(null);
   const restoreFocus = useRef(false);
+  useBrandSets();
+  const set = getBrandSet(value.set);
   const selected = filterCount(value);
   useLayoutEffect(() => {
     if (!restoreFocus.current) return;
@@ -48,6 +51,11 @@ export function ActiveFilters({ value, onChange, count, total, onEdit }: {
     <span id="filter-count" role="status" aria-live="polite">{onEdit
       ? <button type="button" className="filter-count-button" title="Change filters (F3)" onClick={onEdit}>{countText}</button> : countText}</span>
     <div id="selected-filters" className="selected-filter-list" ref={list}>
+      {set && <button type="button" className="filter-chip" aria-label={`Remove the ${set.name} set`} onClick={() => {
+        restoreFocus.current = true;
+        const { set: _, ...rest } = value;
+        onChange(rest);
+      }}>Set: {set.name} ×</button>}
       {filterFields.flatMap(([group, label, options]) => options.filter((option) => value[group]?.some((item) => item === option)).map((option) =>
         <button type="button" key={`${group}:${option}`} className="filter-chip" aria-label={`Remove ${tagLabel(option)} from ${label}`} onClick={() => {
           restoreFocus.current = true;

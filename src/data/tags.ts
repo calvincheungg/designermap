@@ -137,10 +137,12 @@ export interface HouseFilters {
   product?: readonly ProductTag[];
   /** Groups that need every checked value instead of any one of them (a house has one market position, so it's never listed). */
   matchAll?: readonly MultiTagGroup[];
+  /** A brand set's id (ui/brand-sets.ts): only its brands. Applied by App, since a set lists houses rather than tags. */
+  set?: string;
 }
 
 /** The filter groups, in the order the interface lists them. */
-export type FilterGroup = Exclude<keyof HouseFilters, 'matchAll'>;
+export type FilterGroup = Exclude<keyof HouseFilters, 'matchAll' | 'set'>;
 /** Groups where a house can carry several values, so "all of" means something. */
 export type MultiTagGroup = Exclude<FilterGroup, 'marketPositioning'>;
 export const FILTER_GROUPS = ['marketPositioning', 'brandCategory', 'aesthetic', 'collections', 'product'] as const satisfies readonly FilterGroup[];
@@ -151,8 +153,10 @@ const tagValues = (tags: HouseTags, group: FilterGroup): readonly string[] =>
   group === 'marketPositioning' ? [tags.marketPositioning] : tags[group];
 /** "All of" for a group with several values checked; otherwise "any of". */
 export const matchesAll = (filters: HouseFilters, group: FilterGroup) => isMultiTagGroup(group) && !!filters.matchAll?.includes(group);
-/** Number of checked values across every group. */
-export const filterCount = (filters: HouseFilters) => FILTER_GROUPS.reduce((sum, group) => sum + (filters[group]?.length ?? 0), 0);
+/** Number of checked tag values across every group. */
+export const tagFilterCount = (filters: HouseFilters) => FILTER_GROUPS.reduce((sum, group) => sum + (filters[group]?.length ?? 0), 0);
+/** Checked tag values, plus one for a brand set. */
+export const filterCount = (filters: HouseFilters) => tagFilterCount(filters) + (filters.set ? 1 : 0);
 export const hasHouseFilters = (filters: HouseFilters) => filterCount(filters) > 0;
 
 function matchesGroup(tags: HouseTags, group: FilterGroup, selected: readonly string[] | undefined, all: boolean) {

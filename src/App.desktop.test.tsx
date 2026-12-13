@@ -191,14 +191,14 @@ describe('Windows features', () => {
     localStorage.removeItem('designer-map:desktop-arrange');
     render(<App />);
     const labels = () => [...document.querySelectorAll('.desktop-icon-label')].map((label) => label.textContent);
-    expect(labels()).toEqual(['My Computer', 'Explorer', 'Recycle Bin', 'Statistics', 'Spreadsheet', 'Settings', 'Notepad', 'Find Brands']);
+    expect(labels()).toEqual(['My Computer', 'Explorer', 'Recycle Bin', 'Statistics', 'Spreadsheet', 'Settings', 'Notepad', 'Find Brands', 'Trivia']);
     const desktop = () => fireEvent.contextMenu(document.querySelector('.desktop-area')!, { clientX: 300, clientY: 300 });
     desktop();
     const menu = screen.getByRole('menu', { name: 'Desktop' });
     expect([...menu.querySelectorAll('button')].map((item) => item.textContent))
       .toEqual(['Arrange Icons by Name', '✓Arrange Icons by Type', 'Line Up Icons', 'Refresh', 'New Text Document', 'Properties']);
     await user.click(within(menu).getByRole('menuitemcheckbox', { name: 'Arrange Icons by Name' }));
-    expect(labels()).toEqual(['Explorer', 'Find Brands', 'My Computer', 'Notepad', 'Recycle Bin', 'Settings', 'Spreadsheet', 'Statistics']);
+    expect(labels()).toEqual(['Explorer', 'Find Brands', 'My Computer', 'Notepad', 'Recycle Bin', 'Settings', 'Spreadsheet', 'Statistics', 'Trivia']);
     expect(localStorage.getItem('designer-map:desktop-arrange')).toBe('name');
     desktop();
     await user.click(screen.getByRole('menuitem', { name: 'New Text Document' }));
@@ -250,6 +250,27 @@ describe('Windows features', () => {
     await user.click(screen.getByRole('menuitem', { name: 'Open City Window' }));
     expect(screen.getByRole('dialog', { name: 'Paris' })).toBeTruthy();
     localStorage.removeItem('designer-map:computer-path');
+  });
+
+  it('plays a ten-question Fashion Trivia round from its desktop icon, explaining every answer', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByTitle('Open Trivia (drag to move)'));
+    const trivia = within(screen.getByRole('dialog', { name: 'Fashion Trivia' }));
+    for (let n = 1; n <= 10; n++) {
+      expect(await trivia.findByText(`Question ${n} of 10`)).toBeTruthy();
+      const choices = within(trivia.getByRole('group'));
+      expect(choices.getAllByRole('button')).toHaveLength(4);
+      expect(trivia.getByRole('button', { name: n < 10 ? 'Next Question' : 'See Score' }).hasAttribute('disabled')).toBe(true);
+      await user.keyboard('a');
+      expect(trivia.getByText(/^(Correct!|Wrong\. The answer is)/)).toBeTruthy();
+      expect(choices.getAllByRole('button').filter((button) => !button.hasAttribute('disabled'))).not.toHaveLength(0);
+      await user.keyboard('{Enter}');
+    }
+    expect(trivia.getByText('Round complete')).toBeTruthy();
+    expect(trivia.getByText(/You scored/).textContent).toMatch(/You scored \d+ out of 10\./);
+    await user.click(trivia.getByRole('button', { name: 'Play Again' }));
+    expect(trivia.getByText('Question 1 of 10')).toBeTruthy();
   });
 
   it('keeps Notepad text in this browser and inserts the time and date with F5', async () => {
@@ -494,6 +515,38 @@ describe('Explorer and window extras', () => {
     expect(screen.queryByRole('dialog', { name: 'Find Brands' })).toBeNull();
     fireEvent.keyDown(window, { key: 'F3' });
     expect(await screen.findByRole('dialog', { name: 'Find Brands' })).toBeTruthy();
+  });
+
+  it('applies, creates and fills brand sets', async () => {
+    const { user, graph } = start();
+    fireEvent.keyDown(window, { key: 'F3' });
+    const finder = within(await screen.findByRole('dialog', { name: 'Find Brands' }));
+    await user.click(finder.getByRole('tab', { name: 'Sets' }));
+    await user.click(finder.getByRole('radio', { name: /^Archive/ }));
+    expect([...graph.setHouseFilter.mock.lastCall![0] as Set<string>]).toEqual(expect.arrayContaining(['numberNine', 'helmutLang']));
+    expect((graph.setHouseFilter.mock.lastCall![0] as Set<string>).has('dior')).toBe(false);
+    expect(location.hash).toBe('#set=archive');
+    await user.click(screen.getByRole('button', { name: 'Remove the Archive set' }));
+    expect(graph.setHouseFilter).toHaveBeenLastCalledWith(undefined);
+
+    await user.click(finder.getByRole('button', { name: 'New Set…' }));
+    const editor = within(screen.getByRole('dialog', { name: 'New Brand Set' }));
+    await user.type(editor.getByRole('textbox', { name: 'Set name:' }), 'Paris couture');
+    await user.type(editor.getByRole('combobox', { name: 'Add brand:' }), 'Dior');
+    await user.keyboard('{Enter}');
+    expect(editor.getByText('1 brand')).toBeTruthy();
+    await user.click(editor.getByRole('button', { name: 'Save' }));
+    expect([...graph.setHouseFilter.mock.lastCall![0] as Set<string>]).toEqual(['dior']);
+    expect(screen.getByRole('button', { name: 'Remove the Paris couture set' })).toBeTruthy();
+
+    // A brand window's Sets… menu adds it to a set.
+    await user.click(finder.getByRole('button', { name: 'Dior' }));
+    const dior = within(screen.getByRole('dialog', { name: 'Dior' }));
+    await user.click(dior.getByRole('button', { name: 'Sets (1)…' }));
+    await user.click(within(screen.getByRole('menu', { name: 'Brand sets' })).getByRole('menuitemcheckbox', { name: 'Archive' }));
+    expect(dior.getByRole('button', { name: 'Sets (2)…' })).toBeTruthy();
+    await choose(user, 'Favorites', 'Set: Archive');
+    expect((graph.setHouseFilter.mock.lastCall![0] as Set<string>).has('dior')).toBe(true);
   });
 
   it('saves the map as a picture', async () => {

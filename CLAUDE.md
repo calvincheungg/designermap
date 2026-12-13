@@ -35,7 +35,9 @@ src/data/houses.ts    SOURCE OF TRUTH: houses (key = house id)
 src/data/designers.ts SOURCE OF TRUTH: designers + career tenures
 src/data/collaborations.ts SOURCE OF TRUTH: dated brand collaborations (2+ houses)
 src/data/awards.ts    AwardId / PresenterId enums + awardInfo: the standardized awards designers reference, by presenter
+src/data/brand-sets.ts built-in brand sets (Archive, Gorpcore…) applied as a map filter; user sets in ui/brand-sets.ts
 src/data/research-log.ts research bookkeeping: brands with a full collaboration search (read at runtime only by Statistics' Rising and cooling)
+src/data/instagram-followers.ts dated Instagram follower snapshots, keyed by house id (instagramFollowersOf)
 src/data/cities.ts    city → [lat, lng]; every house city must be listed here
 src/data/index.ts     derived queries: tenuresAt, movesOf, allMoves, yearRange…
 src/data/validate.ts  sanity checks (also run in tests + logged in browser)
@@ -46,7 +48,8 @@ src/graph/            Cytoscape: elements.ts (per view), style.ts, icons.ts, gra
 src/ui/panel.tsx      React Properties components for house / designer / group
 src/ui/listbox.tsx    React Win98 Find combobox (replaces <datalist>)
 src/ui/filters.tsx    filter fields and helpers + toolbar chips for active filters
-src/ui/find-brands.tsx Find Brands window (F3): tag/date/connection filters with counts, saved searches, matching brands
+src/ui/find-brands.tsx Find Brands window (F3): tag/set/date/connection filters with counts, saved searches, matching brands
+src/ui/brand-sets.ts  brand set store (built-ins + localStorage); brand-set-editor.tsx: New/Edit Set dialog, Properties Sets… menu
 src/ui/side-panel.tsx floating Properties window: move, resize, minimize, close (useParentSize / useWindowGestures shared with the map)
 src/ui/map-window.tsx the map's own movable, resizable window frame on the desktop
 src/ui/desktop.ts     window manager: Properties, city/country and tool windows (maximize, focus, limits)
@@ -62,6 +65,7 @@ src/ui/spreadsheet/     Spreadsheet window: Excel 2000-style workbook (data.ts s
 src/ui/statistics.tsx  Statistics window (Start menu): filtered totals, tiers, countries, cities, top lists
 src/ui/year-chart.tsx  releases-per-year chart, columns or lines (Statistics and brand Properties)
 src/ui/tip-of-the-day.tsx Tip of the Day window (startup + Start menu); facts in tips.ts
+src/ui/trivia.tsx     Fashion Trivia game (desktop icon): 10 random 4-choice questions a round from trivia-questions.ts
 src/ui/settings.tsx   Settings window, in tabs: Map, Connections, Appearance, Accessibility, General (DEFAULT_SETTINGS)
 src/ui/explorer-menu.tsx Explorer's File / Edit / View / Go / Favorites / Help menu bar (favorites.ts, use-selection-history.ts)
 src/ui/award-window.tsx the Awards window: presenter tree (award-nodes.ts) beside an award's recipients
@@ -87,6 +91,7 @@ scripts/awards/       fashiondb.mjs: FashionDB award leads for matched designers
 scripts/collab/       collaboration research tools: todo list, crawl (one or a batch), headline filter, Fashion Press, house lookup, duplicate-safe add, research log
 docs/brand-research.md brand and collaboration research workflow
 docs/ui.md            map, window and styling behaviour
+docs/logos.md         finding, cropping and adding brand logos (sources, etiquette, review)
 ```
 
 Key rules:
@@ -119,6 +124,8 @@ Key rules:
   every house has the field, `''` when unknown, like `logo`),
   and `logo` (file in public/logos/ or full URL; falls back to the initials square).
   When researching any brand, look up both its official website and Instagram.
+  Follower counts are not a house field: they live in `src/data/instagram-followers.ts`
+  as `{ followers, date }` snapshots (validated: the house needs a handle, date not in the future).
 - A house with no founder yet is fine: `researchTodos()` lists it in the browser
   console instead of failing tests. Don't invent founders to fill it.
 - **Map and interface behaviour is documented in [docs/ui.md](docs/ui.md).** Read the
@@ -141,7 +148,8 @@ Key rules:
 - A move = starting at a new house. Same-house title changes aren't moves;
   `from` is the house they left that year if any; `concurrent` = kept the old role.
 - Logos: `public/logos/<file>`, referenced by `logo:` on the house; missing logos
-  fall back to a generated initials icon (`graph/icons.ts`).
+  fall back to a generated initials icon (`graph/icons.ts`). When searching for
+  and adding logos, follow [docs/logos.md](docs/logos.md).
 
 ## Data conventions
 
@@ -279,6 +287,20 @@ Key rules:
   soften ("was said to…") anecdotes that sources tell differently.
 - Keep each tip to one or two plain sentences, and check its founding year and
   city agree with the house's data.
+
+## Fashion Trivia questions
+
+- Questions are a hand-picked bank in `src/ui/trivia-questions.ts` (`TRIVIA_QUESTIONS`),
+  not generated from the data. Each has a stable `id`, the `house` it is about (a
+  `HouseId`, linked after answering), `question` (ends with `?`), one `answer`,
+  exactly three `wrong` choices and a `fact` shown whether the player is right or wrong.
+- Mix the wrong choices: a near-miss lookalike (Blue *Ridge* Sportswear for Blue Ribbon
+  Sports), a plausible alternative, and sometimes an obvious bait or popular myth
+  ("All Day I Dream About Sports"). A wrong choice must be clearly wrong, never a
+  defensible second answer; the fact can say why a tempting choice is wrong.
+- Research like Tip of the Day facts: well-documented stories checked against two
+  sources, dates and cities agreeing with the house's data. Keep facts to one or two
+  sentences. Keep at least 40 questions so rounds of 10 vary (tested).
 
 ## Gotchas
 

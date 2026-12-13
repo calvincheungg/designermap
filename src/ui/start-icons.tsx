@@ -133,6 +133,25 @@ const icons = {
     '................',
     '................',
   ],
+  /** Fashion Trivia: a navy question mark in a yellow speech bubble. */
+  trivia: [
+    '................',
+    '..kkkkkkkkkkkk..',
+    '.kyyyyyyyyyyyyk.',
+    '.kyyyynnnnyyyyk.',
+    '.kyyynnyynnyyyk.',
+    '.kyyynnyynnyyyk.',
+    '.kyyyyyyynnyyyk.',
+    '.kyyyyyynnyyyyk.',
+    '.kyyyyynnyyyyyk.',
+    '.kyyyyynnyyyyyk.',
+    '.kyyyyyyyyyyyyk.',
+    '.kyyyyynnyyyyyk.',
+    '..kkkyykkkkkkk..',
+    '....kyk.........',
+    '....kk..........',
+    '................',
+  ],
   /** Tip of the Day's light bulb. */
   tip: [
     '................',

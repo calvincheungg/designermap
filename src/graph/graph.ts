@@ -3,10 +3,10 @@ import cytoscape, { type Collection, type Core, type EdgeSingular, type NodeSing
 import { reducedMotion } from '../motion';
 import { allMoves, collaborationsOf, careerOf, getHouse, houses, housesInGroup, type GroupId } from '../data';
 import { collaborationEdges, mapElements, moveEdges, nodeId } from './elements';
-import { countryCenter, housesByMapLocation, LABEL_PX, layoutMap, MAP_HEIGHT, MAP_MIN_ZOOM, MAP_WIDTH, mapSvgMarkup, pinScale } from './geo';
+import { countryCenter, countryOutline, housesByMapLocation, LABEL_PX, layoutMap, MAP_HEIGHT, MAP_MIN_ZOOM, MAP_WIDTH, mapSvgMarkup, pinScale } from './geo';
 import { cityMarkerIcon, frameIcon, logoInfo, logoSize, PIN_H, PIN_W } from './icons';
 import { graphStyle, nightStyle, textStyle, NIGHT_BLUE, NIGHT_RED } from './style';
-import { areaLabel, clusterLabel, mapHousePath, mapLocationForCity, mapLocationForHouse } from './locations';
+import { areaLabel, clusterLabel, mapCountryForHouse, mapHousePath, mapLocationForCity, mapLocationForHouse } from './locations';
 import { placeMarkers } from './markers';
 import { cityRegions, type CityName } from '../data/cities';
 import { mapPicture } from './picture';
@@ -87,6 +87,9 @@ export class DesignerGraph {
   readonly cy: Core;
   private year = Infinity;
   private matchingHouseIds: ReadonlySet<string> | undefined;
+  /** A focused country window's country: only its brands show, and its border is outlined. */
+  private focusCountry: string | undefined;
+  private focusOutline: SVGPathElement;
   /** Whether the selected brand's direct move connections are drawn. */
   private showMoves = true;
   /** Night map colours (setNight). */
@@ -156,6 +159,9 @@ export class DesignerGraph {
     // An SVG transform (not a CSS one) so `non-scaling-stroke` keeps borders hairline at any zoom.
     this.mapGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     this.mapGroup.innerHTML = mapSvgMarkup();
+    this.focusOutline = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    this.focusOutline.setAttribute('class', 'country-focus');
+    this.mapGroup.append(this.focusOutline);
     this.pinLeaders = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     this.pinLeaders.setAttribute('class', 'pin-leaders');
     this.mapGroup.append(this.pinLeaders);
@@ -361,6 +367,15 @@ export class DesignerGraph {
   /** Tag filters apply to houses, city counts, and both ends of each move. */
   setHouseFilter(ids: ReadonlySet<string> | undefined) {
     this.matchingHouseIds = ids;
+    if (this.selection || this.shownBrands) this.refreshSelection(false, true);
+    else this.relayoutMap(false);
+  }
+
+  /** Show only one country's brands (on its map location) and outline its border; undefined shows every country. */
+  setCountryFocus(country: string | undefined) {
+    if (country === this.focusCountry) return;
+    this.focusCountry = country;
+    this.focusOutline.setAttribute('d', country ? countryOutline(country) : '');
     if (this.selection || this.shownBrands) this.refreshSelection(false, true);
     else this.relayoutMap(false);
   }
@@ -1036,7 +1051,8 @@ export class DesignerGraph {
   /* ---------- year filter + selection ---------- */
 
   private matchesHouse(id: string): boolean {
-    return !this.matchingHouseIds || this.matchingHouseIds.has(id);
+    return (!this.matchingHouseIds || this.matchingHouseIds.has(id))
+      && (!this.focusCountry || mapCountryForHouse(id) === this.focusCountry);
   }
 
   private matchingMapContext(): Set<string> {

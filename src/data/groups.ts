@@ -199,6 +199,15 @@ export enum GroupId {
   Loblaw = 'loblaw',
   Exor = 'exor',
   Icicle = 'icicle',
+  Damartex = 'damartex',
+  LFashionGroup = 'lFashionGroup',
+  Berner = 'berner',
+  Martinex = 'martinex',
+  Citizen = 'citizen',
+  SeikoEpson = 'seikoEpson',
+  MovadoGroup = 'movadoGroup',
+  Tata = 'tata',
+  TimexGroup = 'timexGroup',
 }
 
 /** Group profiles. Brand membership lives only in houses.ts (parentGroup). */
@@ -1224,6 +1233,31 @@ export const groups = {
     description: 'Swiss watchmaking group whose brands include Breguet, Blancpain, Omega, Longines, Tissot, Hamilton and Swatch, and the movement maker ETA.',
     website: 'https://www.swatchgroup.com',
   },
+  [GroupId.Citizen]: {
+    name: 'Citizen Watch',
+    description: 'Japanese watchmaker that owns Citizen watches and, through Citizen Watch America, Bulova.',
+    website: 'https://www.citizen.co.jp',
+  },
+  [GroupId.SeikoEpson]: {
+    name: 'Seiko Epson',
+    description: 'Japanese electronics company, once part of the Seiko group, that makes Orient and Orient Star watches.',
+    website: 'https://corporate.epson',
+  },
+  [GroupId.MovadoGroup]: {
+    name: 'Movado Group',
+    description: 'New Jersey watch company, listed in New York, that owns Movado, MVMT, Olivia Burton, Ebel and Concord and makes licensed fashion watches.',
+    website: 'https://www.movadogroup.com',
+  },
+  [GroupId.Tata]: {
+    name: 'Tata Group',
+    description: 'Indian conglomerate whose Titan Company makes Titan watches and Tanishq jewellery.',
+    website: 'https://www.tata.com',
+  },
+  [GroupId.TimexGroup]: {
+    name: 'Timex Group',
+    description: 'Watch company behind Timex, which bought Daniel Wellington outright in 2026.',
+    website: 'https://www.timexgroup.com',
+  },
   [GroupId.Casio]: {
     name: 'Casio',
     description: 'Japanese electronics company that makes Casio and G-SHOCK watches.',
@@ -1290,5 +1324,25 @@ export const groups = {
     description: 'Shanghai fashion group of ICICLE founders Ye Shouzeng and Tao Xiaoma (Icicle Carven China France), owner of ICICLE and, since 2018, Carven.',
     website: 'https://eu.icicle.com/en/pages/iccf-group',
     notes: 'Carven purchase: https://www.businessoffashion.com/articles/china/china-icicle-fashion-group-buys-carven',
+  },
+  [GroupId.Damartex]: {
+    name: 'Damartex',
+    description: 'French clothing and home-goods group, best known for Damart, that owns Belgian womenswear label Xandres.',
+    website: 'https://www.damartex.com',
+  },
+  [GroupId.LFashionGroup]: {
+    name: 'L-Fashion Group (Luhta Sportswear Company)',
+    description: 'Family-owned Finnish sportswear group in Lahti, founded in 1907 by Vihtori Luhtanen, whose brands include Luhta, Icepeak and Rukka.',
+    website: 'https://luhta.com',
+  },
+  [GroupId.Berner]: {
+    name: 'Berner',
+    description: 'Finnish family-owned consumer goods company that has owned Nokian Footwear since 2005.',
+    website: 'https://www.berner.fi',
+  },
+  [GroupId.Martinex]: {
+    name: 'Martinex',
+    description: 'Finnish family-owned design and kitchenware company that bought Aarikka in 2017.',
+    website: 'https://www.martinex.fi',
   },
 } satisfies Record<GroupId, GroupData>;

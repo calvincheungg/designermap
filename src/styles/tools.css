@@ -184,6 +184,14 @@ img.smooth-icon, .desktop-icon-image img.smooth-icon, .computer-icon-image img.s
 .find-saved .find-saved-choice { flex: 1; min-width: 9em; }
 .find-results { flex: 1; min-height: 72px; }
 .find-results td:first-child { width: 38%; }
+/* Find Brands ▸ Sets and the brand set editor (brand-set-editor.tsx). */
+.find-sets > p { margin: 0 0 6px; }
+.find-set-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 10px; margin: 0 0 8px; }
+.find-set-options .field-row { margin: 0; }
+.find-set-options label { font-size: 14px; line-height: 18px; }
+.find-sets .hint { margin: 6px 0 0; }
+.brand-set-dialog .field-row-stacked input { width: 100%; box-sizing: border-box; }
+.brand-set-dialog .brand-set-list { max-height: min(220px, 40vh); }
 
 
 /* Tip of the Day (tip-of-the-day.tsx): Win98's light-bulb strip beside a white "Did you know..." panel. */
@@ -201,3 +209,30 @@ img.smooth-icon, .desktop-icon-image img.smooth-icon, .computer-icon-image img.s
 .tips-count, .tips-empty { font-size: 11px; color: #404040; }
 .tips-list { margin: 0; padding-left: 1.6em; }
 .tips-list li { margin: 0 0 10px; }
+
+/* Fashion Trivia (trivia.tsx): Tip of the Day's layout, with a question-mark strip and four full-width answer buttons. */
+.trivia { display: flex; flex-direction: column; gap: 8px; height: 100%; box-sizing: border-box; }
+.trivia-panel { flex: 1; display: flex; min-height: 0; background: #fff; box-shadow: inset -1px -1px #fff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a; }
+.trivia-strip { flex: none; display: flex; justify-content: center; width: 56px; margin: 2px 0 2px 2px; padding-top: 12px; background: #000080; }
+.trivia-body { flex: 1; min-width: 0; overflow: auto; padding: 12px 16px; font-size: 13px; line-height: 1.5; }
+.trivia-body p { margin: 0 0 8px; }
+.trivia-progress { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: #404040; }
+.trivia-question, .trivia-heading { font-size: 17px; font-weight: bold; line-height: 1.35; }
+.trivia-choices { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.trivia .trivia-choice { min-height: 30px; padding: 4px 10px; text-align: left; font-size: 13px; }
+.trivia-letter { font-weight: bold; }
+.trivia .trivia-choice.right { background: #c0ffc0; }
+.trivia .trivia-choice.wrong { background: #ffc0c0; }
+.trivia .trivia-choice.right, .trivia .trivia-choice.wrong { color: #000; font-weight: bold; }
+.trivia-mark { font-weight: bold; }
+.trivia-result { padding: 8px 10px; border: 1px solid #808080; background: #ffffe1; }
+.trivia-result p:last-child { margin: 0; }
+.trivia-verdict { font-weight: bold; }
+.trivia-result.right .trivia-verdict { color: #008000; }
+.trivia-result.wrong .trivia-verdict { color: #800000; }
+.trivia-more { font-size: 12px; }
+.trivia-score { font-size: 15px; }
+.trivia-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.trivia-hint { font-size: 11px; color: #404040; }
+.trivia-buttons { display: flex; gap: 6px; margin-left: auto; }
+@media (max-width: 480px) { .trivia-strip { display: none; } }

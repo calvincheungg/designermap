@@ -4,6 +4,7 @@ import type { Collaboration, House } from '../types';
 import { cities, cityRegions, type CityName } from './cities';
 import { CountryCode } from './countries';
 import { awardInfo } from './awards';
+import { instagramFollowers, type InstagramFollowers } from './instagram-followers';
 
 /**
  * Sanity checks that types can't catch. House ids are already checked by the
@@ -137,6 +138,7 @@ export function validateData(): string[] {
     }
   }
 
+  problems.push(...validateInstagramFollowers());
   problems.push(...validateCollaborations());
   return problems;
 }
@@ -194,4 +196,25 @@ export function missingOriginCandidates(list: readonly House[] = houses): { hous
       .find((name): name is string => !!name && name !== h.city && places.has(name) && cityRegions[h.city as CityName]?.region !== name);
     return place ? [{ house: h, place }] : [];
   });
+}
+
+/** Follower snapshots belong to a house that has a handle, with a real count and a past date. */
+function validateInstagramFollowers(): string[] {
+  const problems: string[] = [];
+  const today = new Date().toISOString().slice(0, 10);
+  const entries = Object.entries(instagramFollowers) as [string, InstagramFollowers][];
+  for (const [id, entry] of entries) {
+    const where = `${id} instagram followers`;
+    const house = getHouse(id);
+    if (!house) { problems.push(`${where}: not a house in houses.ts`); continue; }
+    if (!house.instagram) problems.push(`${where}: the house has no instagram handle`);
+    if (!Number.isSafeInteger(entry.followers) || entry.followers < 0) problems.push(`${where}: followers must be a whole number`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.date) || Number.isNaN(Date.parse(entry.date))) problems.push(`${where}: date must be YYYY-MM-DD`);
+    else if (entry.date > today) problems.push(`${where}: date is in the future`);
+  }
+  const ids = entries.map(([id]) => id);
+  if (ids.join() !== ids.toSorted((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())).join()) {
+    problems.push('instagram-followers.ts: keep house ids in alphabetical order');
+  }
+  return problems;
 }

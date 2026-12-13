@@ -255,6 +255,7 @@
 .map-layer .land { fill: #c0dcc0; stroke: #808080; stroke-width: 0.75; }
 .map-layer .borders { fill: none; stroke: #a0a0a4; stroke-width: 0.5; }
 .map-layer .subdivision-borders { fill: none; stroke: #808080; stroke-width: 0.5; stroke-opacity: 0.7; }
+.map-layer .country-focus { fill: #000080; fill-opacity: 0.08; stroke: #000080; stroke-width: 2; pointer-events: none; }
 .map-layer .pin-leaders line { stroke: #000080; stroke-width: 1; stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; pointer-events: none; }
 /* Night mode (Settings ▸ Map colours): dark sea and land in the same reserved-palette spirit. */
 .graph-pane.is-map.night { background: #000040; }
@@ -263,6 +264,7 @@
 .graph-pane.night .map-layer .land { fill: #203828; stroke: #4a6a54; }
 .graph-pane.night .map-layer .borders { stroke: #4a6a54; }
 .graph-pane.night .map-layer .subdivision-borders { stroke: #3a5444; }
+.graph-pane.night .map-layer .country-focus { fill: #ffff00; fill-opacity: 0.08; stroke: #ffff00; }
 .graph-pane.night .map-layer .pin-leaders line { stroke: #a6caf0; }
 
 

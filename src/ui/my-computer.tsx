@@ -8,7 +8,7 @@ import { cityRegions, type CityName } from '../data/cities';
 import { mapLocationForCity } from '../graph/locations';
 import { ContextMenu, type MenuAction } from './context-menu';
 import { SelectBox } from './listbox';
-import { BrandIcon } from './city-window';
+import { BrandIcon, IconName } from './city-window';
 import { FOLDER_VIEWS, useFolderView } from './folder-view';
 import { marketPositionings } from '../data/tags';
 import { StartIcon } from './start-icons';
@@ -308,7 +308,7 @@ export function MyComputerContent({ visibleHouses, onSelect, onShowOnMap, onOpen
             <button type="button" className="city-icon" title={[entry.name, entry.type, entry.info].filter(Boolean).join('\n')}
               onClick={() => open(entry)} onContextMenu={openMenu(entry)}>
               <EntryIcon entry={entry} />
-              <span className="city-icon-name">{entry.name}</span>
+              <IconName name={entry.name} />
             </button>
           </li>)}
         </ul>}

@@ -58,14 +58,25 @@ export function countryCenter(code: string): Point | undefined {
   return centerCache.get(code);
 }
 
-function findCountryCenter(code: string): Point | undefined {
+/** A country's shape in world-atlas; undefined for places too small for the 110m map. */
+function countryShape(code: string) {
   const topo = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
   const name = atlasNames[code] ?? countryNames[code as CountryCode];
   const geometry = topo.objects.countries.geometries.find((g) => g.properties && 'name' in g.properties && g.properties.name === name);
   if (!geometry) return undefined;
   const country = feature(topo, geometry);
-  if (country.type !== 'Feature') return undefined;
-  const shape = country.geometry;
+  return country.type === 'Feature' ? country.geometry : undefined;
+}
+
+/** SVG path of a country's outline, for highlighting it on the map ('' when the map has no shape for it). */
+export function countryOutline(code: string): string {
+  const shape = countryShape(code);
+  return shape ? path(shape) ?? '' : '';
+}
+
+function findCountryCenter(code: string): Point | undefined {
+  const shape = countryShape(code);
+  if (!shape) return undefined;
   if (shape.type !== 'Polygon' && shape.type !== 'MultiPolygon') return undefined;
   const landmasses: Polygon[] = (shape.type === 'Polygon' ? [shape.coordinates] : shape.coordinates)
     .map((coordinates) => ({ type: 'Polygon', coordinates }));

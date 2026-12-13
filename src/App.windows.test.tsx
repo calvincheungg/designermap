@@ -358,6 +358,8 @@ describe('City windows', () => {
     expect(within(screen.getByRole('dialog', { name: 'Paris' })).getByRole('list', { name: 'Brands in Paris' })).toBeTruthy();
     await user.click(within(screen.getByRole('dialog', { name: 'Dior' })).getByRole('link', { name: 'France' }));
     const france = screen.getByRole('dialog', { name: 'France' });
+    // The focused country window narrows the map to France; focusing another window clears it.
+    expect(graph.setCountryFocus).toHaveBeenLastCalledWith('FR');
     const names = within(within(france).getByRole('list', { name: 'Brands in France' })).getAllByRole('button').map((button) => button.textContent);
     expect(names).toContain('Chanel');
     expect(names).toContain('Dior');
@@ -365,6 +367,7 @@ describe('City windows', () => {
     expect(graph.select).toHaveBeenLastCalledWith({ kind: 'house', id: 'dior' }, true);
     await user.click(within(france).getByRole('button', { name: 'Chanel' }));
     expect(screen.getByRole('dialog', { name: 'Chanel' })).toBeTruthy();
+    expect(graph.setCountryFocus).toHaveBeenLastCalledWith(undefined);
   });
 
   it('switches a place window to a Details table, sorts it and remembers both choices', async () => {

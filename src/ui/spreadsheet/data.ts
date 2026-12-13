@@ -1,5 +1,5 @@
 import { byName, collator, fold } from '../../text';
-import { collaborations, collaborationsOf, type CountryCode, countryNames, designers, getDesigner, getGroup, getHouse, groups, houses, housesInGroup, isBusinessLeadership, labelsOf, MarketPositioning, regionalHousesInGroup, tenuresAt } from '../../data';
+import { collaborations, collaborationsOf, instagramFollowersOf, type CountryCode, countryNames, designers, getDesigner, getGroup, getHouse, groups, houses, housesInGroup, isBusinessLeadership, labelsOf, MarketPositioning, regionalHousesInGroup, tenuresAt } from '../../data';
 import { cities, cityRegions, type CityName } from '../../data/cities';
 import type { Collaboration, Designer, House, Tenure } from '../../types';
 import { mapLocationForCity } from '../../graph/locations';
@@ -117,6 +117,10 @@ const brandSheet = defineSheet('brands', 'Brands', () => houses, (h) => ({ key: 
     menu: (h) => labelsOf(h.id).map((label) => ({ label: label.name, link: { kind: 'house', id: label.id } })) },
   { id: 'instagram', label: 'Instagram', width: 140, values: (h) => h.instagram ? [`@${h.instagram}`] : [],
     links: (h) => h.instagram ? [{ kind: 'url', href: `https://www.instagram.com/${h.instagram}/` }] : [] },
+  { id: 'followers', label: 'Instagram followers', width: 130, numeric: true, values: (h) => {
+    const entry = h.instagram ? instagramFollowersOf(h.id) : undefined;
+    return entry ? count(entry.followers) : [];
+  } },
 ]);
 
 type GroupRow = (typeof groups)[number];

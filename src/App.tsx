@@ -24,7 +24,7 @@ import { MAP_RECT_KEY, MapWindowFrame } from './ui/map-window';
 import { TaskSwitcher, useTaskSwitcher, type SwitchTarget } from './ui/task-switcher';
 import { desktopShortcuts, image, MAP_ICON, minimumSize, preferredSize, TITLE_ICONS, windowClass, windowIcon, windowTitle } from './ui/desk-windows';
 import { preloadWindows, whenIdle } from './ui/lazy-window';
-import { MyComputerWindow, NotepadWindow, SpreadsheetWindow, StatisticsWindow, TipsWindow } from './ui/lazy-windows';
+import { MyComputerWindow, NotepadWindow, SpreadsheetWindow, StatisticsWindow, TipsWindow, TriviaWindow } from './ui/lazy-windows';
 import { maxYear, minYear, placeRunItems, searchItems, yearRunItems } from './ui/search-items';
 import { readSession, writeSessionState } from './ui/session';
 import { readFullScreen } from './ui/spreadsheet/layout-key';
@@ -38,6 +38,7 @@ import { download } from './ui/download';
 import { FindBrandsContent } from './ui/find-brands';
 import { SaveAsDialog } from './ui/save-as-dialog';
 import { ExplorerMenu, type ExplorerMenuName } from './ui/explorer-menu';
+import { useBrandSets } from './ui/brand-sets';
 import { FavoritesContext, readFavorites, sameFavorite, saveFavorites, type Favorite, type Favorites } from './ui/favorites';
 import { useSelectionHistory } from './ui/use-selection-history';
 import type { MenuAction } from './ui/context-menu';
@@ -96,7 +97,14 @@ export function App() {
     return { ...w, maximized: !w.maximized };
   });
   const visibleYear = year >= maxYear ? Infinity : year;
-  const matchingHouses = useMemo(() => houses.filter((h) => matchesHouseFilters(h.tags, filters)), [filters]);
+  const brandSets = useBrandSets();
+  /** The applied brand set's brands (Find Brands ▸ Sets); a set deleted meanwhile is dropped below. */
+  const setHouses = useMemo(() => {
+    const set = filters.set === undefined ? undefined : brandSets.find((item) => item.id === filters.set);
+    return set && new Set(set.houses);
+  }, [filters.set, brandSets]);
+  useEffect(() => { if (filters.set !== undefined && !setHouses) setFilters(({ set: _, ...rest }) => rest); }, [filters.set, setHouses]);
+  const matchingHouses = useMemo(() => houses.filter((h) => matchesHouseFilters(h.tags, filters) && (!setHouses || setHouses.has(h.id))), [filters, setHouses]);
   const matchingIds = useMemo(() => hasHouseFilters(filters)
     ? new Set(matchingHouses.map((h) => h.id)) : undefined, [filters, matchingHouses]);
   const visibleHouses = useMemo(() => matchingHouses.filter((h) => (h.founded ?? -Infinity) <= visibleYear), [matchingHouses, visibleYear]);
@@ -185,6 +193,10 @@ export function App() {
   useLayoutEffect(() => { setAllExpanded(false); setOpenCities(new Set()); }, [locationMode]);
   useLayoutEffect(() => { graph.current?.setHouseFilter(matchingIds); }, [matchingIds, locationMode]);
   useLayoutEffect(() => { graph.current?.setYear(visibleYear); }, [visibleYear, locationMode]);
+  // A focused country window narrows the map to that country's brands and outlines its border.
+  const activeItem = windowFor(desk, desk.active)?.item;
+  const focusedCountry = activeItem?.kind === 'country' ? activeItem.id : undefined;
+  useLayoutEffect(() => { graph.current?.setCountryFocus(focusedCountry); }, [focusedCountry, locationMode]);
   useLayoutEffect(() => {
     graph.current?.select(selection, request.reveal);
     const brands = pendingBrands.current;
@@ -244,7 +256,6 @@ export function App() {
     return () => { window.removeEventListener('pagehide', save); document.removeEventListener('visibilitychange', hide); };
   }, []);
   // Start ▸ Documents: whatever brand, designer, group or place window is brought to the front.
-  const activeItem = windowFor(desk, desk.active)?.item;
   // biome-ignore lint/correctness/useExhaustiveDependencies: re-run only when a different item comes to the front, not when its window object is rebuilt.
   useEffect(() => {
     if (activeItem && !isTool(activeItem) && !isAward(activeItem)) setRecent((list) => addRecent(list, activeItem));
@@ -372,6 +383,9 @@ export function App() {
         { label: 'Show All on Map', disabled: !favoriteBrands.length, run: () => showBrandsOnMap(favoriteBrands) },
         { label: 'Organize Favorites…', disabled: !favorites.length, run: () => setExplorerDialog('favorites') },
         ...favorites.map((item, i) => ({ key: `${item.kind}:${item.id}`, label: recentLabel(item), separator: i === 0, disabled: !isVisibleItem(item), run: () => select(item, true) })),
+        // Brand sets apply as a filter (Find Brands ▸ Sets); picking the applied one again removes it.
+        ...brandSets.map((set, i) => ({ key: `set:${set.id}`, label: `Set: ${set.name}`, separator: i === 0, checked: filters.set === set.id,
+          run: () => changeFilters(filters.set === set.id ? (({ set: _, ...rest }) => rest)(filters) : { ...filters, set: set.id }) })),
       ];
       case 'Help': return [
         { label: 'Help Topics', shortcut: 'F1', run: () => openTool(HELP) },
@@ -520,6 +534,7 @@ export function App() {
             connectionFilter={connectionFilter} onConnectionFilter={setConnectionFilter} onSelect={select} onShowOnMap={revealOnMap}
             onShowBrands={showBrandsOnMap} onCopyLink={() => void copyLink(null)} />
           : w.item.id === 'tips' ? <TipsWindow onSelect={select} onClose={() => closeKeys([w.key])} />
+          : w.item.id === 'trivia' ? <TriviaWindow onSelect={select} onClose={() => closeKeys([w.key])} />
           : w.item.id === 'notepad' ? <NotepadWindow clock={clock} fontSize={notepadFontSize} onFontSize={setNotepadFontSize} onClose={() => closeKeys([w.key])} onHelp={() => openTool(HELP)} />
           : <MissingReportContent onSelect={select} />
         : <PanelContent key={`${w.revision}:${filterKey}`} selection={w.item} year={visibleYear} onSelect={select} onTag={addTag} onOpenPlace={openPlace} onOpenAward={openAward} onShowOnMap={revealSelection}
@@ -554,7 +569,7 @@ export function App() {
       onClick={() => setMapWindow((w) => ({ ...w, state: w.state === 'open' ? 'minimized' : 'open' }))}>
       <img className="task-icon" src={MAP_ICON} alt="" width={16} height={16} draggable={false} /><span className="task-label">Explorer</span>
     </button>}
-    {([['Brands', 'brand'], ['Designers', 'designer'], ['Locations', 'place'], ['Awards', 'award'], ['Statistics', 'stats'], ['Spreadsheet', 'list'], ['Recycle Bin', 'recycle'], ["What's Missing", 'missing'], ['Settings', 'settings'], ['My Computer', 'computer'], ['Notepad', 'notepad'], ['Find Brands', 'filters'], ['Help', 'help'], ['Tip of the Day', 'tips'], ['Run', 'run']] as const).map(([label, type]) => <TaskGroup key={label} label={label} active={desk.active}
+    {([['Brands', 'brand'], ['Designers', 'designer'], ['Locations', 'place'], ['Awards', 'award'], ['Statistics', 'stats'], ['Spreadsheet', 'list'], ['Recycle Bin', 'recycle'], ["What's Missing", 'missing'], ['Settings', 'settings'], ['My Computer', 'computer'], ['Notepad', 'notepad'], ['Find Brands', 'filters'], ['Help', 'help'], ['Tip of the Day', 'tips'], ['Trivia', 'trivia'], ['Run', 'run']] as const).map(([label, type]) => <TaskGroup key={label} label={label} active={desk.active}
       onToggle={toggle} onShow={show} onClose={(key) => closeKeys([key])} windowActions={windowActions} groupActions={groupActions} tasks={desk.windows.filter((w) => windowType(w.item) === type)
         .map((w) => ({ key: w.key, title: windowTitle(w.item), minimized: w.minimized, controls: w.key }))} />)}<YearTray clock={clock} year={year} minYear={minYear} maxYear={maxYear} playing={playFrom !== null} onYear={setYear}
       onPlay={togglePlay} />

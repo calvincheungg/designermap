@@ -267,7 +267,7 @@ describe('data', () => {
       ['patrickRobinson', 'rabanne', 'gap', 2007],
       ['alistairCarr', 'balenciaga', 'pringleOfScotland', 2011],
       ['massimoNicosia', 'pringleOfScotland', 'zegna', 2017],
-      ['sophiaKokosalaki', 'vionnet', 'diesel', 2009],
+      ['sophiaKokosalaki', 'sophiaKokosalaki', 'diesel', 2009],
     ] as const) {
       expect(movesOf(designer), designer).toEqual(expect.arrayContaining([
         expect.objectContaining({ from: expect.objectContaining({ house: from }), to: expect.objectContaining({ house: to }), year }),

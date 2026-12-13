@@ -215,7 +215,9 @@
   font-size: 12px;
   line-height: 1.25;
   text-align: center;
-  overflow-wrap: anywhere;
+  /* Break between words; a word still too wide after IconName shrinks it may break as a last resort. */
+  overflow-wrap: break-word;
+  text-wrap: balance;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;

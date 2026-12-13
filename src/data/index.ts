@@ -6,6 +6,7 @@ import type { DesignerId } from './designers';
 import { houses as houseRecords } from './houses';
 import { awardName, type AwardId } from './awards';
 import { groups as groupRecords, GroupId, type GroupData } from './groups';
+import { instagramFollowers, type InstagramFollowers } from './instagram-followers';
 
 ;
 ;
@@ -212,3 +213,12 @@ export const logoUrl = (h: House): string | undefined => {
   // Encoded so names like "99%is.jpg" or ones with spaces load correctly.
   return `${import.meta.env.BASE_URL}logos/${encodeURIComponent(h.logo)}`;
 };
+
+/** A house's latest recorded Instagram follower count, if any (data/instagram-followers.ts). */
+export const instagramFollowersOf = (houseId: string): InstagramFollowers | undefined =>
+  (instagramFollowers as Record<string, InstagramFollowers | undefined>)[houseId];
+
+const compactFollowers = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
+/** "12.3M followers", "4,512 followers": compact from 10,000 up, like Instagram's own profile. */
+export const formatFollowers = (count: number): string =>
+  `${count >= 10_000 ? compactFollowers.format(count) : count.toLocaleString('en')} follower${count === 1 ? '' : 's'}`;

@@ -458,8 +458,13 @@ source counts or exhaustive executive biographies. Summarize remaining unknowns.
    research. Record the website as a full URL and Instagram as the bare handle,
    only once verified as the brand's own (not a retailer, fan or reseller page).
    Every house keeps both fields: set `website` and `instagram` to `''` when the
-   brand has none or it can't be verified. Set `logo` to `''` when unknown; do
-   not invent asset paths or overwrite user-provided logos.
+   brand has none or it can't be verified. Instagram follower counts, when recorded,
+   go in `src/data/instagram-followers.ts` as `{ followers, date }` (whole number,
+   `approximate: true` when the profile only shows a rounded figure like "1.2M"),
+   never on the house. Remove the entry if the handle is cleared, and refresh it if
+   the handle changes. Set `logo` to `''` when unknown; do
+   not invent asset paths or overwrite user-provided logos. To find and add a
+   logo, follow [docs/logos.md](logos.md).
 5. Review the resulting diff for duplicate people, unsupported dates, accidental
    collaboration links and unrelated changes. Run `npm run check && npm test`.
    Update any affected existing membership expectations. For data-only edits,

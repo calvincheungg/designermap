@@ -264,7 +264,7 @@ describe('React app graph integration', () => {
     // Quick Launch, between Start and Search, opens the same shortcuts as the desktop icons.
     const quickLaunch = within(within(taskbar).getByRole('toolbar', { name: 'Quick Launch' }));
     expect(quickLaunch.getAllByRole('button').map((button) => button.getAttribute('aria-label')))
-      .toEqual(['Launch My Computer', 'Launch Explorer', 'Launch Recycle Bin', 'Launch Statistics', 'Launch Spreadsheet', 'Launch Settings', 'Launch Notepad', 'Launch Find Brands']);
+      .toEqual(['Launch My Computer', 'Launch Explorer', 'Launch Recycle Bin', 'Launch Statistics', 'Launch Spreadsheet', 'Launch Settings', 'Launch Notepad', 'Launch Find Brands', 'Launch Trivia']);
     await user.click(quickLaunch.getByRole('button', { name: 'Launch Explorer' }));
     expect(map.hasAttribute('aria-hidden')).toBe(false);
     await user.click(quickLaunch.getByRole('button', { name: 'Launch Recycle Bin' }));
